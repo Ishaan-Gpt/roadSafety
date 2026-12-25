@@ -1,0 +1,1369 @@
+{
+ "nh2": {
+  "name": "NH-2 Barwa-Adda–Panagarh, 2015 to 2017",
+  "crashes": 1846,
+  "roads": 1,
+  "serious_exposed": 584,
+  "amber": {
+   "lit": 48,
+   "serious_after": 242,
+   "share_after": 41.4,
+   "per_stretch_year": 2.551,
+   "times_road_average": 3.22
+  },
+  "official": {
+   "listed": 62,
+   "serious_after": 226,
+   "share_after": 38.7
+  },
+  "earlier": {
+   "black_spots": 62,
+   "amber_first": 33,
+   "same_day": 1,
+   "share": 53.2,
+   "median_days": 251
+  },
+  "budget": [
+   {
+    "day": "2016-01-01",
+    "stretches": 7,
+    "serious_next_year": 220,
+    "caught": {
+     "amber": {
+      "listed": 7,
+      "crashes": 37,
+      "share": 16.8
+     },
+     "official": {
+      "listed": 7,
+      "crashes": 35,
+      "share": 15.9
+     },
+     "most serious crashes": {
+      "listed": 7,
+      "crashes": 27,
+      "share": 12.3
+     },
+     "most crashes of any kind": {
+      "listed": 7,
+      "crashes": 30,
+      "share": 13.6
+     },
+     "most walker and rider crashes": {
+      "listed": 7,
+      "crashes": 37,
+      "share": 16.8
+     }
+    }
+   },
+   {
+    "day": "2016-01-01",
+    "stretches": 16,
+    "serious_next_year": 220,
+    "caught": {
+     "amber": {
+      "listed": 16,
+      "crashes": 62,
+      "share": 28.2
+     },
+     "official": {
+      "listed": 7,
+      "crashes": 35,
+      "share": 15.9
+     },
+     "most serious crashes": {
+      "listed": 16,
+      "crashes": 63,
+      "share": 28.6
+     },
+     "most crashes of any kind": {
+      "listed": 16,
+      "crashes": 54,
+      "share": 24.5
+     },
+     "most walker and rider crashes": {
+      "listed": 16,
+      "crashes": 62,
+      "share": 28.2
+     }
+    }
+   },
+   {
+    "day": "2017-01-01",
+    "stretches": 36,
+    "serious_next_year": 237,
+    "caught": {
+     "amber": {
+      "listed": 24,
+      "crashes": 83,
+      "share": 35
+     },
+     "official": {
+      "listed": 36,
+      "crashes": 106,
+      "share": 44.7
+     },
+     "most serious crashes": {
+      "listed": 36,
+      "crashes": 107,
+      "share": 45.1
+     },
+     "most crashes of any kind": {
+      "listed": 36,
+      "crashes": 92,
+      "share": 38.8
+     },
+     "most walker and rider crashes": {
+      "listed": 36,
+      "crashes": 100,
+      "share": 42.2
+     }
+    }
+   },
+   {
+    "day": "2017-01-01",
+    "stretches": 24,
+    "serious_next_year": 237,
+    "caught": {
+     "amber": {
+      "listed": 24,
+      "crashes": 83,
+      "share": 35
+     },
+     "official": {
+      "listed": 24,
+      "crashes": 81,
+      "share": 34.2
+     },
+     "most serious crashes": {
+      "listed": 24,
+      "crashes": 78,
+      "share": 32.9
+     },
+     "most crashes of any kind": {
+      "listed": 24,
+      "crashes": 78,
+      "share": 32.9
+     },
+     "most walker and rider crashes": {
+      "listed": 24,
+      "crashes": 83,
+      "share": 35
+     }
+    }
+   }
+  ],
+  "perRoad": [
+   {
+    "road": "NH-2 Barwa-Adda–Panagarh",
+    "lit": [
+     {
+      "km": 498.3,
+      "on": "2015-01-30",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0012
+     },
+     {
+      "km": 496.5,
+      "on": "2015-02-08",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.002
+     },
+     {
+      "km": 493.35,
+      "on": "2015-02-16",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0028
+     },
+     {
+      "km": 492.05,
+      "on": "2015-03-08",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.006
+     },
+     {
+      "km": 495.9,
+      "on": "2015-03-09",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0069
+     },
+     {
+      "km": 495.25,
+      "on": "2015-03-10",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0073
+     },
+     {
+      "km": 499.1,
+      "on": "2015-03-15",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0082
+     },
+     {
+      "km": 494.7,
+      "on": "2015-04-01",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0108
+     },
+     {
+      "km": 497.75,
+      "on": "2015-04-19",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0011
+     },
+     {
+      "km": 501.3,
+      "on": "2015-04-22",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0188
+     },
+     {
+      "km": 482.75,
+      "on": "2015-04-29",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0202
+     },
+     {
+      "km": 423.76,
+      "on": "2015-05-08",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0286
+     },
+     {
+      "km": 491.2,
+      "on": "2015-05-10",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0311
+     },
+     {
+      "km": 508.25,
+      "on": "2015-05-25",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0418
+     },
+     {
+      "km": 493.9,
+      "on": "2015-06-07",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0487
+     },
+     {
+      "km": 456.6,
+      "on": "2015-06-09",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0497
+     },
+     {
+      "km": 489.39,
+      "on": "2015-08-03",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0126
+     },
+     {
+      "km": 420.36,
+      "on": "2015-10-17",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0276
+     },
+     {
+      "km": 403.08,
+      "on": "2015-10-21",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0298
+     },
+     {
+      "km": 500.3,
+      "on": "2015-10-25",
+      "crashes": 3,
+      "serious": 3,
+      "chance": 0.0312
+     },
+     {
+      "km": 422.52,
+      "on": "2015-10-26",
+      "crashes": 3,
+      "serious": 2,
+      "chance": 0.0317
+     },
+     {
+      "km": 428.2,
+      "on": "2015-10-28",
+      "crashes": 3,
+      "serious": 2,
+      "chance": 0.0327
+     },
+     {
+      "km": 436.32,
+      "on": "2015-11-10",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0356
+     },
+     {
+      "km": 487.8,
+      "on": "2015-11-26",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0387
+     },
+     {
+      "km": 431.7,
+      "on": "2015-12-01",
+      "crashes": 3,
+      "serious": 2,
+      "chance": 0.0414
+     },
+     {
+      "km": 507,
+      "on": "2015-12-05",
+      "crashes": 3,
+      "serious": 3,
+      "chance": 0.0431
+     },
+     {
+      "km": 490.15,
+      "on": "2015-12-11",
+      "crashes": 3,
+      "serious": 2,
+      "chance": 0.0459
+     },
+     {
+      "km": 487.25,
+      "on": "2015-12-12",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0465
+     },
+     {
+      "km": 434.32,
+      "on": "2015-12-20",
+      "crashes": 3,
+      "serious": 3,
+      "chance": 0.0494
+     },
+     {
+      "km": 497.2,
+      "on": "2016-01-23",
+      "crashes": 4,
+      "serious": 3,
+      "chance": 0.0136
+     },
+     {
+      "km": 492.7,
+      "on": "2016-02-03",
+      "crashes": 4,
+      "serious": 4,
+      "chance": 0.016
+     },
+     {
+      "km": 434.96,
+      "on": "2016-02-23",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0222
+     },
+     {
+      "km": 432.36,
+      "on": "2016-03-18",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0304
+     },
+     {
+      "km": 424.6,
+      "on": "2016-03-24",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0334
+     },
+     {
+      "km": 486.65,
+      "on": "2016-05-02",
+      "crashes": 4,
+      "serious": 3,
+      "chance": 0.0421
+     },
+     {
+      "km": 425.25,
+      "on": "2016-05-20",
+      "crashes": 4,
+      "serious": 3,
+      "chance": 0.0462
+     },
+     {
+      "km": 438.42,
+      "on": "2016-09-04",
+      "crashes": 5,
+      "serious": 1,
+      "chance": 0.0257
+     },
+     {
+      "km": 501.85,
+      "on": "2016-09-17",
+      "crashes": 5,
+      "serious": 4,
+      "chance": 0.0299
+     },
+     {
+      "km": 484.75,
+      "on": "2016-09-24",
+      "crashes": 5,
+      "serious": 4,
+      "chance": 0.0321
+     },
+     {
+      "km": 430.14,
+      "on": "2016-10-01",
+      "crashes": 5,
+      "serious": 5,
+      "chance": 0.0329
+     },
+     {
+      "km": 488.4,
+      "on": "2016-10-03",
+      "crashes": 5,
+      "serious": 4,
+      "chance": 0.0332
+     },
+     {
+      "km": 433.42,
+      "on": "2016-10-20",
+      "crashes": 5,
+      "serious": 5,
+      "chance": 0.0431
+     },
+     {
+      "km": 486.1,
+      "on": "2017-03-08",
+      "crashes": 6,
+      "serious": 5,
+      "chance": 0.0336
+     },
+     {
+      "km": 425.92,
+      "on": "2017-04-09",
+      "crashes": 6,
+      "serious": 5,
+      "chance": 0.0419
+     },
+     {
+      "km": 482.15,
+      "on": "2017-04-25",
+      "crashes": 6,
+      "serious": 4,
+      "chance": 0.0458
+     },
+     {
+      "km": 504.2,
+      "on": "2017-08-25",
+      "crashes": 7,
+      "serious": 6,
+      "chance": 0.0337
+     },
+     {
+      "km": 435.52,
+      "on": "2017-09-12",
+      "crashes": 7,
+      "serious": 4,
+      "chance": 0.0377
+     },
+     {
+      "km": 437.07,
+      "on": "2017-10-09",
+      "crashes": 7,
+      "serious": 4,
+      "chance": 0.0463
+     }
+    ],
+    "black": [
+     {
+      "km": 498.45,
+      "on": "2015-04-14"
+     },
+     {
+      "km": 494.85,
+      "on": "2015-05-01"
+     },
+     {
+      "km": 501.35,
+      "on": "2015-06-15"
+     },
+     {
+      "km": 496.5,
+      "on": "2015-09-24"
+     },
+     {
+      "km": 499.1,
+      "on": "2015-10-04"
+     },
+     {
+      "km": 495.55,
+      "on": "2015-12-08"
+     },
+     {
+      "km": 490.05,
+      "on": "2015-12-25"
+     },
+     {
+      "km": 493.75,
+      "on": "2016-01-07"
+     },
+     {
+      "km": 422.52,
+      "on": "2016-01-09"
+     },
+     {
+      "km": 491.8,
+      "on": "2016-01-13"
+     },
+     {
+      "km": 492.85,
+      "on": "2016-01-21"
+     },
+     {
+      "km": 428.12,
+      "on": "2016-01-25"
+     },
+     {
+      "km": 507,
+      "on": "2016-01-31"
+     },
+     {
+      "km": 487.9,
+      "on": "2016-02-09"
+     },
+     {
+      "km": 497.2,
+      "on": "2016-02-10"
+     },
+     {
+      "km": 492.34,
+      "on": "2016-03-23"
+     },
+     {
+      "km": 502,
+      "on": "2016-04-24"
+     },
+     {
+      "km": 433.42,
+      "on": "2016-04-25"
+     },
+     {
+      "km": 504.2,
+      "on": "2016-05-13"
+     },
+     {
+      "km": 497.75,
+      "on": "2016-05-25"
+     },
+     {
+      "km": 430.14,
+      "on": "2016-06-05"
+     },
+     {
+      "km": 426.24,
+      "on": "2016-06-18"
+     },
+     {
+      "km": 486.5,
+      "on": "2016-07-11"
+     },
+     {
+      "km": 494.3,
+      "on": "2016-07-12"
+     },
+     {
+      "km": 434.32,
+      "on": "2016-08-27"
+     },
+     {
+      "km": 491.2,
+      "on": "2016-08-29"
+     },
+     {
+      "km": 500.3,
+      "on": "2016-09-03"
+     },
+     {
+      "km": 485.1,
+      "on": "2016-09-13"
+     },
+     {
+      "km": 508.25,
+      "on": "2016-09-18"
+     },
+     {
+      "km": 477.95,
+      "on": "2016-09-19"
+     },
+     {
+      "km": 488.55,
+      "on": "2016-10-03"
+     },
+     {
+      "km": 489.5,
+      "on": "2016-10-09"
+     },
+     {
+      "km": 456.6,
+      "on": "2016-10-27"
+     },
+     {
+      "km": 483.75,
+      "on": "2016-10-28"
+     },
+     {
+      "km": 425.25,
+      "on": "2016-10-30"
+     },
+     {
+      "km": 482.75,
+      "on": "2016-11-07"
+     },
+     {
+      "km": 506.1,
+      "on": "2016-11-23"
+     },
+     {
+      "km": 464.1,
+      "on": "2016-12-23"
+     },
+     {
+      "km": 464.8,
+      "on": "2017-03-09"
+     },
+     {
+      "km": 509.85,
+      "on": "2017-03-15"
+     },
+     {
+      "km": 405.34,
+      "on": "2017-03-30"
+     },
+     {
+      "km": 427.18,
+      "on": "2017-04-13"
+     },
+     {
+      "km": 487.15,
+      "on": "2017-04-22"
+     },
+     {
+      "km": 431.25,
+      "on": "2017-05-01"
+     },
+     {
+      "km": 467.95,
+      "on": "2017-05-22"
+     },
+     {
+      "km": 411.12,
+      "on": "2017-05-26"
+     },
+     {
+      "km": 505.05,
+      "on": "2017-06-11"
+     },
+     {
+      "km": 432.06,
+      "on": "2017-07-03"
+     },
+     {
+      "km": 440.26,
+      "on": "2017-07-16"
+     },
+     {
+      "km": 513,
+      "on": "2017-08-03"
+     },
+     {
+      "km": 485.75,
+      "on": "2017-08-18"
+     },
+     {
+      "km": 481.85,
+      "on": "2017-08-26"
+     },
+     {
+      "km": 415.36,
+      "on": "2017-08-29"
+     },
+     {
+      "km": 428.75,
+      "on": "2017-08-30"
+     },
+     {
+      "km": 499.75,
+      "on": "2017-09-08"
+     },
+     {
+      "km": 468.52,
+      "on": "2017-09-09"
+     },
+     {
+      "km": 454.08,
+      "on": "2017-09-11"
+     },
+     {
+      "km": 453.1,
+      "on": "2017-09-26"
+     },
+     {
+      "km": 469.3,
+      "on": "2017-09-30"
+     },
+     {
+      "km": 437.16,
+      "on": "2017-10-19"
+     },
+     {
+      "km": 466.85,
+      "on": "2017-10-20"
+     },
+     {
+      "km": 476.75,
+      "on": "2017-12-09"
+     }
+    ]
+   }
+  ]
+ },
+ "nh9": {
+  "name": "NH-9 Pune–Solapur, 2013 to 2018",
+  "crashes": 1383,
+  "roads": 1,
+  "serious_exposed": 185,
+  "amber": {
+   "lit": 41,
+   "serious_after": 30,
+   "share_after": 16.2,
+   "per_stretch_year": 0.262,
+   "times_road_average": 1.77
+  },
+  "official": {
+   "listed": 34,
+   "serious_after": 9,
+   "share_after": 4.9
+  },
+  "earlier": {
+   "black_spots": 34,
+   "amber_first": 16,
+   "same_day": 1,
+   "share": 47.1,
+   "median_days": 196
+  },
+  "budget": [
+   {
+    "day": "2014-01-01",
+    "stretches": 1,
+    "serious_next_year": 33,
+    "caught": {
+     "amber": {
+      "listed": 1,
+      "crashes": 1,
+      "share": 3
+     },
+     "official": {
+      "listed": 0,
+      "crashes": 0,
+      "share": 0
+     },
+     "most serious crashes": {
+      "listed": 1,
+      "crashes": 0,
+      "share": 0
+     },
+     "most crashes of any kind": {
+      "listed": 1,
+      "crashes": 0,
+      "share": 0
+     },
+     "most walker and rider crashes": {
+      "listed": 1,
+      "crashes": 0,
+      "share": 0
+     }
+    }
+   },
+   {
+    "day": "2015-01-01",
+    "stretches": 2,
+    "serious_next_year": 36,
+    "caught": {
+     "amber": {
+      "listed": 2,
+      "crashes": 1,
+      "share": 2.8
+     },
+     "official": {
+      "listed": 2,
+      "crashes": 0,
+      "share": 0
+     },
+     "most serious crashes": {
+      "listed": 2,
+      "crashes": 0,
+      "share": 0
+     },
+     "most crashes of any kind": {
+      "listed": 2,
+      "crashes": 0,
+      "share": 0
+     },
+     "most walker and rider crashes": {
+      "listed": 2,
+      "crashes": 1,
+      "share": 2.8
+     }
+    }
+   },
+   {
+    "day": "2015-01-01",
+    "stretches": 9,
+    "serious_next_year": 36,
+    "caught": {
+     "amber": {
+      "listed": 9,
+      "crashes": 1,
+      "share": 2.8
+     },
+     "official": {
+      "listed": 2,
+      "crashes": 0,
+      "share": 0
+     },
+     "most serious crashes": {
+      "listed": 9,
+      "crashes": 1,
+      "share": 2.8
+     },
+     "most crashes of any kind": {
+      "listed": 9,
+      "crashes": 4,
+      "share": 11.1
+     },
+     "most walker and rider crashes": {
+      "listed": 9,
+      "crashes": 3,
+      "share": 8.3
+     }
+    }
+   },
+   {
+    "day": "2018-01-01",
+    "stretches": 12,
+    "serious_next_year": 38,
+    "caught": {
+     "amber": {
+      "listed": 12,
+      "crashes": 3,
+      "share": 7.9
+     },
+     "official": {
+      "listed": 12,
+      "crashes": 3,
+      "share": 7.9
+     },
+     "most serious crashes": {
+      "listed": 12,
+      "crashes": 3,
+      "share": 7.9
+     },
+     "most crashes of any kind": {
+      "listed": 12,
+      "crashes": 5,
+      "share": 13.2
+     },
+     "most walker and rider crashes": {
+      "listed": 12,
+      "crashes": 3,
+      "share": 7.9
+     }
+    }
+   },
+   {
+    "day": "2018-01-01",
+    "stretches": 18,
+    "serious_next_year": 38,
+    "caught": {
+     "amber": {
+      "listed": 18,
+      "crashes": 5,
+      "share": 13.2
+     },
+     "official": {
+      "listed": 12,
+      "crashes": 3,
+      "share": 7.9
+     },
+     "most serious crashes": {
+      "listed": 18,
+      "crashes": 5,
+      "share": 13.2
+     },
+     "most crashes of any kind": {
+      "listed": 18,
+      "crashes": 8,
+      "share": 21.1
+     },
+     "most walker and rider crashes": {
+      "listed": 18,
+      "crashes": 5,
+      "share": 13.2
+     }
+    }
+   }
+  ],
+  "perRoad": [
+   {
+    "road": "NH-9 Pune–Solapur",
+    "lit": [
+     {
+      "km": 226,
+      "on": "2013-11-15",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0025
+     },
+     {
+      "km": 178.2,
+      "on": "2014-01-25",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0218
+     },
+     {
+      "km": 223.4,
+      "on": "2014-01-25",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0218
+     },
+     {
+      "km": 213,
+      "on": "2014-01-25",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0218
+     },
+     {
+      "km": 233,
+      "on": "2014-03-28",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0281
+     },
+     {
+      "km": 237.2,
+      "on": "2014-04-20",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0372
+     },
+     {
+      "km": 194,
+      "on": "2014-04-22",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0383
+     },
+     {
+      "km": 232.4,
+      "on": "2014-04-27",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0415
+     },
+     {
+      "km": 173.2,
+      "on": "2014-05-01",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0427
+     },
+     {
+      "km": 241.6,
+      "on": "2014-05-03",
+      "crashes": 2,
+      "serious": 1,
+      "chance": 0.0449
+     },
+     {
+      "km": 235.2,
+      "on": "2014-05-10",
+      "crashes": 2,
+      "serious": 2,
+      "chance": 0.0484
+     },
+     {
+      "km": 204,
+      "on": "2014-09-18",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0206
+     },
+     {
+      "km": 173.8,
+      "on": "2014-11-15",
+      "crashes": 3,
+      "serious": 3,
+      "chance": 0.0268
+     },
+     {
+      "km": 185.5,
+      "on": "2014-11-18",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0278
+     },
+     {
+      "km": 183.6,
+      "on": "2015-01-04",
+      "crashes": 3,
+      "serious": 2,
+      "chance": 0.0327
+     },
+     {
+      "km": 152.3,
+      "on": "2015-01-05",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0056
+     },
+     {
+      "km": 168.8,
+      "on": "2015-01-31",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0425
+     },
+     {
+      "km": 179.6,
+      "on": "2015-02-21",
+      "crashes": 3,
+      "serious": 1,
+      "chance": 0.0493
+     },
+     {
+      "km": 230.4,
+      "on": "2015-03-28",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0136
+     },
+     {
+      "km": 219.6,
+      "on": "2017-01-24",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.022
+     },
+     {
+      "km": 237.8,
+      "on": "2017-02-02",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0217
+     },
+     {
+      "km": 178.8,
+      "on": "2017-02-27",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0223
+     },
+     {
+      "km": 177.6,
+      "on": "2017-03-29",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0253
+     },
+     {
+      "km": 184.4,
+      "on": "2017-04-02",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0257
+     },
+     {
+      "km": 189.2,
+      "on": "2017-04-05",
+      "crashes": 4,
+      "serious": 3,
+      "chance": 0.0261
+     },
+     {
+      "km": 218.2,
+      "on": "2017-04-26",
+      "crashes": 5,
+      "serious": 1,
+      "chance": 0.0051
+     },
+     {
+      "km": 190,
+      "on": "2017-06-06",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0264
+     },
+     {
+      "km": 221.2,
+      "on": "2017-07-10",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0264
+     },
+     {
+      "km": 210.6,
+      "on": "2017-08-05",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0264
+     },
+     {
+      "km": 242.6,
+      "on": "2017-08-20",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0253
+     },
+     {
+      "km": 228.6,
+      "on": "2017-08-24",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0253
+     },
+     {
+      "km": 186.2,
+      "on": "2017-09-08",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.024
+     },
+     {
+      "km": 225.3,
+      "on": "2017-09-29",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0243
+     },
+     {
+      "km": 187.8,
+      "on": "2017-10-23",
+      "crashes": 4,
+      "serious": 3,
+      "chance": 0.0279
+     },
+     {
+      "km": 239.7,
+      "on": "2017-11-10",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0309
+     },
+     {
+      "km": 191.6,
+      "on": "2017-11-12",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.0313
+     },
+     {
+      "km": 166.6,
+      "on": "2017-12-14",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0342
+     },
+     {
+      "km": 175.4,
+      "on": "2018-01-10",
+      "crashes": 4,
+      "serious": 1,
+      "chance": 0.038
+     },
+     {
+      "km": 188.4,
+      "on": "2018-04-01",
+      "crashes": 4,
+      "serious": 3,
+      "chance": 0.0301
+     },
+     {
+      "km": 181.6,
+      "on": "2018-04-18",
+      "crashes": 4,
+      "serious": 2,
+      "chance": 0.0313
+     },
+     {
+      "km": 217.4,
+      "on": "2018-05-15",
+      "crashes": 5,
+      "serious": 1,
+      "chance": 0.0067
+     }
+    ],
+    "black": [
+     {
+      "km": 173.6,
+      "on": "2014-11-15"
+     },
+     {
+      "km": 213.8,
+      "on": "2014-11-30"
+     },
+     {
+      "km": 197.6,
+      "on": "2015-05-24"
+     },
+     {
+      "km": 190,
+      "on": "2017-04-12"
+     },
+     {
+      "km": 221.2,
+      "on": "2017-04-19"
+     },
+     {
+      "km": 231.2,
+      "on": "2017-06-20"
+     },
+     {
+      "km": 237.8,
+      "on": "2017-08-14"
+     },
+     {
+      "km": 152.3,
+      "on": "2017-09-30"
+     },
+     {
+      "km": 228.8,
+      "on": "2017-10-08"
+     },
+     {
+      "km": 239.6,
+      "on": "2017-10-09"
+     },
+     {
+      "km": 188.2,
+      "on": "2017-10-23"
+     },
+     {
+      "km": 167.3,
+      "on": "2017-11-05"
+     },
+     {
+      "km": 235.2,
+      "on": "2017-11-11"
+     },
+     {
+      "km": 157.2,
+      "on": "2017-11-14"
+     },
+     {
+      "km": 180.1,
+      "on": "2017-12-09"
+     },
+     {
+      "km": 183.6,
+      "on": "2017-12-17"
+     },
+     {
+      "km": 187.6,
+      "on": "2017-12-23"
+     },
+     {
+      "km": 166.6,
+      "on": "2018-01-16"
+     },
+     {
+      "km": 177.6,
+      "on": "2018-01-17"
+     },
+     {
+      "km": 169.5,
+      "on": "2018-01-18"
+     },
+     {
+      "km": 240.2,
+      "on": "2018-03-02"
+     },
+     {
+      "km": 227.8,
+      "on": "2018-03-02"
+     },
+     {
+      "km": 179.1,
+      "on": "2018-03-14"
+     },
+     {
+      "km": 168,
+      "on": "2018-03-14"
+     },
+     {
+      "km": 204.9,
+      "on": "2018-03-16"
+     },
+     {
+      "km": 225.4,
+      "on": "2018-03-25"
+     },
+     {
+      "km": 159.1,
+      "on": "2018-04-23"
+     },
+     {
+      "km": 211.2,
+      "on": "2018-05-01"
+     },
+     {
+      "km": 161.7,
+      "on": "2018-05-10"
+     },
+     {
+      "km": 197.05,
+      "on": "2018-05-12"
+     },
+     {
+      "km": 191.7,
+      "on": "2018-05-25"
+     },
+     {
+      "km": 186.4,
+      "on": "2018-06-10"
+     },
+     {
+      "km": 181.8,
+      "on": "2018-06-12"
+     },
+     {
+      "km": 243.2,
+      "on": "2018-12-24"
+     }
+    ]
+   }
+  ]
+ }
+}

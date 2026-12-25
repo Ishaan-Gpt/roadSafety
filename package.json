@@ -1,0 +1,12 @@
+{
+  "name": "amber-spot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Amber Spot: warns about a dangerous stretch of road before it becomes an official black spot.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
