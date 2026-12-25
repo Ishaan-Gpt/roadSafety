@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amber Spot, an early light for a dangerous stretch of road</title>
+<meta name="description" content="Amber Spot reads the crash records a highway already keeps and lights up a dangerous stretch for walkers, cyclists and two-wheeler riders, often months before it meets India's official black-spot rule.">
+<meta name="theme-color" content="#14201c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amber Spot">
+<meta property="og:description" content="Three riders came down at one kilometre stone in six weeks. The official rule was met 402 days later. This is the light that comes on first.">
+<meta property="og:image" content="site/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="site/fonts/yatra-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/css/story.css">
+<script>
+// The painted world runs when the browser can draw it and motion is welcome. Otherwise the same story is shown as still pictures.
+(function (d, q) {
+  try {
+    if (!/[?&]still\b/.test(q) && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2')) d.className = 'live loading';
+  } catch (e) {}
+})(document.documentElement, location.search);
+</script>
+<script type="importmap">{ "imports": { "three": "./site/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<a class="skip" href="app.html">Skip to the tool</a>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main id="story">
+  <section class="ch" id="amber-spot" data-still="1">
+    <div class="say">
+      <h1>Amber Spot</h1>
+      <p class="line">An early light for people on foot and on two wheels</p>
+      <p class="body">It reads the crash records a highway already keeps, and shows which stretch needs a visit first.</p>
+    </div>
+  </section>
+  <section class="ch" id="three-riders" data-still="2">
+    <div class="say">
+      <h2>Three riders</h2>
+      <p class="line">Kilometre 497.75 on National Highway 2</p>
+      <p class="body">Three people came down on their two-wheelers here in six weeks, and each became a line in a register.</p>
+    </div>
+  </section>
+  <section class="ch" id="the-light" data-still="3">
+    <div class="say">
+      <h2>The light</h2>
+      <p class="line">19 April 2015, the day of the third crash</p>
+      <p class="body">One of the three was badly hurt, so our rule lights the stone that same day and asks someone to come and look.</p>
+    </div>
+  </section>
+  <section class="ch" id="the-wait" data-still="4">
+    <div class="say">
+      <h2>The wait</h2>
+      <p class="line">India’s rule waits for five serious crashes in one place</p>
+      <p class="body">A rider was killed here in July. The next March two people on foot were killed, on two nights in a row.</p>
+    </div>
+  </section>
+  <section class="ch" id="402-days" data-still="5">
+    <div class="say">
+      <h2>402 days</h2>
+      <p class="line">25 May 2016, when the official rule is met</p>
+      <p class="body">The fifth serious crash makes this a black spot. By then our light had been on for more than a year.</p>
+    </div>
+  </section>
+  <section class="ch" id="the-road" data-still="6">
+    <div class="say">
+      <h2>The road</h2>
+      <p class="line">All 123 km of the same highway, from 2015 to 2017</p>
+      <p class="body">Amber Spot lit 48 places. Of the 62 that met the official rule, 33 had their light first, by a median of 251 days.</p>
+    </div>
+  </section>
+</main>
+
+<div class="frame" id="frame" aria-hidden="true">
+  <div class="gauge">
+    <p class="big"><span id="g-day">28</span> <span id="g-month">Feb</span></p>
+    <p class="small"><span id="g-year">2015</span><span id="g-count">No crashes here yet</span></p>
+    <p class="small" id="g-more"></p>
+  </div>
+  <p class="where"><span id="w-n">1</span><i></i><span id="w-name">Amber Spot</span></p>
+  <div class="rail" id="rail">
+    <svg viewBox="0 0 40 468" preserveAspectRatio="none"><path id="r-all" pathLength="1"/><path id="r-done" pathLength="1"/></svg>
+    <i class="now" id="r-now"></i>
+  </div>
+  <p class="prompt" id="prompt">Scroll along the road<i></i></p>
+</div>
+<a class="quiet" id="quiet" href="app.html">Open the tool</a>
+<p class="acts" id="acts"><a class="main" href="app.html">Open the tool</a><a href="#film">Watch the film</a></p>
+
+<div class="load" id="load" aria-hidden="true">
+  <p class="mark"><span>Amber</span> <span>Spot</span></p>
+  <p class="lane"><i id="lane"></i></p>
+  <p class="tiny">Walking out to kilometre 497.75</p>
+</div>
+<script type="module" src="site/story/main.js"></script>
+</body>
+</html>
