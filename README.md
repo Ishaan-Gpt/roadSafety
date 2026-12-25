@@ -1,6 +1,6 @@
 # Amber Spot
 
-**India calls a stretch of highway a black spot after five serious crashes. Amber Spot lights it up after two, when the people hurt were walking, cycling or on a two-wheeler.**
+**India calls a stretch of highway a black spot after five serious crashes. Amber Spot lights it up after two, when they involve people walking, cycling or on a two-wheeler and one was serious.**
 
 Road Safety Hackathon 2027, CoERS, IIT Madras · Theme 02, Protecting Two-Wheeler Riders and Pedestrians
 
@@ -88,7 +88,7 @@ Add `urban` or `b` to the first command and use `uk-urban` or `uk-b` in the seco
 | Data | What we used | Licence |
 |---|---|---|
 | [Accident severity data for Indian highways, Zenodo 7773156](https://doi.org/10.5281/zenodo.7773156) (NHAI and IL&FS Engineering records) | 3,253 rows, 3,244 usable, 3,229 inside the two highway sections | CC BY 4.0 |
-| Road Safety Data, Department for Transport, Great Britain, 2021 to 2025 | 290,255 crashes on rural A, urban A and B roads | Open Government Licence v3.0 |
+| Road Safety Data, Department for Transport, Great Britain, 2021 to 2025 | 2,90,255 crashes on rural A, urban A and B roads | Open Government Licence v3.0 |
 
 The raw Indian file is in `data/raw`, the cleaned one in `data/nhai.json`, and `scripts/prepare_nhai.mjs` turns one into the other. Category codes follow the paper published with the data (F1000Research 12:494).
 
@@ -105,7 +105,7 @@ The raw Indian file is in `data/raw`, the cleaned one in `data/nhai.json`, and `
 
 Amber came first on **33 of the 62 black spots, a median of 251 days ahead**. The crashes still to come at flashing places included 43 deaths.
 
-**Roads the rule had never seen: Great Britain, 290,255 crashes.** The bar was written down and committed before each run.
+**Roads the rule had never seen: Great Britain, 2,90,255 crashes.** The bar was written down and committed before each run.
 
 | Roads | Places that met India's rule | Amber first | Median days ahead |
 |---|---|---|---|

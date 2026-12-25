@@ -36,7 +36,7 @@ Same 500 m and same 3 years as the official rule. **Flashing amber:** 2 crashes 
 Three riders came down there in six weeks: 7 March, 8 March and 19 April 2015. Amber flashed on 19 April 2015. It went steady on 19 July 2015, the day a rider was killed. Two pedestrians were killed there on consecutive nights, 13 and 14 March 2016. The official rule was met on 25 May 2016, 402 days after the light. Three people died in between, and five by the end of 2017. (Records 86, 88, 151, 291, 636, 639, 735, 1783, 1850.)
 Kilometre 492.05: flashed 8 March 2015; in 2016 and 2017 pedestrian after pedestrian was hit in the same 500 m; 24 more crashes, 19 serious, 2 deaths.
 
-## Results on roads the rule had never seen: Great Britain 2021 to 2025, 290,255 crashes
+## Results on roads the rule had never seen: Great Britain 2021 to 2025, 2,90,255 crashes
 | Roads | Black spots by India's rule | Amber first | Median lead |
 |---|---|---|---|
 | Rural A roads | 73 | 31 (42.5%) | 371 days |
