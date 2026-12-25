@@ -43,6 +43,23 @@
    "share": 11.3,
    "median_days": 60
   },
+  "stake": [
+   {
+    "days_to_fix": 0,
+    "serious_crashes": 242,
+    "deaths": 43
+   },
+   {
+    "days_to_fix": 90,
+    "serious_crashes": 223,
+    "deaths": 40
+   },
+   {
+    "days_to_fix": 180,
+    "serious_crashes": 202,
+    "deaths": 34
+   }
+  ],
   "budget": [
    {
     "day": "2016-01-01",
@@ -881,6 +898,23 @@
    "share": 2.9,
    "median_days": 978
   },
+  "stake": [
+   {
+    "days_to_fix": 0,
+    "serious_crashes": 30,
+    "deaths": 7
+   },
+   {
+    "days_to_fix": 90,
+    "serious_crashes": 28,
+    "deaths": 6
+   },
+   {
+    "days_to_fix": 180,
+    "serious_crashes": 23,
+    "deaths": 5
+   }
+  ],
   "budget": [
    {
     "day": "2014-01-01",

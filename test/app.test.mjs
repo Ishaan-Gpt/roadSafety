@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { analyse, sheet } from '../engine/analyse.js';
+import { analyse, sheet, shuffled } from '../engine/analyse.js';
 import { recommend } from '../engine/fixes.js';
 import { followUp } from '../engine/followup.js';
 import { parseCsv, guessColumns, readDate, readKm, readSeverity, readUsers, toRecords } from '../engine/import.js';
@@ -14,15 +14,16 @@ const nh2 = analyse(inside, LIMITS).find((r) => r.road.startsWith('NH-2'));
 
 test('the app and the benchmark agree to the last stretch', () => {
   const bench = JSON.parse(fs.readFileSync(new URL('../bench/results-india.json', import.meta.url))).nh2;
-  assert.equal(nh2.totals.amber, bench.amber.lit);
-  assert.equal(nh2.totals.seriousAfterAmber, bench.amber.serious_after);
-  assert.equal(nh2.totals.black, bench.official.listed);
+  assert.equal(nh2.totals.amber, bench.flashing.places);
+  assert.equal(nh2.totals.seriousAfterAmber, bench.flashing.serious_after);
+  assert.equal(nh2.totals.black, bench.official.places);
   assert.equal(nh2.totals.first, bench.earlier.amber_first);
+  assert.equal(nh2.totals.steady, bench.steady.places);
   assert.equal(nh2.totals.medianLead, bench.earlier.median_days);
-  assert.deepEqual(nh2.spots.map((s) => [s.at.km, iso(s.lit)]), bench.perRoad[0].lit.map((l) => [l.km, l.on]));
+  assert.deepEqual(nh2.spots.map((s) => [s.at.km, iso(s.lit)]), bench.perRoad[0].flashing.map((l) => [l.km, l.on]));
 });
 test('every sheet names its evidence, a fix and who can approve it', () => {
-  for (const s of nh2.spots) { const t = sheet(nh2, s); assert.match(t, /Evidence\n1\. /); assert.match(t, /Recommended work\n1\. /); assert.match(t, /Project Director/); for (const h of s.hits) assert.ok(t.includes(`record ${h.id}`)); }
+  for (const s of nh2.spots) { const t = sheet(nh2, s); assert.match(t, /Evidence on the day it lit\n1\. /); assert.match(t, /Recommended work\n1\. /); assert.match(t, /Project Director/); for (const h of s.hits) assert.ok(t.includes(`record ${h.id}`)); }
 });
 test('fixes follow the evidence and never invent an effect', () => {
   const walk = recommend([{ users: ['pedestrian', 'truck'], hour: 20, how: 'hit pedestrian' }, { users: ['pedestrian'], hour: 21, how: 'hit pedestrian' }]);
@@ -61,4 +62,12 @@ test('hostile or broken files never crash the reader', () => {
   let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, bits = ['"', ',', ';', '\n', '\r\n', 'NaN', '-1', '999999999', '<script>', 'Fatal', '01/01/2020', '=1+1', '\u0000', '😀', 'Pedestrian', '10+5'];
   for (let k = 0; k < 400; k++) { const text = 'road,km,date,severity,vehicle\n' + Array.from({ length: 60 }, () => bits[Math.floor(rnd() * bits.length)]).join(rnd() > 0.5 ? ',' : ''); const p = parseCsv(text), o = toRecords(p, guessColumns(p.columns)); analyse(o.records); assert.equal(o.records.length + o.repeats + Object.values(o.refused).reduce((a, b) => a + b, 0), o.rows); }
   assert.deepEqual(toRecords(parseCsv(''), {}).records, []);
+});
+test('scattering the crashes at random leaves almost no steady lights', () => {
+  const r = shuffled(nh2, 10);
+  assert.ok(r.steady < 3, `steady ${r.steady}`); assert.ok(r.official > nh2.totals.black, `official ${r.official}`);
+});
+test('steady is always a stricter light on the same place, never earlier than flashing', () => {
+  const lit = nh2.spots.filter((s) => s.steady); assert.ok(lit.length > 0 && lit.length <= nh2.totals.steady);
+  for (const s of lit) assert.ok(s.steady.t >= s.lit);
 });

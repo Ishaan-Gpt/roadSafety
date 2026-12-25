@@ -3,25 +3,62 @@
  "crashes": 79851,
  "roads": 3303,
  "serious_exposed": 10000,
- "amber": {
-  "lit": 1118,
+ "flashing": {
+  "places": 1118,
   "serious_after": 287,
   "share_after": 2.9,
-  "per_stretch_year": 0.143,
-  "times_road_average": 2.03
+  "per_place_year": 0.143,
+  "times_road_average": 2.03,
+  "again_within_a_year": 80,
+  "with_a_full_year": 755
+ },
+ "steady": {
+  "places": 200,
+  "serious_after": 92,
+  "share_after": 0.9,
+  "per_place_year": 0.291,
+  "times_road_average": 3.42,
+  "again_within_a_year": 33,
+  "with_a_full_year": 130
  },
  "official": {
-  "listed": 73,
+  "places": 73,
   "serious_after": 24,
-  "share_after": 0.2
+  "share_after": 0.2,
+  "per_place_year": 0.247,
+  "times_road_average": 1.96,
+  "again_within_a_year": 8,
+  "with_a_full_year": 45
  },
  "earlier": {
   "black_spots": 73,
   "amber_first": 31,
-  "same_day": 6,
   "share": 42.5,
   "median_days": 371
  },
+ "earlier_steady": {
+  "black_spots": 73,
+  "amber_first": 16,
+  "share": 21.9,
+  "median_days": 224
+ },
+ "stake": [
+  {
+   "days_to_fix": 0,
+   "serious_crashes": 287,
+   "deaths": 10
+  },
+  {
+   "days_to_fix": 90,
+   "serious_crashes": 250,
+   "deaths": 9
+  },
+  {
+   "days_to_fix": 180,
+   "serious_crashes": 225,
+   "deaths": 8
+  }
+ ],
  "budget": [
   {
    "day": "2024-01-01",

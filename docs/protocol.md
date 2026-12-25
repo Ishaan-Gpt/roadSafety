@@ -45,3 +45,8 @@ The steady rule was set by that standard correction (Bonferroni), not tuned for 
 1. after turning steady, a place sees at least 3 times its road's average rate of killed and badly hurt walkers, cyclists and riders;
 2. that rate per place per year is at least 1.5 times the rate at official black spots;
 3. flashing comes first on at least half of the places that later meet the official rule.
+
+## Result of amendment 2
+One mark passed and two failed. (1) **Fail:** steady places ran at 2.28 times their road's average, below the 3 we asked for. (2) **Fail:** 0.495 serious crashes per steady place a year against 0.538 at official black spots. (3) Pass: flashing came first on 104 of 150 black spots, 69.3%, a median of 527 days ahead.
+
+The likely reason: here a "road" is one road number inside one British council, often a few kilometres long, so its own average is a weak yardstick. On the 123 km Indian highway the steady light ran at 6 times the road's average. We have not tested that explanation, so we do not claim it. The rule was frozen here. Nothing was changed after this run except that the list keeps amendment 1's order, by number of walker and rider crashes.
