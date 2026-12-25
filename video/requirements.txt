@@ -1,4 +1,5 @@
 numpy
 scipy
-soundfile
+pillow
 edge-tts
+bpy==5.3.1

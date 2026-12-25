@@ -182,7 +182,7 @@
     white-space: nowrap;
   }
 </style>
-<div id="st"><canvas id="gl"></canvas><canvas id="hud"></canvas><button id="go">Building the world…</button></div>
+<div id="st"><canvas id="film"></canvas><button id="go">Loading…</button></div>
 <div id="ui">
   <div id="tr" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0">
     <div id="fl"></div>
@@ -195,15 +195,12 @@
   <div class="r" id="ch"></div>
 </div>
 <audio id="a" src="build/mix.m4a" preload="auto"></audio>
-<script type="importmap">
-  { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
-</script>
 <script type="module">
   await Promise.all([
     document.fonts.load('400 40px "Yatra One"', 'A9'),
     document.fonts.load('400 40px "Yatra One"', 'कि'),
-    document.fonts.load('700 condensed 40px "Anek Latin Variable"', 'A9'),
-    document.fonts.load('700 condensed 40px "Anek Latin Variable"', '₹'),
+    document.fonts.load('600 40px "Anek Latin Variable"', 'A9'),
+    document.fonts.load('600 40px "Anek Latin Variable"', '₹'),
   ]);
   const f = await import('./engine/film.js');
   await import('./shots/index.js');
@@ -222,24 +219,10 @@
     document.body.className = 'cap';
     document.getElementById('st').style.cursor = 'none';
   }
-  try {
-    await Promise.all(window.LOADS || []);
-  } catch (e) {
-    go.textContent = e.message;
-    throw e;
-  }
+  await f.ready(+(q.get('t') || 0.6));
   f.frame(+(q.get('t') || 0.6));
   window.READY = true;
   if (!q.has('cap')) {
-    const wt = f.SH.flatMap((s) => [s.a + 0.02, (s.a + s.b) / 2, s.b - 0.05]);
-    for (let i = 0; i < wt.length; i++) {
-      f.frame(wt[i]);
-      if (i % 4 == 0) {
-        go.textContent = 'Loading scenes ' + Math.round((i / wt.length) * 100) + '%';
-        await new Promise((r) => setTimeout(r));
-      }
-    }
-    f.frame(0.6);
     go.textContent = 'Press to play with sound';
     window.WARM = true;
     const $ = (i) => document.getElementById(i),
@@ -349,13 +332,15 @@
         s = want;
         a.currentTime = want;
         want = null;
-        f.frame(s);
+        f.ready(s).then(() => f.frame(s));
       } else if (!a.paused && !a.seeking) {
         const c = a.currentTime;
         if (Math.abs(c - s) > 0.12) s = c;
         else s += Math.min(0.1, (n - l) / 1e3) * 0.98 + (c - s) * 0.06;
         f.frame(s);
       }
+      // the next second and a half of pictures, asked for before they are needed
+      for (let k = 0; k < 36; k++) for (const p of f.need(Math.min(T - 0.05, s + k / 24))) f.image(p);
       show();
       l = n;
       requestAnimationFrame(loop);

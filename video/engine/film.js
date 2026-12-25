@@ -1,299 +1,150 @@
-// frame(t) draws the whole film at time t: the shot's 3D scene, a grade, a painter's filter, then the 2D layer.
-// Same t, same picture, so the preview and the export can never differ.
-import { THREE, TL, C, W, H, F, clamp, mix, E, rnd, rr } from './lib.js';
-const q = new URLSearchParams(location.search);
-const LIVE = !q.has('cap');
-const RS = +(q.get('rs') || (LIVE ? 0.5 : 1));
-const HS = +(q.get('hs') || (LIVE ? 0.75 : RS));
-export const R = new THREE.WebGLRenderer({
-  canvas: document.getElementById('gl'),
-  antialias: false,
-  powerPreference: 'high-performance',
-  preserveDrawingBuffer: true,
-});
-R.setSize(W * RS, H * RS, false);
-R.shadowMap.enabled = true;
-R.shadowMap.type = THREE.PCFShadowMap;
-R.toneMapping = THREE.NoToneMapping;
-export const cam = new THREE.PerspectiveCamera(40, W / H, 0.02, 1600);
+// frame(t) puts the whole picture together at time t: the world's plates, the app's recording under a moving camera, the veils
+// between them, then type and grain. The same t always gives the same picture, so the preview and the export can't differ.
+import { TL, C, F, W, H, FPS, E, clamp, mix, seg, rnd } from './lib.js';
+import REC from '../rec/index.js';
+import PLATES from '../build/plates.js';
+export const cv = document.getElementById('film');
+cv.width = W; cv.height = H;
+export const g = cv.getContext('2d', { alpha: false });
+g.imageSmoothingQuality = 'high';
 
-// ---- picture: scene (light values) -> grade (screen values) -> paint
-const RW = Math.round(W * RS),
-  RH = Math.round(H * RS);
-const lin = new THREE.WebGLRenderTarget(RW, RH, { type: THREE.HalfFloatType, samples: LIVE ? 2 : 4 });
-const fin = new THREE.WebGLRenderTarget(RW, RH, { depthBuffer: false });
-const pass = (frag, uniforms) =>
-  new THREE.ShaderMaterial({
-    uniforms,
-    depthTest: false,
-    depthWrite: false,
-    vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader: frag,
-  });
-const HASH = 'float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}';
-const grade = pass(
-  `varying vec2 u;uniform sampler2D a;uniform float blur,vig,fl,dk,sat,soft;uniform vec2 cen;uniform vec3 flc,dkc;${HASH}
-void main(){vec2 d=u-cen;vec3 c;
-if(blur>.001){c=vec3(0.);float j=h(u*991.);for(int i=0;i<12;i++){float k=(float(i)+j)/12.;c+=texture2D(a,u-d*blur*k*smoothstep(.02,.7,length(d))).rgb;}c/=12.;}else c=texture2D(a,u).rgb;
-if(soft>.5){vec3 o=max(c-.75,0.);c=min(c,vec3(.75))+.25*o/(o+.25);}
-c=mix(c*12.92,1.055*pow(max(c,vec3(.0001)),vec3(1./2.4))-.055,step(.0031308,c));
-float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,sat);
-c*=1.-vig*smoothstep(.35,.95,length((u-.5)*vec2(1.,.8)));c=mix(c,dkc,dk);c=mix(c,flc,fl);gl_FragColor=vec4(c,1.);}`,
-  {
-    a: { value: lin.texture },
-    blur: { value: 0 },
-    cen: { value: new THREE.Vector2(0.5, 0.5) },
-    vig: { value: 0 },
-    fl: { value: 0 },
-    flc: { value: new THREE.Color() },
-    dk: { value: 0 },
-    dkc: { value: new THREE.Color() },
-    sat: { value: 1 },
-    soft: { value: 1 },
-  },
-);
-// Kuwahara: each point takes the calmest of four neighbouring patches, which leaves flat dabs with clean edges, like gouache.
-const paint = pass(
-  `varying vec2 u;uniform sampler2D a;uniform vec2 px;uniform float t;${HASH}
-void main(){vec3 best=vec3(0.);float bv=1e9;for(int k=0;k<4;k++){vec2 s=vec2(k==0||k==3?-1.:1.,k<2?-1.:1.);vec3 m=vec3(0.),q=vec3(0.);
-for(int i=0;i<4;i++)for(int j=0;j<4;j++){vec3 c=texture2D(a,u+vec2(float(i),float(j))*s*px).rgb;m+=c;q+=c*c;}
-m/=16.;q=abs(q/16.-m*m);float v=q.r+q.g+q.b;if(v<bv){bv=v;best=m;}}
-vec2 g=floor(u*vec2(960.,540.));best*=1.+.035*(h(vec2(g.x*.13+floor(g.y*.5),g.y))-.5)+.025*(h(g+fract(t)*91.)-.5);gl_FragColor=vec4(best,1.);}`,
-  { a: { value: fin.texture }, px: { value: new THREE.Vector2(1.45 / W, 1.45 / H) }, t: { value: 0 } },
-);
-const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)),
-  qs = new THREE.Scene(),
-  qc = new THREE.Camera();
-quad.frustumCulled = false;
-qs.add(quad);
-const draw = (m, to) => {
-  quad.material = m;
-  R.setRenderTarget(to);
-  R.render(qs, qc);
-};
-const gu = grade.uniforms;
-// what a shot may set; everything resets on every frame. paint: 1 for the painted world, 0 for the app's own pixels
-export const U = {};
-const reset = () => {
-  Object.assign(U, { blur: 0, cx: 0.5, cy: 0.5, vig: 0.3, fl: 0, flc: C.lime, dk: 0, dkc: C.tar, sat: 1, paint: 1 });
-  Object.assign(cap, { v: true, k: 1 });
-};
-const raw = (u, hex) => u.value.setStyle(hex, THREE.LinearSRGBColorSpace);
-
-// ---- 2D layer
-export const hud = document.getElementById('hud');
-hud.width = W * HS;
-hud.height = H * HS;
-export const g = hud.getContext('2d');
-export const proj = (p) => {
-  const q = p.clone().project(cam);
-  return { x: (q.x * 0.5 + 0.5) * W, y: (-q.y * 0.5 + 0.5) * H, ok: q.z < 1 && q.z > -1 };
-};
-export const font = (sz, w = 700, f = F.d) => {
-  g.font = f === F.s ? `400 ${sz}px ${f}` : `${w} condensed ${sz}px ${f}`;
-};
-// a dab of paint as a plate: straight along the stroke, ragged where the brush was put down and lifted
-export function dab(x, y, w, h, c, seed = 1, a = 1) {
-  g.save();
-  g.globalAlpha *= a;
-  g.fillStyle = c;
-  g.beginPath();
-  const n = 9;
-  g.moveTo(x, y + 2 * rnd(seed));
-  g.lineTo(x + w, y + 3 * rnd(seed + 1));
-  for (let i = 0; i <= n; i++) g.lineTo(x + w + 4 + 13 * rnd(seed * 3 + i), y + (h * i) / n);
-  g.lineTo(x, y + h - 3 * rnd(seed + 2));
-  for (let i = n; i >= 0; i--) g.lineTo(x - 4 - 11 * rnd(seed * 7 + i), y + (h * i) / n);
-  g.closePath();
-  g.fill();
-  g.restore();
-}
-export function type(s, x, y, sz, { w = 700, c = C.lime, a = 1, al = 'left', f = F.d, sp = 0, plate = null, seed = 1 } = {}) {
-  g.save();
-  g.globalAlpha = a;
-  font(sz, w, f);
-  g.letterSpacing = sp + 'px';
-  g.textAlign = al;
-  const m = g.measureText(s).width,
-    x0 = al === 'center' ? x - m / 2 : al === 'right' ? x - m : x;
-  if (plate) dab(x0 - sz * 0.35, y - sz * 0.92, m + sz * 0.7, sz * 1.3, plate, seed);
-  g.fillStyle = c;
-  g.fillText(s, x, y);
-  g.restore();
-  return m;
-}
-// a two-line label on a dab of paint. lit = it is something Amber Spot noticed
-export function label(ti, su, x, y, u, { sz = 50, al = 'left', lit = false, seed = 3, f = F.d } = {}) {
-  if (u <= 0) return;
-  const k = E.out(clamp(u));
-  g.save();
-  font(sz, 800, f);
-  const w1 = g.measureText(ti).width;
-  font(sz * 0.68, 550);
-  const w = Math.max(w1, su ? g.measureText(su).width : 0) + sz * 0.9,
-    h = su ? sz * 2.25 : sz * 1.4,
-    X = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x;
-  g.beginPath();
-  g.rect(X - 30, y - 10, (w + 60) * k, h + 20);
-  g.clip();
-  dab(X, y, w, h, lit ? C.tar : C.lime, seed, lit ? 0.94 : 0.96);
-  g.fillStyle = lit ? C.amber : C.tar;
-  font(sz, 800, f);
-  g.fillText(ti, X + sz * 0.45, y + sz * 1.02);
-  if (su) {
-    g.fillStyle = lit ? C.lime : C.tarM;
-    font(sz * 0.68, 550);
-    g.fillText(su, X + sz * 0.45, y + sz * 1.86);
+// ---- pictures, loaded a little ahead of time
+const got = new Map(), LIM = 90;
+export const image = (src) => {
+  let e = got.get(src);
+  if (!e) {
+    const i = new Image(); e = { i, ok: false };
+    e.p = new Promise((r) => { i.onload = () => i.decode().catch(() => {}).then(() => { e.ok = true; r(e); }); i.onerror = () => r(e); });
+    i.src = src; got.set(src, e);
+    if (got.size > LIM) got.delete(got.keys().next().value);
   }
-  g.restore();
-}
-// a label tied to a point in the world by a painted line
-export function tag(p, ti, su, u, { dx = 120, dy = -120, ...o } = {}) {
-  if (u <= 0) return;
-  const q = p.isVector3 ? proj(p) : p;
-  if (q.ok === false) return;
-  const k = E.out(clamp(u * 2)),
-    sz = o.sz || 50,
-    X = q.x + dx,
-    Y = q.y + dy;
-  g.save();
-  g.strokeStyle = g.fillStyle = o.lit ? C.amber : C.lime;
-  g.lineWidth = 6;
-  g.lineCap = 'round';
-  g.beginPath();
-  g.arc(q.x, q.y, 9 * k, 0, 7);
-  g.fill();
-  g.beginPath();
-  g.moveTo(q.x, q.y);
-  g.lineTo(mix(q.x, X, k), mix(q.y, Y, k));
-  g.stroke();
-  g.restore();
-  label(ti, su, X, Y - sz * (su ? 1.1 : 0.7), clamp(u * 2 - 0.6), { al: dx < 0 ? 'right' : 'left', ...o });
-}
-// one number, painted large
-export function big(n, lab, x, y, u, { sz = 170, al = 'left', lit = false, seed = 5, ls = 46 } = {}) {
-  if (u <= 0) return;
-  const k = E.out(clamp(u));
-  g.save();
-  font(sz, 0, F.s);
-  const w1 = g.measureText(n).width;
-  font(ls, 650);
-  const w = Math.max(w1, lab ? g.measureText(lab).width : 0) + 80,
-    h = sz * 1.0 + (lab ? ls * 1.55 : 14),
-    X = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
-  g.globalAlpha = k;
-  g.translate(0, (1 - k) * 30);
-  dab(X, y, w, h, lit ? C.tar : C.lime, seed, 0.95);
-  g.fillStyle = lit ? C.amber : C.tar;
-  font(sz, 0, F.s);
-  g.fillText(n, X + 38, y + sz * 0.83);
-  if (lab) {
-    g.fillStyle = lit ? C.lime : C.tarM;
-    font(ls, 650);
-    g.fillText(lab, X + 41, y + sz * 0.83 + ls * 1.25);
+  return e;
+};
+// ---- the world: frames already rendered (see world/), numbered by film time
+const PL = PLATES.list ?? [];
+export const plate = (t) => { const n = Math.round(t * FPS); const p = PL.find((p) => n >= p.a && n < p.b); return p ? `${p.dir}/${String(Math.floor((n - p.a) / (p.step || 1)) * (p.step || 1) + p.a).padStart(5, '0')}.jpg` : null; };
+// ---- the app: one recording, played along a list of [film time, moment in the recording]
+export const clip = (name, keys) => {
+  const r = REC[name];
+  if (!r) return null;
+  const m = keys.map(([t, k, off = 0]) => { const s = typeof k === 'string' ? r.events[k] : k; if (s === undefined) throw Error(`${name} has no moment "${k}": ${Object.keys(r.events)}`); return [t, s + off]; });
+  return { r, name, box: (k) => r.boxes[k], src: (t) => { let i = 0; while (i < m.length - 2 && t > m[i + 1][0]) i++; const [a, p] = m[i], [b, q] = m[i + 1] ?? [a + 1, p]; return `rec/${name}/${String(1 + clamp(Math.round((p + (q - p) * clamp((t - a) / (b - a))) * r.fps), 0, r.n - 1)).padStart(4, '0')}.jpg`; } };
+};
+// where the camera is over the page: keys of [time, centre x, centre y, visible width]; eases between them and never quite stops
+export const over = (keys) => (t) => {
+  let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++;
+  const a = keys[i], b = keys[i + 1] ?? a, hold = a[4] ?? 0, u = b === a ? 0 : E.io(seg(t, a[0] + hold, b[0])), z = Math.exp(mix(Math.log(a[3]), Math.log(b[3]), u)) * (1 - 0.0045 * Math.sin(t * 0.7)), dx = Math.sin(t * 0.43) * z * 0.004, dy = Math.sin(t * 0.31 + 1) * z * 0.003;
+  const w = Math.min(1920, z), h = (w * 9) / 16;
+  return [clamp(mix(a[1], b[1], u) + dx, w / 2, 1920 - w / 2), clamp(mix(a[2], b[2], u) + dy, h / 2, 1080 - h / 2), w];
+};
+let V = [960, 540, 1920];
+export const toScreen = ([x, y, w, h]) => { const k = W / V[2]; return [(x - V[0]) * k + W / 2, (y - V[1]) * k + H / 2, w * k, h * k]; };
+export function app(c, t, view, a = 1) {
+  if (!c || a <= 0) return;
+  const e = image(c.src(t)), s = c.r.scale || 1;
+  V = view(t);
+  if (!e.ok) return;
+  // a quick move is drawn several times inside the frame, which is what a shutter does
+  const p = view(t - 0.5 / FPS), q = view(t + 0.5 / FPS), move = (Math.hypot(q[0] - p[0], q[1] - p[1]) + Math.abs(q[2] - p[2]) * 0.5) * (W / V[2]), n = clamp(Math.ceil(move / 7), 1, 7);
+  for (let i = 0; i < n; i++) {
+    const v = n > 1 ? view(t + ((i + 0.5) / n - 0.5) * 0.5 / FPS) : V, w = v[2], h = (w * 9) / 16;
+    g.globalAlpha = a / (i + 1);
+    g.drawImage(e.i, (v[0] - w / 2) * s, (v[1] - h / 2) * s, w * s, h * s, 0, 0, W, H);
   }
-  g.restore();
+  g.globalAlpha = 1;
 }
-export const count = (n, u) => Math.round(n * E.out(clamp(u))).toLocaleString('en-IN');
-// captions: phrases of up to 34 characters from the script itself, words darken as they are said
+// ---- the stuff between two places: layers of cloud that grow towards us (the Dive's veil)
+const vc = document.createElement('canvas'); vc.width = 480; vc.height = 270;
+const gl = vc.getContext('webgl2', { premultipliedAlpha: true, preserveDrawingBuffer: true });
+const VEIL = (() => {
+  const sh = (y, s) => { const o = gl.createShader(y); gl.shaderSource(o, '#version 300 es\n' + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'out vec2 u; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); u=p*.5+.5; gl_Position=vec4(p,0.,1.); }'));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float; in vec2 u; out vec4 O; uniform float T,K,G; uniform vec3 A,B;
+float h(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z)*2.-1.; }
+float n3(vec3 p){ vec3 i=floor(p),f=p-i; f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=.6,s=0.; for(int i=0;i<5;i++){ s+=a*n3(p); a*=.52; p=p*2.03+7.3; } return s; }
+void main(){ vec2 p=(u-.5)*vec2(1.78,1.); float r=length(p),a=0.; for(int i=0;i<4;i++){ float q=fract(T*.22+float(i)*.25),z=exp2(1.9-3.2*q),d=floor(T*.22+float(i)*.25); vec2 o=vec2(float(i)*7.3+d*3.7,d*5.1),v=p*z; v+=.35*vec2(n3(vec3(v*1.3+o,T*.7)),n3(vec3(v*1.3+o+9.,T*.7))); a+=(fbm(vec3(v*1.25+o,T*.35))+.10)*sin(3.14159*q)*sin(3.14159*q); } a*=.85;
+float k=smoothstep(1.-K*1.55,1.55-K*1.55,.5+.55*a+.12*r); vec3 c=mix(A,B,smoothstep(-.55,.6,a)); O=vec4(c*(1.-G*r*.5)*k,k); }`));
+  gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray()); gl.viewport(0, 0, 480, 270);
+  return Object.fromEntries('TKGAB'.split('').map((k) => [k, gl.getUniformLocation(p, k)]));
+})();
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+export function veil(t, k, dark, light, { speed = 2.2, edge = 0.2 } = {}) {
+  if (k <= 0) return;
+  gl.uniform1f(VEIL.T, t * speed); gl.uniform1f(VEIL.K, k); gl.uniform1f(VEIL.G, edge); gl.uniform3fv(VEIL.A, rgb(dark)); gl.uniform3fv(VEIL.B, rgb(light));
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  g.drawImage(vc, 0, 0, W, H);
+}
+// ---- type
+export const font = (sz, w = 600, f = F.d) => { g.font = f === F.s ? `400 ${sz}px ${f}` : `${w} ${sz}px ${f}`; };
+export function type(s, x, y, sz, { w = 600, c = C.lime, a = 1, al = 'left', f = F.d, sp = 0, sh = 0.55 } = {}) {
+  if (a <= 0) return 0;
+  g.save(); g.globalAlpha = a; font(sz, w, f); g.letterSpacing = sp + 'px'; g.textAlign = al; g.fillStyle = c;
+  if (sh) { g.shadowColor = `rgba(12,12,9,${sh})`; g.shadowBlur = sz * 0.45; g.shadowOffsetY = sz * 0.03; }
+  g.fillText(s, x, y); const m = g.measureText(s).width; g.restore(); return m;
+}
+export const pill = (x, y, w, h, c, a = 1, r = 10) => { g.save(); g.globalAlpha *= a; g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.restore(); };
+// a small sign: a title and a line under it, on tar. Every word on it is a claim, so it is checked against docs/facts.md
+export function sign(ti, su, x, y, a, { sz = 44, al = 'left', lit = false, w = 0 } = {}) {
+  if (a <= 0) return;
+  const k = E.out(clamp(a));
+  g.save(); font(sz, 700); let m = g.measureText(ti).width; font(sz * 0.74, 500); const rows = su ? [].concat(su) : []; for (const r of rows) m = Math.max(m, g.measureText(r).width);
+  const B = Math.max(w, m + sz * 1.3), Hh = sz * 1.72 + rows.length * sz * 1.02, X = al === 'right' ? x - B : al === 'center' ? x - B / 2 : x;
+  g.globalAlpha = k; pill(X, y, B, Hh, C.tar, 0.86, 12); if (lit) pill(X, y, 8, Hh, C.amber, 1, 4);
+  g.fillStyle = lit ? C.amberL : C.lime; font(sz, 700); g.fillText(ti, X + sz * 0.65, y + sz * 1.18); g.fillStyle = C.lime; g.globalAlpha = k * 0.9; font(sz * 0.74, 500); rows.forEach((r, i) => g.fillText(r, X + sz * 0.65, y + sz * (2.12 + i * 1.02))); g.restore();
+}
+// light one part of the app and let the rest fall back
+export function spot(box, a, { dim = 0.42, pad = 12, ring = true } = {}) {
+  if (!box || a <= 0) return;
+  const [x, y, w, h] = toScreen([box[0] - pad, box[1] - pad, box[2] + 2 * pad, box[3] + 2 * pad]), k = E.soft(clamp(a));
+  g.save(); g.fillStyle = `rgba(24,23,20,${dim * k})`; g.beginPath(); g.rect(0, 0, W, H); g.roundRect(x, y, w, h, 14); g.fill('evenodd');
+  if (ring) { g.strokeStyle = C.amber; g.globalAlpha = k; g.lineWidth = 6; g.beginPath(); g.roundRect(x, y, w, h, 14); g.stroke(); } g.restore();
+}
+// ---- captions: the script itself, in phrases, each word brightening as it is said
 const CH = [];
 for (const l of TL.lines) {
-  const tk = l.text.split(/\s+/);
-  let wi = 0,
-    cur = null;
-  const push = () => {
-    if (cur) CH.push(cur);
-    cur = null;
-  };
-  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const st = [];
-  let j = 0;
-  for (const k of tk) {
-    let best = null;
-    for (let z = j; z < Math.min(l.w.length, j + 3); z++) {
-      const w = norm(l.w[z][2]);
-      if (w.startsWith(norm(k)) || norm(k).startsWith(w)) {
-        best = z;
-        break;
-      }
-    }
-    if (best === null) st.push(st.length ? st[st.length - 1] + 0.22 : l.t);
-    else {
-      st.push(l.w[best][0]);
-      if (norm(l.w[best][2]) === norm(k) || !norm(l.w[best][2]).startsWith(norm(k))) j = best + 1;
-    }
-  }
-  tk.forEach((k, i) => {
-    const rest = (tk
-      .slice(i)
-      .join(' ')
-      .match(/^[^.?!,]*[.?!,]?/) || [''])[0];
-    if (cur && (cur.s + ' ' + k).length > 36 && (cur.s + ' ' + rest).length > 50) push();
-    cur ??= { t: st[i], s: '', w: [] };
-    cur.w.push([k, st[i]]);
-    cur.s = (cur.s + ' ' + k).trim();
-    if ((/[.?!,]$/.test(k) && cur.s.length > 17) || /[.?!]$/.test(k)) push();
-  });
-  push();
-  CH[CH.length - 1].end = l.t + l.d + 0.25;
+  const tk = l.text.split(/\s+/), norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ''), st = []; let j = 0, cur = null;
+  for (const k of tk) { let b = -1; for (let z = j; z < Math.min(l.w.length, j + 4); z++) { const w = norm(l.w[z][2]); if (w && (w.startsWith(norm(k)) || norm(k).startsWith(w))) { b = z; break; } } if (b < 0) st.push(st.length ? st.at(-1) + 0.2 : l.t); else { st.push(l.w[b][0]); j = norm(l.w[b][2]).length > norm(k).length ? b : b + 1; } }
+  const push = () => { if (cur) CH.push(cur); cur = null; };
+  tk.forEach((k, i) => { const rest = (tk.slice(i).join(' ').match(/^[^.?!,]*[.?!,]?/) || [''])[0]; if (cur && (cur.s + ' ' + k).length > 40 && (cur.s + ' ' + rest).length > 52) push(); cur ??= { t: st[i], s: '', w: [] }; cur.w.push([k, st[i]]); cur.s = (cur.s + ' ' + k).trim(); if ((/[.?!,]$/.test(k) && cur.s.length > 20) || /[.?!]$/.test(k)) push(); });
+  push(); CH.at(-1).end = l.t + l.d + 0.35;
 }
-CH.forEach((c, i) => {
-  c.end ??= CH[i + 1].t;
-});
-// cap.v = false hides the captions for a frame, cap.k dims their plate at night
-export const cap = { v: true, k: 1 };
+CH.forEach((c, i) => { c.end ??= CH[i + 1].t - 0.04; });
+export { CH as captions };
+export const cap = { v: true };
 function caption(t) {
-  const i = CH.findIndex((c) => t >= c.t - 0.05 && t < c.end);
-  if (i < 0 || !cap.v) return;
-  const c = CH[i];
-  g.save();
-  font(48, 650);
-  const w = g.measureText(c.s).width,
-    u = E.out(clamp((t - c.t + 0.05) / 0.2)),
-    y = 1010;
-  g.globalAlpha = u;
-  dab(W / 2 - w / 2 - 26, y - 49, w + 52, 68, C.lime, i + 2, 0.95 * mix(0.7, 1, cap.k));
-  let x = W / 2 - w / 2;
-  g.fillStyle = C.tar;
-  for (const [k, s] of c.w) {
-    g.globalAlpha = u * mix(0.42, 1, clamp((t - s + 0.06) / 0.1));
-    g.fillText(k, x, y);
-    x += g.measureText(k + ' ').width;
-  }
+  const c = CH.find((c) => t >= c.t - 0.06 && t < c.end);
+  if (!c || !cap.v) return;
+  g.save(); font(46, 600); const w = g.measureText(c.s).width, y = 1006, u = clamp((t - c.t + 0.06) / 0.12) * clamp((c.end - t) / 0.08);
+  g.globalAlpha = u; pill(W / 2 - w / 2 - 28, y - 50, w + 56, 72, C.tar, 0.8, 12);
+  let x = W / 2 - w / 2; g.fillStyle = C.lime;
+  for (const [k, s] of c.w) { g.globalAlpha = u * mix(0.55, 1, clamp((t - s + 0.06) / 0.12)); g.fillText(k, x, y); x += g.measureText(k + ' ').width; }
   g.restore();
 }
-export const SC = {};
-export const SH = [];
-export const shot = (a, b, name, fn, note = {}) => SH.push({ a, b, name, fn, ...note });
-let on = null;
-export function use(s) {
-  on = s;
-}
+// ---- grain, laid over everything at full size so that enlarged plates stay crisp
+const GR = Array.from({ length: 5 }, (_, k) => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), d = x.createImageData(512, 512); let s = 91 + k * 7717; for (let i = 0; i < d.data.length; i += 4) { let v = 0; for (let j = 0; j < 3; j++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; v += s / 4294967296; } const q = 128 + (v - 1.5) * 118; d.data[i] = d.data[i + 1] = d.data[i + 2] = q; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; });
+const grain = (t, a) => { if (a <= 0) return; const n = Math.round(t * FPS), ox = Math.floor(rnd(n) * 512), oy = Math.floor(rnd(n + 77) * 512); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = a; for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) g.drawImage(GR[n % 5], x, y); g.restore(); };
+// ---- the film is a list of layers; each draws itself while it is on
+const LAY = [];
+export const layer = (a, b, name, fn, need) => LAY.push({ a, b, name, fn, need });
+export const U = {};
+export const total = TL.total;
+const on = (t) => LAY.filter((l) => t >= l.a && t < l.b);
 export function frame(t) {
-  t = clamp(t, 0, TL.total - 0.001);
-  let k = SH.findIndex((s) => t >= s.a && t < s.b);
-  if (k < 0) k = SH.length - 1;
-  const s = SH[k];
-  reset();
-  g.setTransform(HS, 0, 0, HS, 0, 0);
-  g.clearRect(0, 0, W, H);
-  s.fn(t, (t - s.a) / (s.b - s.a), t - s.a, s);
-  R.setRenderTarget(lin);
-  R.render(on, cam);
-  gu.blur.value = U.blur;
-  gu.cen.value.set(U.cx, U.cy);
-  gu.vig.value = U.vig;
-  gu.fl.value = U.fl;
-  gu.dk.value = U.dk;
-  gu.sat.value = U.sat;
-  gu.soft.value = U.paint;
-  raw(gu.flc, U.flc);
-  raw(gu.dkc, U.dkc);
-  if (U.paint > 0) {
-    draw(grade, fin);
-    paint.uniforms.t.value = t % 7;
-    draw(paint, null);
-  } else draw(grade, null);
+  t = clamp(t, 0, total - 0.001);
+  Object.assign(U, { grain: 0.1, cap: true, black: 0 }); cap.v = true;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = C.tar; g.fillRect(0, 0, W, H);
+  const s = plate(t), e = s && image(s);
+  if (e?.ok) g.drawImage(e.i, 0, 0, W, H);
+  const L = on(t);
+  for (const l of L) if (!l.top) l.fn(t, seg(t, l.a, l.b), t - l.a);
+  grain(t, U.grain);
+  if (U.black > 0) { g.fillStyle = `rgba(10,10,8,${U.black})`; g.fillRect(0, 0, W, H); }
+  if (U.after) U.after(t); U.after = null;
   caption(t);
-  return s.name;
+  return L.map((l) => l.name).join(' + ');
 }
+// everything a frame needs, waited for: the export uses this, and the preview uses it for the seconds just ahead
+export const need = (t) => { const o = []; const s = plate(t); if (s) o.push(s); for (const l of on(t)) if (l.need) o.push(...[].concat(l.need(t) ?? [])); return o; };
+export const ready = (t) => Promise.all(need(t).map((s) => image(s).p));

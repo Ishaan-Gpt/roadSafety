@@ -3,23 +3,103 @@
   "event": "Road Safety Hackathon 2027",
   "maxSeconds": 120,
   "voice": "en-IN-PrabhatNeural",
-  "rate": "+10%",
+  "rate": "+14%",
   "pitch": "-6Hz",
   "key": 0,
+  "take": "app2",
   "lead": 0.75,
   "lines": [
-    { "k": "open", "chapter": "The stone", "mood": "dawn", "gap": 0.5, "text": "Nobody looks twice at a kilometre stone, so nobody asked me about the spring when three riders came down beside me in six weeks." },
-    { "k": "rule", "chapter": "The stone", "mood": "count", "gap": 1.6, "text": "India's rule waits for five serious crashes before it calls a place a black spot, and by the time I had my five, three people had been killed here." },
-    { "k": "hook", "chapter": "Amber Spot", "mood": "light", "gap": 0.4, "text": "Give the same records to Amber Spot, a day at a time and never a day ahead, and my light comes on four hundred and two days before that rule was met." },
-    { "k": "dossier", "chapter": "The evidence", "mood": "work", "gap": 0.4, "text": "Open me up and you'll find the three crashes that did it, the work they call for, and the officer who can approve it, on one sheet ready to print." },
-    { "k": "lights", "chapter": "Two lights", "mood": "work", "gap": 0.4, "text": "Flashing only means come and look, since a few crashes can still be bad luck, but steady has passed a far stricter test, and that's where the money should go." },
-    { "k": "luck", "chapter": "The luck test", "mood": "luck", "gap": 0.4, "text": "Scatter the same crashes at random, and luck alone gives the official rule about ninety-five black spots, while our steady light comes on about once." },
-    { "k": "own", "chapter": "Your road", "mood": "work", "gap": 0.4, "text": "Drop in your own police register, and it reads every row it can, then tells you why it turned the rest away." },
-    { "k": "check", "chapter": "Proof", "mood": "proof", "gap": 0.4, "text": "One button works our numbers out again in front of you, first at thirty-three of the sixty-two black spots on NH-2, by a median of two hundred and fifty-one days." },
-    { "k": "uk", "chapter": "Proof", "mood": "proof", "gap": 0.4, "text": "Then, on two hundred and ninety thousand British crashes it had never seen, it was first at seventy-three per cent of the black spots." },
-    { "k": "after", "chapter": "Why it matters", "mood": "count", "gap": 0.6, "text": "Back on my road, the places it lit went on to see forty-three more people killed." },
-    { "k": "limit", "chapter": "Why it matters", "mood": "count", "gap": 0.4, "text": "It can't help every road, because on NH-9 the crashes hardly repeat in one place, so there the whole corridor needs the work." },
-    { "k": "close", "chapter": "Stop and look", "mood": "dusk", "gap": 3.0, "text": "And no road has been mended because of it yet, since that still needs the one thing I've waited for all these years, which is for somebody to stop, and look." }
+    {
+      "k": "open",
+      "chapter": "The stone",
+      "mood": "dawn",
+      "gap": 0.5,
+      "text": "Nobody looks twice at a kilometre stone, so nobody asked me about the spring when three riders came down beside me in six weeks."
+    },
+    {
+      "k": "rule",
+      "chapter": "The stone",
+      "mood": "count",
+      "gap": 1.6,
+      "text": "India's rule waits for five serious crashes before it calls a place a black spot, and by the time I had my five, three people had been killed here."
+    },
+    {
+      "k": "hook",
+      "chapter": "Amber Spot",
+      "mood": "light",
+      "gap": 0.4,
+      "text": "Give the same records to Amber Spot, a day at a time and never a day ahead, and my light comes on four hundred and two days before that rule was met."
+    },
+    {
+      "k": "dossier",
+      "chapter": "The evidence",
+      "mood": "work",
+      "gap": 0.4,
+      "text": "Open me up and you'll find the three crashes that did it, the work they call for, and one printed sheet for the officer who can approve it."
+    },
+    {
+      "k": "lights",
+      "chapter": "Two lights",
+      "mood": "work",
+      "gap": 0.4,
+      "text": "At first it only flashes, which means come and look, since a few crashes can be bad luck. By July it was steady, after a far stricter test, and that's where the money should go."
+    },
+    {
+      "k": "luck",
+      "chapter": "The luck test",
+      "mood": "luck",
+      "gap": 0.4,
+      "text": "Scatter the same crashes at random, and luck gives about one steady light. The real road has seventeen."
+    },
+    {
+      "k": "own",
+      "chapter": "Your road",
+      "mood": "work",
+      "gap": 0.4,
+      "text": "Drop in your own police register, and it tells you why it turned any row away."
+    },
+    {
+      "k": "check",
+      "chapter": "Proof",
+      "mood": "proof",
+      "gap": 0.4,
+      "text": "One button works our numbers out again in front of you: after the lights, two hundred and forty-two more serious crashes came to those places, where luck would give seventy-two."
+    },
+    {
+      "k": "again",
+      "chapter": "Proof",
+      "mood": "proof",
+      "gap": 0.4,
+      "text": "And where it flashed with a full year still on record, thirty-seven places in forty-two saw another serious crash within that year."
+    },
+    {
+      "k": "uk",
+      "chapter": "Proof",
+      "mood": "proof",
+      "gap": 0.4,
+      "text": "Then, on two hundred and ninety thousand British crashes it had never seen, it was first at seventy-three per cent of the black spots."
+    },
+    {
+      "k": "after",
+      "chapter": "Why it matters",
+      "mood": "count",
+      "gap": 0.6,
+      "text": "Back on my road, forty-three people were killed at those places, after the day each light would have come on."
+    },
+    {
+      "k": "limit",
+      "chapter": "Why it matters",
+      "mood": "count",
+      "gap": 0.4,
+      "text": "It can't help every road: on NH-9 the crashes hardly repeat, so the whole corridor needs work."
+    },
+    {
+      "k": "close",
+      "chapter": "Stop and look",
+      "mood": "dusk",
+      "gap": 2.85,
+      "text": "No road has been mended because of it yet. Give us one district's register and a hundred and eighty days, and let somebody do what I've waited for all these years, which is to stop, and look."
+    }
   ],
   "cues": []
 }

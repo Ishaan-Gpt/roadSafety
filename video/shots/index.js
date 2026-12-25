@@ -1,2 +1,3 @@
-import './act1.js';
-export default {};
+import './stone.js';
+import './road.js';
+import './home.js';

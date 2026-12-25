@@ -1,4 +1,4 @@
-"""Voice on top, music ducked under it, effects between. Straight gain and a limiter to about -14 LUFS (loudnorm flattens hits)."""
+"""Voice on top, music ducked under it, the world between. Straight gain and a limiter to about -14 LUFS (loudnorm would flatten the hits and fill the silence)."""
 import re, subprocess
 
 
@@ -10,8 +10,8 @@ def ff(*a):
 
 
 graph = ('[0]highpass=f=75,acompressor=threshold=0.09:ratio=2.5:attack=8:release=140:makeup=1.6,loudnorm=I=-17:TP=-3:LRA=7,'
-         'aresample=48000,asplit=2[v][k];[1]volume=0.50[m];'
-         '[m][k]sidechaincompress=threshold=0.03:ratio=4:attack=12:release=300[md];[2]volume=0.95[f];'
+         'aresample=48000,asplit=2[v][k];[1]volume=0.80[m];'
+         '[m][k]sidechaincompress=threshold=0.04:ratio=3:attack=12:release=300[md];[2]volume=2.3[f];'
          '[v][md][f]amix=inputs=3:normalize=0[p]')
 ff('-i', 'build/voice.wav', '-i', 'build/music.wav', '-i', 'build/fx.wav', '-filter_complex', graph, '-map', '[p]', '-ar', '48000',
    '-c:a', 'pcm_f32le', 'build/pre.wav')

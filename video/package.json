@@ -3,21 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "voice": "python audio/voice.py && python audio/timeline.py",
-    "record": "node tools/record.mjs",
-    "cuts": "node tools/cuts.mjs",
-    "sound": "node tools/cuts.mjs && python audio/score.py && python audio/mix.py",
+    "voice": "python audio/voice.py && python audio/timeline.py && python world/story.py",
+    "prepare-world": "node tools/lettering.mjs && node tools/tail.mjs && python world/scrape.py",
+    "world": "python world/film.py build/world --w 1152 --spp 10 --step 1",
+    "record": "node tools/take.mjs app",
+    "sound": "python audio/sound.py && python audio/mix.py",
     "serve": "node tools/serve.mjs",
-    "check": "node tools/check.mjs",
-    "grab": "node tools/grab.mjs",
-    "board": "node tools/board.mjs",
-    "sweep": "node tools/sweep.mjs",
-    "export": "node tools/export.mjs"
+    "sheet": "node tools/sheet.mjs",
+    "export": "node tools/export.mjs out/amber-spot-demo.mp4"
   },
   "dependencies": {
     "@fontsource-variable/anek-latin": "^5.3.1",
-    "@fontsource/yatra-one": "^5.3.1",
-    "puppeteer-core": "^26.3.0",
-    "three": "^0.188.0"
+    "@fontsource/yatra-one": "^5.3.1"
   }
 }
