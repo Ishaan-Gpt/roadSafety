@@ -1,5 +1,6 @@
 // The benchmark. Usage: node bench/run.mjs            (Indian highways, data in the repo)
-//                       node bench/run.mjs uk         (UK hold-out, needs scripts/prepare_uk.mjs first)
+//                       node bench/run.mjs uk         (UK rural hold-out, needs scripts/prepare_uk.mjs first)
+//                       node bench/run.mjs uk-urban   (UK urban hold-out for amendment 1, prepare_uk.mjs ... urban)
 // Every number in the README, the site, the deck and the video comes from the JSON this writes.
 import fs from 'node:fs';
 import { index, isSerious, gap, YEAR, DAY, iso } from '../engine/records.js';
@@ -7,7 +8,7 @@ import { meetsOfficial } from '../engine/blackspot.js';
 import { AMBER, isExposed, judge, replay, amberTest, listOn, stretches } from '../engine/amber.js';
 import { median } from '../engine/stats.js';
 
-const uk = process.argv[2] === 'uk';
+const urban = process.argv[2] === 'uk-urban', uk = urban || process.argv[2] === 'uk';
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
 const target = (r) => isExposed(r) && isSerious(r); // what we try to prevent: someone on foot or two wheels killed or badly hurt
 const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
@@ -17,7 +18,7 @@ const inWindow = (road, i, t, f) => { let n = 0; for (const j of road.near[i]) {
 const cache = new Map();
 const averageOn = (road, t) => { const k = `${road.road}|${t}`; if (!cache.has(k)) { let n = 0; for (const r of road.list) { if (r.date > t) break; if (r.date > t - AMBER.years * YEAR && isExposed(r)) n++; } cache.set(k, n / stretches(road, t)); } return cache.get(k); };
 const LISTS = {
-  amber: (road, i, t) => { const j = judge(road, i, t, AMBER, averageOn(road, t)); return j.lit ? 1 - j.chance : null; },
+  amber: (road, i, t) => { const j = judge(road, i, t, AMBER, averageOn(road, t)); return j.lit ? j.hits.length + 1 - j.chance : null; },
   official: (road, i, t) => { const m = meetsOfficial(road, i, t); return m ? m.crashes + m.deaths / 10 : null; },
   'most serious crashes': (road, i, t) => inWindow(road, i, t, isSerious) || null,
   'most crashes of any kind': (road, i, t) => inWindow(road, i, t, () => true) || null,
@@ -69,10 +70,10 @@ function evaluate(name, roads, dates) {
 const started = performance.now();
 let out;
 if (uk) {
-  const { records } = read('../data/local/uk.json');
+  const { records } = read(urban ? '../data/local/uk-urban.json' : '../data/local/uk.json');
   const roads = index(records, AMBER.stretch / 2);
   for (const r of roads) { r.start = Date.UTC(2021, 0, 1); r.end = Date.UTC(2026, 0, 1); }
-  out = evaluate('UK rural A roads, 2021 to 2025 (hold-out)', roads, ['2024-01-01', '2025-01-01']);
+  out = evaluate(`UK ${urban ? 'urban' : 'rural'} A roads, 2021 to 2025`, roads, ['2024-01-01', '2025-01-01']);
   delete out.perRoad;
 } else {
   const { records } = read('../data/nhai.json');
@@ -82,7 +83,7 @@ if (uk) {
   const pick = (k) => roads.filter((r) => r.road.startsWith(k));
   out = { nh2: evaluate('NH-2 Barwa-Adda–Panagarh, 2015 to 2017', pick('NH-2'), ['2016-01-01', '2017-01-01']), nh9: evaluate('NH-9 Pune–Solapur, 2013 to 2018', pick('NH-9'), ['2014-01-01', '2015-01-01', '2018-01-01']) };
 }
-fs.writeFileSync(new URL(uk ? './results-uk.json' : './results-india.json', import.meta.url), JSON.stringify(out, null, 1));
+fs.writeFileSync(new URL(uk ? (urban ? './results-uk-urban.json' : './results-uk.json') : './results-india.json', import.meta.url), JSON.stringify(out, null, 1));
 for (const r of uk ? [out] : Object.values(out)) {
   console.log(`\n${r.name}\n  ${r.crashes} crashes, ${r.serious_exposed} killed or badly hurt a walker, cyclist or rider`);
   console.log(`  amber: ${r.amber.lit} stretches, then ${r.amber.serious_after} more serious (${r.amber.share_after}%), ${r.amber.times_road_average}x the road average`);
