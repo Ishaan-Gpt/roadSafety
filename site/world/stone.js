@@ -146,10 +146,12 @@ export function makeStone() {
   m.onBeforeCompile = (s) => {
     // lit, the enamel gives way to the lamp behind it: a deep amber, never a brighter yellow, with the lettering still dark
     s.uniforms.lit = lit;
-    s.fragmentShader = 'uniform float lit;\n' + s.fragmentShader
+    s.vertexShader = 'varying float vE;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvE=smoothstep(.5,.95,abs(normal.z));');
+    s.fragmentShader = 'uniform float lit;varying float vE;\n' + s.fragmentShader
       .replace('#include <map_fragment>', `#include <map_fragment>
-      float ink=smoothstep(.02,.3,diffuseColor.r),capv=step(${((CAP * PX) / TH).toFixed(4)},vMapUv.y)*lit;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.09,.0)*ink,capv);`)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.323,.0037)*.86*ink*capv;');
+      float ink=smoothstep(.02,.3,diffuseColor.r),capv=step(${((CAP * PX) / TH).toFixed(4)},vMapUv.y)*lit;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.09,.0)*ink,capv);
+      diffuseColor.rgb*=mix(vec3(1.),vec3(1.05,.84,.62),vE*(1.-capv));`) // the sides see mostly red earth, never the sky
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.323,.0037)*.86*ink*capv+diffuseColor.rgb*vec3(1.,.5,.2)*lit*vE*.34*(1.-capv);');
   };
   const b = mesh(body(true), m);
   b.castShadow = b.receiveShadow = true;

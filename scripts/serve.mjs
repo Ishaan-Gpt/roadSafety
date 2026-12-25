@@ -13,6 +13,13 @@ export const server = http.createServer((req, res) => {
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
   const ext = path.extname(file).slice(1), body = fs.readFileSync(file), zip = /^(html|js|mjs|css|json|csv|svg|md|txt)$/.test(ext) && /gzip/.test(req.headers['accept-encoding'] || '');
-  res.writeHead(200, { 'content-type': TYPE[ext] || 'application/octet-stream', 'cache-control': 'no-cache', ...(zip ? { 'content-encoding': 'gzip' } : {}) }).end(zip ? gzipSync(body) : body);
+  // a part of a file, so the film can be moved through
+  const part = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (part && !zip && (part[1] || part[2])) {
+    const from = part[1] ? Number(part[1]) : Math.max(0, body.length - Number(part[2])), to = part[1] && part[2] ? Math.min(Number(part[2]), body.length - 1) : body.length - 1;
+    if (from > to) { res.writeHead(416, { 'content-range': `bytes */${body.length}` }).end(); return; }
+    res.writeHead(206, { 'content-type': TYPE[ext] || 'application/octet-stream', 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${to}/${body.length}`, 'content-length': to - from + 1 }).end(body.subarray(from, to + 1)); return;
+  }
+  res.writeHead(200, { 'content-type': TYPE[ext] || 'application/octet-stream', 'cache-control': 'no-cache', 'accept-ranges': 'bytes', ...(zip ? { 'content-encoding': 'gzip' } : {}) }).end(zip ? gzipSync(body) : body);
 });
 if (process.argv[1] === fileURLToPath(import.meta.url)) server.listen(port, () => console.log(`Amber Spot is at http://localhost:${port}`));

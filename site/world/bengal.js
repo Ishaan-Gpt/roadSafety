@@ -1,6 +1,7 @@
 // NH-2 in Bengal, seen from the height of a kilometre stone. The stone stands at 0,0,0 and looks along +x; the road lies on
 // the -z side and the fields on the +z side. Everything here is within a few hundred metres of it.
 import { THREE, C, clamp, mix, mesh, mat, box, cyl, rnd, tex, v3, inst, fuse, vary, place } from './lib.js';
+import { sprig, card, leafy, crown, cards, bough, THRU } from './leaf.js';
 
 const WIND = { value: 0 };
 const sway = (m, k) => {
@@ -119,13 +120,13 @@ export async function bengal(lite, rest) {
   await rest();
 
   // the median: painted kerbs and dusty oleander
-  const kerb = [], ole = [], LUMP0 = lump(4, 0, 0.3), LUMP1 = lump(4, 1, 0.34), LUMP2 = lump(1, 2, 0.42);
+  const kerb = [], ole = [], LUMP0 = lump(4, 0, 0.3), LUMP1 = lump(4, 1, 0.34);
   for (let i = 0; i < 330; i++) for (const z of [-9.5, -11.9]) kerb.push({ p: [i * 0.72 - 178, 0.13, z], s: [0.7, 0.26, 0.18], c: i % 2 ? '#d5d6ca' : '#33322d' });
   for (let i = 0; i < few(230); i++) {
     const q = 0.34 + rnd(i) * 0.4;
-    ole.push({ p: [rnd(i + 11) * 236 - 178, 0.35, -10.7 + rnd(i + 5) - 0.5], s: [q * 1.1, q * 1.25, q], r: [0, rnd(i) * 6, 0], c: vary(i % 7 ? '#5d7d48' : '#b9566a', i, 0.14) });
+    crown(ole, [rnd(i + 11) * 236 - 178, 0.38, -10.7 + rnd(i + 5) - 0.5], [q * 1.0, q * 0.95, q * 0.9], lite ? 5 : 8, q * 0.62, i % 6 ? '#64864a' : '#c25a70', i, 0.14, 0.4);
   }
-  s.add(inst(box(1, 1, 1), mat('#fff'), [...kerb, { p: [-60, 0.07, -10.7], s: [240, 0.2, 2.3], c: '#a7694d' }]), inst(LUMP1, mat('#fff'), ole));
+  s.add(inst(box(1, 1, 1), mat('#fff'), [...kerb, { p: [-60, 0.07, -10.7], s: [240, 0.2, 2.3], c: '#a7694d' }]), cards(card(), leafy(sprig('far')), ole));
 
   // paddy: thick rows close to the lens and raised bunds behind (the land itself is painted in land.js)
   const bund = [], rows = [];
@@ -134,7 +135,7 @@ export async function bengal(lite, rest) {
   s.add(inst(box(1, 1, 1), mat('#9c7350'), bund));
   for (let i = 0; i < 5200; i++) {
     if (lite && i % 5 > 1) continue;
-    const d = rnd(i + 1) ** 1.9, x = 6 - d * 70 - rnd(i) * 6 + (rnd(i + 2) - 0.5) * 8, z = 3.6 + rnd(i + 3) ** 1.35 * 34 * (0.3 + d);
+    const d = rnd(i + 1) ** 1.9, x = 6 - d * 70 - rnd(i) * 6 + (rnd(i + 2) - 0.5) * 8, z = (i % 9 ? 3.55 : 3.32) + rnd(i + 3) ** 1.35 * 34 * (0.3 + d);
     if (Math.abs(z - 9.9) < 0.4) continue;
     const q = (0.42 + rnd(i + 4) * 0.2) * (lite ? 1.25 : 1);
     rows.push({ p: [x, -0.42, z], s: [q * (1 + d), q * 1.15, q * (1 + d)], r: [0, rnd(i) * 6, 0], c: vary('#ffffff', i, 0.1) });
@@ -158,7 +159,11 @@ export async function bengal(lite, rest) {
   }
   const grass = inst(blade(5), sway(mat('#fff', D2), 0.22), gr);
   s.add(grass);
-  for (let i = 0; i < few(500); i++) peb.push({ p: [i < 240 ? (rnd(i) - 0.5) * 6 : 14 - rnd(i) * 60, 0, -1.5 + rnd(i + 3) * 2.9], s: 0.012 + 0.035 * rnd(i + 5) ** 2, r: [rnd(i) * 3, rnd(i) * 5, 0], c: vary(rnd(i + 1) > 0.5 ? C.brick : '#8d8373', i, 0.2) });
+  for (let i = 0; i < few(560); i++) {
+    const x = i < 260 ? (rnd(i) - 0.5) * 6 : 14 - rnd(i) * 60, z = -1.5 + rnd(i + 3) * 2.9;
+    if (x > 1.1 && x < 4.5 && z > -0.4) continue; // nothing lies right under the lens
+    peb.push({ p: [x, 0, z], s: 0.01 + 0.028 * rnd(i + 5) ** 2, r: [rnd(i) * 3, rnd(i) * 5, 0], c: vary(rnd(i + 1) > 0.6 ? '#9a5a45' : '#8d8373', i, 0.2) });
+  }
   s.add(inst(new THREE.DodecahedronGeometry(1, 0), mat('#fff'), peb));
 
   // kash: the tall white grass of the weeks before Durga Puja
@@ -185,40 +190,40 @@ export async function bengal(lite, rest) {
       lv.push({ p: [x + lean + Math.cos(a) * Math.cos(e) * r, h + Math.sin(e) * r, z + Math.sin(a) * Math.cos(e) * r], s: 1.3 + 0.4 * rnd(k + i), r: [0.25 * (rnd(k) - 0.5), -a, e * 0.95], c: vary(k > 20 ? '#8a7f4c' : '#56753c', i * 40 + k, 0.2) });
     }
   });
-  s.add(inst(cyl(1, 1.12, 1, 7), mat('#fff'), tr), inst(fan(), mat('#fff', D2), lv));
+  s.add(inst(cyl(1, 1.12, 1, 12), mat('#fff'), tr), inst(fan(), mat('#fff', D2), lv));
 
   // round trees and the hazy band behind them
-  const cr = [], st = [], band = [];
+  const cr = [], st = [], band = [], CARD = card(), farM = leafy(sprig('far'));
   for (let i = 0; i < 46; i++) {
     const far = i > 15, x = far ? -170 + rnd(i) * 220 : -110 + rnd(i) * 90, sd = rnd(i + 70) > 0.42 ? 1 : -1, z = sd > 0 ? 34 + rnd(i + 9) * 60 : -27 - rnd(i + 9) * 40, h = 5 + rnd(i + 3) * 5;
     st.push({ p: [x, h * 0.2, z], s: [0.22, h * 0.5, 0.22] });
-    for (let k = 0; k < 5; k++) cr.push({ p: [x + (rnd(i * 5 + k) - 0.5) * h * 0.55, h * (0.5 + 0.35 * rnd(i + k * 3)), z + (rnd(i + k * 7) - 0.5) * h * 0.5], s: h * (0.18 + 0.12 * rnd(i * 2 + k)), r: [k, i, 0], c: vary('#5b7f43', i * 5 + k, 0.2) });
+    for (let k = 0; k < 4; k++) crown(cr, [x + (rnd(i * 5 + k) - 0.5) * h * 0.55, h * (0.52 + 0.3 * rnd(i + k * 3)), z + (rnd(i + k * 7) - 0.5) * h * 0.5], [h * 0.26, h * 0.2, h * 0.26], lite ? 9 : 15, h * 0.12, i % 4 ? '#628a44' : '#7d9348', i * 5 + k, 0.16, 0.45);
   }
-  for (let i = 0; i < 170; i++) band.push({ p: [-230 + rnd(i) * 330, 1.4 + rnd(i + 1) * 2, i % 2 ? 105 + rnd(i + 60) ** 1.6 * 150 : -84 - rnd(i + 60) ** 1.6 * 130], s: [7 + rnd(i + 2) * 6, 3.5 + rnd(i + 4) * 4, 5], c: vary('#6d8f56', i, 0.12) });
-  s.add(inst(lite ? LUMP1 : LUMP2, mat('#fff'), cr), inst(LUMP1, mat('#fff'), band), inst(cyl(1, 1.3, 1, 6), mat('#6a5546'), st));
+  for (let i = 0; i < 170; i++) crown(band, [-230 + rnd(i) * 330, 1.6 + rnd(i + 1) * 2, i % 2 ? 105 + rnd(i + 60) ** 1.6 * 150 : -84 - rnd(i + 60) ** 1.6 * 130], [7 + rnd(i + 2) * 6, 3.8 + rnd(i + 4) * 4, 5], lite ? 7 : 13, 3.1, '#6d8f56', i, 0.12, 0.4);
+  s.add(cards(CARD, farM, cr), cards(CARD, farM, band), inst(cyl(1, 1.3, 1, 8), mat('#6a5546'), st));
   await rest();
 
   // the palash by the stone: bare in winter, red for a few weeks in March
-  const br = [], fl = [], pt = [], TX = -4.8, TZ = 3.0;
-  const limb = (a, b, r) => {
-    const d = v3(...b).sub(v3(...a)), e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), d.clone().normalize()));
-    br.push({ p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], s: [r, d.length() * 1.05, r], r: [e.x, e.y, e.z], c: vary('#6f5a4b', br.length, 0.12) });
-  };
-  let a0 = [TX, -0.4, TZ];
-  for (const q of [[TX + 0.15, 1.2, TZ + 0.05], [TX - 0.15, 2.3, TZ - 0.1], [TX + 0.1, 3.3, TZ + 0.1]]) (limb(a0, q, 0.17), (a0 = q));
-  for (let i = 0; i < 15; i++) {
-    const h = 1.7 + (i / 15) * 1.7, a = i * 2.4, L = 1.1 + rnd(i) * 1.5, A = [TX, h, TZ], B = [TX + Math.cos(a) * L, h + 0.5 + rnd(i + 4) * 0.9, TZ + Math.sin(a) * L], D = [B[0] + Math.cos(a + 0.7) * 0.7, B[1] + 0.5, B[2] + Math.sin(a + 0.7) * 0.7];
-    limb(A, B, 0.07);
-    limb(B, D, 0.04);
-    for (let k = 0; k < 46; k++) {
-      const u = rnd(i * 60 + k), q = k % 2 ? B : D;
-      fl.push({ p: [mix(A[0], q[0], 0.45 + u * 0.6) + (rnd(k + i) - 0.5) * 0.55, mix(A[1], q[1], 0.45 + u * 0.6) + (rnd(k * 3 + i) - 0.4) * 0.45, mix(A[2], q[2], 0.45 + u * 0.6) + (rnd(k * 5 + i) - 0.5) * 0.55], s: 0.07 + 0.085 * rnd(k + i * 7), r: [k, i, k], c: vary(rnd(k + i * 3) > 0.3 ? '#c23f22' : '#dc6a35', i * 13 + k, 0.16), o: rnd(i * 31 + k * 7) });
+  const br = [], bl = [], lv2 = [], pt = [], TX = -4.8, TZ = 3.0, bark = (n) => vary('#75604f', n, 0.16), PX0 = lite ? 0.55 : 1;
+  br.push([bough([[TX - 0.04, -0.5, TZ], [TX + 0.16, 0.9, TZ + 0.06], [TX - 0.14, 2.2, TZ - 0.1], [TX + 0.1, 3.4, TZ + 0.1]], 0.21, 0.09, 12, 2), bark(1)]);
+  for (let i = 0; i < 16; i++) {
+    const h = 1.65 + (i / 16) * 1.75, a = i * 2.4, L = 1.1 + rnd(i) * 1.5, A = [TX, h, TZ], B = [TX + Math.cos(a) * L, h + 0.5 + rnd(i + 4) * 0.9, TZ + Math.sin(a) * L], D = [B[0] + Math.cos(a + 0.7) * 0.8, B[1] + 0.55, B[2] + Math.sin(a + 0.7) * 0.8], E = [B[0] + Math.cos(a - 0.9) * 0.6, B[1] + 0.35, B[2] + Math.sin(a - 0.9) * 0.6], mid = [mix(A[0], B[0], 0.5), mix(A[1], B[1], 0.5) - 0.12, mix(A[2], B[2], 0.5)];
+    br.push([bough([A, mid, B, D], 0.075, 0.016, 7, i), bark(i + 3)], [bough([[mix(mid[0], B[0], 0.7), mix(mid[1], B[1], 0.7), mix(mid[2], B[2], 0.7)], B.map((v, j) => mix(v, E[j], 0.4)), E], 0.035, 0.012, 5, i + 9), bark(i + 20)]);
+    // flowers sit in bunches along the bare twigs, thickest at the ends
+    for (let k = 0; k < 44 * PX0; k++) {
+      const u = 0.32 + 0.75 * Math.sqrt(rnd(i * 60 + k)), q = [D, E, B][k % 3], from = k % 3 === 2 ? A : B, at = from.map((v, j) => mix(v, q[j], k % 3 === 2 ? u : u * 1.05) + (rnd(k * 3 + i + j * 17) - 0.5) * 0.3), out = [at[0] - TX, at[1] - 2.7, at[2] - TZ];
+      bl.push({ p: at, s: 0.1 + 0.09 * rnd(k + i * 7), out, roll: rnd(k + i) * 6, c: vary(rnd(k + i * 3) > 0.28 ? '#d8431b' : '#f07a2a', i * 13 + k, 0.12), o: rnd(i * 31 + k * 7) });
+    }
+    for (let k = 0; k < 30 * PX0; k++) {
+      const u = 0.25 + 0.85 * rnd(i * 50 + k), q = k % 2 ? D : E, at = B.map((v, j) => mix(mix(A[j], v, 0.55), q[j], u) + (rnd(k * 5 + i + j * 13) - 0.5) * 0.62);
+      lv2.push({ p: at, s: 0.24 + 0.16 * rnd(k + i * 9), out: [at[0] - TX, at[1] - 2.5, at[2] - TZ], roll: rnd(k + i * 2) * 6, c: vary(k % 5 ? '#6f9440' : '#93a84c', i * 17 + k, 0.14), o: rnd(i * 19 + k * 5) });
     }
   }
-  fl.sort((p, q) => p.o - q.o); // a random order, so the tree thins out evenly when it sheds
-  for (let i = 0; i < 210; i++) pt.push({ p: [-0.6 - rnd(i) * 7 + (i % 5 ? 0 : 2.6), 0.035, 0.1 + rnd(i + 2) * 3.4 - (i % 5 ? 0 : 1)], s: [0.035, 0.008, 0.022], r: [0, i, 0], c: vary('#c7492a', i, 0.2) });
-  s.add(inst(cyl(0.8, 1, 1, 7), mat('#fff'), br, true));
-  const leaf = inst(LUMP0, mat('#fff'), fl.map((f, i) => ({ ...f, s: f.s * 1.8, c: vary('#6d8c42', i, 0.2) })), true), bloom = inst(LUMP0, mat('#fff'), fl, true), petals = inst(box(1, 1, 1), mat('#fff'), pt);
+  for (const l of [bl, lv2]) l.sort((p, q) => p.o - q.o); // a random order, so the tree thins out evenly when it sheds
+  for (let i = 0; i < 420 * PX0; i++) pt.push({ p: [-0.6 - rnd(i) * 7 + (i % 5 ? 0 : 2.6), 0.035, 0.1 + rnd(i + 2) * 3.4 - (i % 5 ? 0 : 1)], s: [0.026, 0.006, 0.011], r: [0, i, 0], c: vary('#d2491f', i, 0.2) });
+  const wood = fuse(br, mat('#fff', { vertexColors: true }), true);
+  s.add(wood);
+  const leaf = cards(CARD, leafy(sprig('leaf'), WIND, 0.012), lv2, true), bloom = cards(CARD, leafy(sprig('bloom'), WIND, 0.01), bl, true), petals = inst(LUMP0, mat('#fff'), pt);
   s.add(leaf, bloom, petals);
 
   // brick kilns, whose dust reddens everything, huts under thatch, and the poles
@@ -263,17 +268,18 @@ export async function bengal(lite, rest) {
   // everything here that answers to the weather. k: the sky's numbers, t: seconds
   s.set = (k, t, eye) => {
     rm.uniforms.eye.value.copy(eye);
+    THRU.value.copy(k.sun).multiplyScalar(0.085 * k.si * (eye.y > 60 ? 0.25 : 1));
     WIND.value = t * (1 + 0.6 * k.rain);
     crop.material.color.copy(k.crop);
     crop.scale.y = Math.max(0.05, k.cropH);
     crop.position.y = -0.42 + 0.42 * crop.scale.y;
     grass.material.color.copy(white).lerp(strawG, 0.55 * k.straw);
     bloom.visible = petals.visible = k.palash > 0.03;
-    bloom.count = Math.round(fl.length * clamp(k.palash));
+    bloom.count = Math.round(bl.length * clamp(k.palash));
     petals.count = Math.round(pt.length * clamp(k.palash));
     const green = clamp(1 - k.palash) * clamp(1 - k.straw * 1.1);
     leaf.visible = green > 0.02;
-    leaf.count = Math.round(fl.length * green);
+    leaf.count = Math.round(lv2.length * green);
     for (const o of kash) {
       o.visible = k.kash > 0.03;
       o.scale.y = clamp(k.kash);

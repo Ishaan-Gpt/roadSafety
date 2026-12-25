@@ -44,10 +44,10 @@ const c1 = new THREE.Color(),
   c2 = new THREE.Color();
 export const cmix = (a, b, u) => '#' + c1.set(a).lerp(c2.set(b), clamp(u)).getHexString();
 // a small natural variation of one colour
-export const vary = (c, n, d = 0.08) => {
+export const vary = (c, n, d = 0.08, dim = 1) => {
   const h = {};
   c1.set(c).getHSL(h);
-  return '#' + c1.setHSL(h.h + (rnd(n) - 0.5) * d * 0.25, clamp(h.s * (1 + (rnd(n + 9) - 0.5) * d * 2)), clamp(h.l * (1 + (rnd(n + 5) - 0.5) * d * 2.4))).getHexString();
+  return '#' + c1.setHSL(h.h + (rnd(n) - 0.5) * d * 0.25, clamp(h.s * (1 + (rnd(n + 9) - 0.5) * d * 2)), clamp(h.l * dim * (1 + (rnd(n + 5) - 0.5) * d * 2.4))).getHexString();
 };
 // thousands of copies of one shape in one draw call: list of { p: position, r: rotation, s: scale, c: colour }
 const M = new THREE.Matrix4(),

@@ -65,7 +65,7 @@ export function person({ cloth = 'trouser', c = '#6b6f62', c2 = null, top = '#c9
   });
   let skirt = null;
   if (cloth !== 'trouser') {
-    const L = cloth === 'sari' ? 0.78 : 0.62, g = new THREE.CylinderGeometry(0.15, 0.21, L, 22, 8, true);
+    const L = cloth === 'sari' ? 0.78 : 0.62, g = new THREE.CylinderGeometry(cloth === 'sari' ? 0.172 : 0.155, cloth === 'sari' ? 0.25 : 0.225, L, 26, 8, true);
     g.translate(0, -L / 2 + 0.04, 0);
     const t = tex(256, 128, (x, w, H) => {
       x.fillStyle = c;
@@ -91,8 +91,14 @@ export function person({ cloth = 'trouser', c = '#6b6f62', c2 = null, top = '#c9
   }
   const up = new THREE.Group();
   hips.add(up);
-  up.add(mesh(cap(0.15, 0.125, 0.42, 14), mat(top), [0, 0.46, 0], null, [0.78, 1, 1.12]), mesh(cap(0.045, 0.045, 0.1), sk, [0, 0.67, 0]), mesh(sph, sk, [0.012, 0.785, 0], null, [0.092, 0.118, 0.082]), mesh(sph, mat('#2a2722'), [-0.02, 0.825, 0], null, [0.1, 0.1, 0.092]));
-  if (cloth === 'sari') up.add(mesh(cap(0.156, 0.14, 0.4, 14), mat(c), [-0.012, 0.44, 0.02], [0.1, 0, 0], [0.8, 1, 1.02]), mesh(sph, mat('#2a2722'), [-0.105, 0.77, 0], null, [0.052, 0.052, 0.052]));
+  up.add(mesh(cap(0.15, 0.125, 0.42, 14), mat(top), [0, 0.46, 0], null, [0.78, 1, 1.12]), mesh(cap(0.045, 0.045, 0.1), sk, [0, 0.67, 0]), mesh(sph, sk, [0.012, 0.762, 0], null, [0.092, 0.118, 0.082]), mesh(sph, mat('#2a2722'), [-0.02, 0.802, 0], null, [0.1, 0.1, 0.092]));
+  if (cloth === 'sari') up.add(
+    // the end of the cloth goes round the body, over the left shoulder and hangs down the back
+    mesh(cap(0.176, 0.168, 0.2, 16), mat(c), [0, 0.2, 0], null, [0.84, 1, 1.06]),
+    mesh(new THREE.CapsuleGeometry(0.075, 0.42, 4, 12), mat(c), [-0.085, 0.3, 0.02], [0.52, 0, 0.05], [0.72, 1, 1.5]),
+    mesh(new THREE.CapsuleGeometry(0.06, 0.4, 4, 12), mat(c), [0.085, 0.32, 0.02], [0.5, 0, -0.05], [0.6, 1, 1.4]),
+    mesh(box(0.02, 0.62, 0.2), mat(c2 || c), [-0.17, 0.12, -0.1], [0.03, 0, -0.06]),
+    mesh(sph, mat('#2a2722'), [-0.105, 0.747, 0], null, [0.052, 0.052, 0.052]));
   if (bag) up.add(mesh(box(0.1, 0.26, 0.24), mat('#7b6a4d'), [-0.15, 0.2, 0.02]));
   const arms = [-1, 1].map((sd) => {
     const a = new THREE.Group(), e = new THREE.Group();
@@ -108,7 +114,7 @@ export function person({ cloth = 'trouser', c = '#6b6f62', c2 = null, top = '#c9
     const a = skirt.geometry.attributes.position, { p, L } = skirt.userData, s0 = Math.sin(ph) * amp;
     for (let i = 0; i < a.count; i++) {
       const x = p[i * 3], Y = p[i * 3 + 1], z = p[i * 3 + 2], k = clamp((0.04 - Y) / L), an = Math.atan2(z, x), f = 1 + 0.09 * k * Math.sin(an * 7 + 1);
-      a.setXYZ(i, x * f * (1 + 0.5 * k * Math.abs(s0)) + 0.24 * k * s0 * (z > 0 ? 1 : -1) * Math.min(1, Math.abs(z) * 9), Y + 0.02 * k * Math.sin(an * 3 + ph), z * f);
+      a.setXYZ(i, x * f * (1 + 0.4 * k * Math.abs(s0)) + 0.2 * k * s0 * (z > 0 ? -1 : 1) * Math.min(1, Math.abs(z) * 9), Y + 0.02 * k * Math.sin(an * 3 + ph), z * f);
     }
     a.needsUpdate = true;
     skirt.geometry.computeVertexNormals();
@@ -116,11 +122,12 @@ export function person({ cloth = 'trouser', c = '#6b6f62', c2 = null, top = '#c9
   G.arms = arms;
   G.up = up;
   // walk: ph = phase in radians (one full stride = 2 pi), amp 0 stands still
+  const step = cloth === 'sari' ? 0.27 : cloth === 'lungi' ? 0.33 : 0.44; // a long cloth shortens the stride
   G.walk = (ph, amp = 1) => {
     legs.forEach((l, i) => {
       const p = ph + i * Math.PI, q = Math.sin(p);
-      l.hip.rotation.z = 0.44 * q * amp + 0.06 * amp;
-      l.knee.rotation.z = -amp * (0.12 + 0.85 * Math.max(0, Math.cos(p + 0.25)) ** 1.6);
+      l.hip.rotation.z = step * q * amp + 0.06 * amp;
+      l.knee.rotation.z = -amp * (0.12 + 1.93 * step * Math.max(0, Math.cos(p + 0.25)) ** 1.6);
       l.foot.rotation.z = amp * (0.3 * Math.max(0, q) - 0.34 * Math.max(0, -q) + 0.2 * Math.max(0, Math.cos(p)));
     });
     hips.position.set(0, 0.875 - 0.028 * amp * (1 - Math.cos(2 * ph)) * 0.5, 0);

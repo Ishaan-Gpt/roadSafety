@@ -17,3 +17,5 @@ export const STOPS = [['7 Mar', D.one], ['19 Apr', D.light], ['19 Jul', D.july],
 const along = (d) => (d - D.start) / (D.end - D.start);
 export const STOP_AT = STOPS.map(([, d]) => along(d));
 export const railAt = (c) => (c < 4.86 ? along(dayAt(c)) : along(D.rule) + (1 - along(D.rule)) * Math.min(1, (c - 4.86) / 1));
+const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const DATE = (day) => { const d = new Date(Date.UTC(2015, 0, 1) + day * 864e5); return `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
