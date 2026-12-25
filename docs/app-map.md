@@ -38,7 +38,7 @@ Changing the hash in an open page moves it there without a reload.
 | Palash red | `app.html#road=nh2&date=2015-03-18` |
 | Work sheet | `app.html#road=nh2&km=497.75&panel=sheet` |
 | Did the work help? | `app.html#road=nh2&km=497.75&panel=work&workdone=2016-06-01` (cannot tell yet) |
-| Same check, a quiet stretch | `app.html#road=nh2&km=497.20&panel=work&workdone=2017-01-01` (reads "It is working". It is a what-if: no work is on record there, and the panel says so) |
+| Same check, a quiet stretch | `app.html#road=nh2&km=497.20&panel=work&workdone=2017-01-01` (reads "Fewer than expected". It is a what-if: no work is on record there, and the panel says so) |
 | Could this be luck? | `app.html#road=nh2&panel=luck&run=1` (20 scattered roads, about 10 s; the crashes fly to random places each round) |
 | Check our numbers | `app.html#panel=check` (runs on opening, about a second, 925 of 925) |
 | A messy register | `app.html#panel=register` then click `#try-sample`, or `app.html#road=sample&panel=register` |

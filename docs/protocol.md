@@ -50,3 +50,15 @@ The steady rule was set by that standard correction (Bonferroni), not tuned for 
 One mark passed and two failed. (1) **Fail:** steady places ran at 2.28 times their road's average, below the 3 we asked for. (2) **Fail:** 0.495 serious crashes per steady place a year against 0.538 at official black spots. (3) Pass: flashing came first on 104 of 150 black spots, 69.3%, a median of 527 days ahead.
 
 The likely reason: here a "road" is one road number inside one British council, often a few kilometres long, so its own average is a weak yardstick. On the 123 km Indian highway the steady light ran at 6 times the road's average. We have not tested that explanation, so we do not claim it. The rule was frozen here. Nothing was changed after this run except that the list keeps amendment 1's order, by number of walker and rider crashes.
+
+## Added on 25 December 2026: the head start against luck
+A strict reading of our own entry asked how often amber would come first if places meant nothing. We had not measured it. `bench/shuffle.mjs` now does.
+
+| | Real road | Scattered, 100 rounds |
+|---|---|---|
+| NH-2, black spots where amber came first | 33 of 62 | about 31 |
+| NH-2, median days ahead | 251 | 404 |
+| NH-9, black spots where amber came first | 16 of 34 | about 8 |
+| NH-9, median days ahead | 196 | 605 |
+
+On NH-2 the head start is no evidence that the light works, so we stopped using it as a headline. What luck does not explain is what came next: 242 serious crashes at the flashing places against 72 when scattered. The rule itself has not changed.

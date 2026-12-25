@@ -18,7 +18,7 @@ Amber Spot reads the crash records a highway already keeps and lights up a dange
 | So the permission and the money exist. What is missing is a list saying which places | our inference |
 
 ## The rule
-Same 500 m and same 3 years as the official rule. **Flashing amber:** 2 crashes on different days that involved someone on foot, cycling or on a two-wheeler, at least 1 serious, and more than this road's own average (under 5% chance). It means go and look. **Steady amber:** still holds after multiplying the chance by every stretch on the road. It means spend money here. Only records dated up to that day are ever read. Minor crashes count; the official rule ignores them.
+Same 500 m and same 3 years as the official rule. **Flashing amber:** at least 2 crashes on different days that involved someone on foot, cycling or on a two-wheeler, at least 1 serious, and more than this road's own average (under 5% chance). The bar rises as the road's record grows: 15 of the 48 NH-2 lights came on after two crashes, and by the end of 2017 it took eight. Say "as few as two". It means go and look. **Steady amber:** still holds after multiplying the chance by every stretch on the road. It means spend money here. Only records dated up to that day are ever read. Minor crashes count; the official rule ignores them.
 
 ## Results on NH-2, Barwa-Adda to Panagarh, 123 km, 2015 to 2017, 1,846 crashes (`bench/results-india.json`)
 | Claim | Number |
@@ -26,11 +26,13 @@ Same 500 m and same 3 years as the official rule. **Flashing amber:** 2 crashes 
 | Places that flashed | 48 (24 km of the 123) |
 | Crashes after the light, at those places, that killed or badly hurt someone on foot or two wheels | 242, with 43 deaths. That is 41% of all of them on the road |
 | Official black spots by the same records | 62, with 226 such crashes afterwards |
-| Black spots where amber came first | 33 of 62, a median of 251 days ahead |
+| Serious crashes at flashing places afterwards, if the same crashes fell at random | 72 on average, against 242 real; 0 of 100 rounds matched |
+| Black spots where amber came first | 33 of 62, a median of 251 days ahead. **Never use as proof:** scattered at random it is about 31, a median of 404 days ahead |
+| Scattered roads with at least one steady light | 59 of 100 |
 | Steady places | 17. Hit at 6 times the road's average rate, against 3.8 times at official black spots |
 | Flashing places hit again (serious) within a year | 37 of the 42 with a full year on record |
 | Scatter the same crashes at random (100 rounds): steady lights | 0.9 on average, against 17 real |
-| Scatter the same crashes at random: official black spots | about 95, against 62 real. On a road this busy the official rule cannot tell a dangerous place from an average one |
+| Scatter the same crashes at random: official black spots | about 95, against 62 real. On a road this busy the rule can be met by chance. The real spots are still worse than average (3.8 times), so never say the rule cannot tell |
 
 ## The story of kilometre 497.75
 Three riders came down there in six weeks: 7 March, 8 March and 19 April 2015. Amber flashed on 19 April 2015. It went steady on 19 July 2015, the day a rider was killed. Two pedestrians were killed there on consecutive nights, 13 and 14 March 2016. The official rule was met on 25 May 2016, 402 days after the light. Three people died in between, and five by the end of 2017. (Records 86, 88, 151, 291, 636, 639, 735, 1783, 1850.)
@@ -44,7 +46,7 @@ Kilometre 492.05: flashed 8 March 2015; in 2016 and 2017 pedestrian after pedest
 | B roads | 150 | 104 (69.3%) | 527 days |
 | **All** | **1,394** | **1,016 (73%)** | |
 
-Marks were written down and committed before each run (`docs/protocol.md`). Every pass and every fail is on that page.
+The scatter test has not been run on British roads. Marks were written down and committed before each run (`docs/protocol.md`). Every pass and every fail is on that page.
 
 ## Where it fails, said plainly
 - **NH-9 Pune to Solapur:** crashes there hardly repeat in the same places. 41 places flashed, then saw 30 of 185 serious crashes. Only 3 turned steady. On such a road, treat the whole corridor, not spots. 2016 is also missing from that file.

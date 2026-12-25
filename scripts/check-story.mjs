@@ -15,7 +15,7 @@ for (const never of ['would have saved', 'prevents', 'predicts deaths', 'first i
 // every figure on the page has to be on the facts sheet; what is left is counting (steps, chapters) and the two counters that start empty
 const known = facts.replace(/\s+/g, ' '), counting = new Set(['1', '2', '3', '4', '5', '7', '8', '9', '10', '11', '28', '123', '2027', '3.0', '4.0', '47', '95']);
 for (const n of new Set(words.match(/\d[\d,.]*\d|\d/g))) ok(`${n} is on the facts sheet`, known.includes(n) || counting.has(n));
-ok('chapter six counts what the engine counted', words.includes(`${road.totals.lights} places`) && words.includes(`Of the ${road.totals.black} that`) && words.includes(`${road.totals.first} had their light first, by a median of ${road.totals.median} days`));
+ok('chapter six counts what the engine counted', words.includes(`${road.totals.lights} places`) && words.includes('Another 242 serious crashes') && words.includes('Luck alone would give 72') && words.includes(`${road.totals.first} of ${road.totals.black} black spots`));
 ok('the luck figures are the hundred rounds', Math.round(road.luck.flashing) === 47 && road.luck.steady === 0.9 && road.luck.official === 95 && road.luck.rounds === 100, JSON.stringify(road.luck));
 for (const f of [...html.matchAll(/(?:href|src|srcset|content|poster)="((?:site|app|docs|bench)[^"#?]*)"/g)].map((m) => m[1])) ok(`${f} is in the repository`, await there(f));
 for (let i = 1; i <= 7; i++) for (const t of ['', '-tall']) ok(`still ${i}${t}`, await there(`site/story/stills/${i}${t}.webp`));

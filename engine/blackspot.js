@@ -1,4 +1,4 @@
-// India's official black-spot rule, replayed exactly: a stretch of about 500 m where, within three years, there were
+// India's official black-spot rule, replayed over a rolling three years (the protocol counts calendar years): a stretch of about 500 m where, within three years, there were
 // five crashes with a death or grievous injury, or ten deaths.
 import { YEAR, isSerious } from './records.js';
 

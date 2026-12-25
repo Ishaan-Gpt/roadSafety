@@ -17,7 +17,7 @@ export function followUp(road, i, workDone, today) {
   const verdict = fewer < 0.1 ? 'working' : more < 0.1 && after > expected ? 'worse' : 'cannot tell';
   const quiet = Math.ceil(((Math.log(10) / rate) * 12)); // months without a crash before we would call it working
   const months = Math.round((today - workDone) / DAY / 30.4);
-  const text = verdict === 'working' ? `${after} crashes in ${months} months where ${expected.toFixed(1)} were expected. The fix is working.`
+  const text = verdict === 'working' ? `${after} crashes in ${months} months where ${expected.toFixed(1)} were expected. That is fewer than chance explains. An engineer still has to say whether the work did it.`
     : verdict === 'worse' ? `${after} crashes in ${months} months where ${expected.toFixed(1)} were expected. This stretch is getting worse.`
       : `${after} crashes in ${months} months where ${expected.toFixed(1)} were expected. Too close to call; ${quiet} quiet months would settle it.`;
   return { verdict, text, before, after, expected, quiet, months, rate };

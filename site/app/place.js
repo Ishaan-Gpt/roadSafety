@@ -6,7 +6,7 @@ import { sheet as canvasSheet, tally } from './paint.js';
 import { analyse, sheet } from '../../engine/analyse.js';
 import { followUp } from '../../engine/followup.js';
 import { judge, isExposed, AMBER } from '../../engine/amber.js';
-import { APPROVAL } from '../../engine/fixes.js';
+import { APPROVAL, recommend } from '../../engine/fixes.js';
 import { gap, isSerious } from '../../engine/records.js';
 
 /** The same spot with nothing in it that came after day t. */
@@ -14,7 +14,7 @@ export function asOf(road, spot, t) {
   const steady = spot.steady && spot.steady.t <= t ? spot.steady : null, later = spot.later.filter((r) => r.date <= t), black = spot.black && spot.black <= t ? spot.black : null;
   let meaning = spot.meaning;
   if (spot.steady && !steady) meaning = road.flashingText ||= road.spots.find((p) => !p.steady)?.meaning ?? analyse(road.list.filter((r) => r.date <= spot.lit), { [road.road]: road.km })[0].spots.find((p) => p.at.id === spot.at.id)?.meaning ?? '';
-  return { ...spot, steady, black, lead: black && black > spot.lit ? Math.round((black - spot.lit) / DAY) : null, later, laterSerious: later.filter(isSerious), laterDeaths: later.reduce((n, r) => n + (r.deaths || 0), 0), meaning };
+  return { ...spot, fixes: recommend([...spot.hits, ...later]), steady, black, lead: black && black > spot.lit ? Math.round((black - spot.lit) / DAY) : null, later, laterSerious: later.filter(isSerious), laterDeaths: later.reduce((n, r) => n + (r.deaths || 0), 0), meaning };
 }
 const words = (text) => text.replace(/\d{4}-\d{2}-\d{2}/g, (d) => date(Date.parse(d)));
 const crashLine = (r) => h('li.crash', { 'data-record': r.id }, icon(whoIcon(r), 24), h('div', h('p', h('b', date(r.date)), hour(r) ? `, ${hour(r)}` : ''), h('p.sub', `${cap(who(r))}${how(r) ? `, ${how(r)}` : ''}. ${cap(HARM[r.severity])}${r.deaths > 1 ? `s, ${r.deaths} people` : ''}.`), h('p.ref', [Number.isFinite(r.km) && `km ${kmSign(r.km)}`, r.id != null && `record ${r.id}`].filter(Boolean).join(', '))));
@@ -80,6 +80,7 @@ export function sheetView(app) {
     h('h3', 'Why this stretch'), h('p', `${v.summary} ${words(v.meaning)}`),
     h('h3', 'Evidence on the day it lit'),
     h('table.paper-table', h('thead', h('tr', ['No.', 'Date', 'Hour', km && 'Kilometre', 'Who was involved', 'How', 'Harm', 'Record'].filter(Boolean).map((c) => h('th', { scope: 'col' }, c)))), h('tbody', v.hits.map((r, i) => h('tr', h('td', String(i + 1)), h('td', date(r.date)), h('td', r.hour != null ? `${String(r.hour).padStart(2, '0')}:00` : 'not noted'), km && h('td', kmSign(r.km)), h('td', (r.users || []).map((q) => PEOPLE[q] || cap(q)).join(', ')), h('td', how(r) ? cap(how(r)) : 'Not noted'), h('td', cap(HARM[r.severity])), h('td', r.id != null ? String(r.id) : ''))))),
+    v.later.length > 0 && h('p.paper-since', `Since then, ${plural(v.later.length, 'more crash', 'more crashes')} here involved people on foot or two wheels, ${num(v.laterSerious.length)} of them serious. The work below is chosen from all ${num(v.hits.length + v.later.length)}.`),
     h('h3', 'Recommended work'),
     h('ol.paper-work', v.fixes.map((f) => h('li', h('b', `${f.title}. `), f.what, h('span', `Reason: ${f.why}. Standard: ${f.standard}. ${f.effect ? `Known effect: ${f.effect} (${f.source}).` : 'There is no reliable figure for the effect, so measure it here.'}`)))),
     h('h3', 'Approval'), h('p', 'Up to ₹10 lakh: NHAI Project Director. Up to ₹25 lakh: NHAI Regional Officer.'),
@@ -88,7 +89,7 @@ export function sheetView(app) {
   ].filter(Boolean);
 }
 
-const WORD = { working: 'It is working', worse: 'It got worse', 'cannot tell': 'Cannot tell yet', 'not enough': 'Not enough to go on' };
+const WORD = { working: 'Fewer than expected', worse: 'More than expected', 'cannot tell': 'Cannot tell yet', 'not enough': 'Not enough to go on' };
 export function workPanel(app) {
   const { road, spot, t, own } = app, start = clamp(app.workDone ?? spot.lit + 90 * DAY, spot.lit, Math.max(spot.lit, t));
   const out = h('div#verdict', { 'aria-live': 'polite' }), input = h('input#work-date', { type: 'date', min: isoDay(spot.lit), max: isoDay(t), value: isoDay(start), 'data-control': 'work-date' });

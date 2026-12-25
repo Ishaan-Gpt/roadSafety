@@ -56,7 +56,7 @@ A limewashed wall with a yellow head slides up over the evening, so the proof is
 | Part | What it says | How |
 |---|---|---|
 | Luck? | About 47 places flash even when the crashes are scattered at random, so flashing only asks for a visit. Steady comes on about once | The same three counts on the real road and on a scattered one. The scattered lights are the first three of the hundred rounds in `bench/shuffle.mjs`, at the kilometres where they fell, and the button goes through them |
-| The proof, The limits | The results, and the places where it does not work | Two parts set exactly alike, one after the other: one figure, one sentence, one paragraph and three painted lines each |
+| Proof, Limits | The results, and the places where it does not work | Two parts set exactly alike, one after the other: one figure, one sentence, one paragraph and three painted lines each |
 | Tomorrow | From the register to the check afterwards, in five steps | The wall stands still while the steps pass. The pictures are the real tool, taken by `scripts/capture-app.mjs` |
 | The film | The film | The file in `video/out`. If it is not there, the section and the link to it take themselves away |
 | Go and look | Somebody has stopped beside the stone | The live world again, at dusk, with one figure nobody should take for a real person |
