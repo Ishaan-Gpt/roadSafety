@@ -1,0 +1,49 @@
+{
+ "rounds": 100,
+ "NH-2 Barwa-Adda–Panagarh": {
+  "flashing": {
+   "places": 48,
+   "places_if_random": 46.6,
+   "serious_after": 242,
+   "serious_after_if_random": 72.1,
+   "rounds_matching_serious_after": 0
+  },
+  "steady": {
+   "places": 17,
+   "places_if_random": 0.9,
+   "serious_after": 131,
+   "serious_after_if_random": 1,
+   "rounds_matching_serious_after": 0
+  },
+  "official": {
+   "places": 62,
+   "places_if_random": 95,
+   "serious_after": 226,
+   "serious_after_if_random": 72.5,
+   "rounds_matching_serious_after": 0
+  }
+ },
+ "NH-9 Pune–Solapur": {
+  "flashing": {
+   "places": 41,
+   "places_if_random": 36,
+   "serious_after": 30,
+   "serious_after_if_random": 16.4,
+   "rounds_matching_serious_after": 0
+  },
+  "steady": {
+   "places": 3,
+   "places_if_random": 0.9,
+   "serious_after": 4,
+   "serious_after_if_random": 0.5,
+   "rounds_matching_serious_after": 0
+  },
+  "official": {
+   "places": 34,
+   "places_if_random": 19.5,
+   "serious_after": 9,
+   "serious_after_if_random": 3.8,
+   "rounds_matching_serious_after": 1
+  }
+ }
+}

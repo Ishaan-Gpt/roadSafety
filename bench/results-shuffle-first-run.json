@@ -1,0 +1,19 @@
+{
+ "rounds": 300,
+ "NH-2 Barwa-Adda–Panagarh": {
+  "lit": 48,
+  "lit_if_random": 46.1,
+  "random_95th": 52,
+  "serious_after": 242,
+  "serious_after_if_random": 71,
+  "rounds_with_as_many_serious_after": 0
+ },
+ "NH-9 Pune–Solapur": {
+  "lit": 41,
+  "lit_if_random": 35.9,
+  "random_95th": 42,
+  "serious_after": 30,
+  "serious_after_if_random": 16.8,
+  "rounds_with_as_many_serious_after": 2
+ }
+}

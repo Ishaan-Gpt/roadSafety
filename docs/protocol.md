@@ -30,3 +30,18 @@ Two marks passed and one failed. (1) Pass: 5 against 1 in 2024 and 12 against 8 
 
 ## Amendment 1, written before running it
 The rule that lights a stretch stays the same. Only the order of the list changes: most walker and rider crashes first, ties broken by the smaller chance. Because the rural file has now been seen, this order is tested on roads nobody here has looked at: **urban A roads**, same years, same adapter (`bench/run.mjs uk-urban`). It passes if, at the official list's length on both dates, amber catches more than the official list and at least as many as the "most serious crashes" list.
+
+## Result of amendment 1
+Pass. On urban A roads (145,958 crashes) and at the official list's length, amber caught 779 against 683 in 2024 and 904 against 774 in 2025, and beat "most serious crashes" (677 and 777). Amber came first on 881 of 1,171 black spots, a median of 467 days ahead. A plain count of walker and rider crashes still did better at equal length (831 and 952). So who you count matters more than how you score it.
+
+## What the shuffle check taught us, and amendment 2
+`bench/shuffle.mjs` keeps every crash and date on the Indian highways but scatters the places at random. Our first light came on in about as many places as on the real road (46.1 against 48, saved in `bench/results-shuffle-first-run.json`). Each single look had a 5% chance of being luck, but the rule looks at hundreds of places on hundreds of days. The same check on India's official rule gives about 95 random "black spots" on NH-2, more than the 62 real ones, because five serious crashes in 500 m is close to that road's average.
+
+So the light now has two stages, like a real signal:
+- **Flashing** is the original rule, unchanged. It means go and look. We say openly that luck can cause it.
+- **Steady** asks for more: the chance, multiplied by the number of stretches on that road, must stay under 5%. It means spend money here.
+
+The steady rule was set by that standard correction (Bonferroni), not tuned for performance. It is tested on roads not used so far: **every B road in Great Britain**, 2021 to 2025 (`bench/run.mjs uk-b`). It passes if:
+1. after turning steady, a place sees at least 3 times its road's average rate of killed and badly hurt walkers, cyclists and riders;
+2. that rate per place per year is at least 1.5 times the rate at official black spots;
+3. flashing comes first on at least half of the places that later meet the official rule.

@@ -1,11 +1,12 @@
 // The Amber Spot rule. India's official rule waits for five serious crashes of any kind in 500 m. This one watches the
-// people with no metal around them (walking, cycling, on a two-wheeler), counts their minor crashes too, and asks for
-// proof before it lights a stretch: the crashes must repeat, one must have been serious, and there must be clearly more
-// of them than this road's own average would put there by chance.
+// people with no metal around them (walking, cycling, on a two-wheeler) and counts their minor crashes too. It has two
+// lights, like a real signal:
+//   flashing: the crashes repeat, one was serious, and it is more than this road's average. Go and look. Luck can still do this.
+//   steady:   the pattern holds even after allowing for every stretch on the road we could have picked. Spend money here.
 import { YEAR, DAY, isSerious, gap } from './records.js';
 import { poissonTail } from './stats.js';
 
-export const AMBER = { stretch: 500, years: 3, crashes: 2, serious: 1, days: 2, chance: 0.05 };
+export const AMBER = { stretch: 500, years: 3, crashes: 2, serious: 1, days: 2, chance: 0.05, proof: 0.05 };
 const EXPOSED = new Set(['pedestrian', 'cyclist', 'two-wheeler']);
 /** Did this crash involve someone walking, cycling or riding a two-wheeler? */
 export const isExposed = (r) => (r.users || []).some((u) => EXPOSED.has(u));
@@ -33,7 +34,8 @@ export function background(road, t, rule = AMBER) {
 
 /**
  * Judge the stretch centred on record i with only what was known on date t.
- * Always returns the evidence and, when it is not lit, the plain reason why.
+ * Always returns the evidence and, when it is not lit, the plain reason why. `steady` is the strict light: the chance times
+ * the number of stretches on the road (Bonferroni), because a rare thing somewhere on a long road is not rare at all.
  */
 export function judge(road, i, t, rule = AMBER, average = null) {
   const hits = [];
@@ -44,13 +46,13 @@ export function judge(road, i, t, rule = AMBER, average = null) {
   }
   const serious = hits.filter((j) => isSerious(road.list[j])).length;
   const days = new Set(hits.map((j) => Math.floor(road.list[j].date / DAY))).size;
-  const out = { lit: false, hits, serious, days, expected: null, chance: null, reason: null };
+  const out = { lit: false, steady: false, hits, serious, days, expected: null, chance: null, reason: null };
   if (hits.length < rule.crashes || days < rule.days) return { ...out, reason: hits.length ? 'only one day on record: not a pattern yet' : 'nobody on foot or two wheels hurt here' };
   if (serious < rule.serious) return { ...out, reason: 'repeats, but nobody killed or badly hurt yet' };
   out.expected = average ?? background(road, t, rule);
   out.chance = poissonTail(hits.length, out.expected);
   if (out.chance >= rule.chance) return { ...out, reason: `no worse than this road's average (${out.expected.toFixed(1)} expected, ${hits.length} seen)` };
-  return { ...out, lit: true };
+  return { ...out, lit: true, steady: out.chance * stretches(road, t) < rule.proof };
 }
 
 /**
@@ -71,6 +73,7 @@ export function replay(road, test) {
   return lit;
 }
 export const amberTest = (rule = AMBER) => (road, i, t) => { const j = judge(road, i, t, rule); return j.lit ? j : null; };
+export const steadyTest = (rule = AMBER) => (road, i, t) => { const j = judge(road, i, t, rule); return j.steady ? j : null; };
 
 /** The list an engineer would hold on date t: every place that qualifies, strongest first, 500 m apart. */
 export function listOn(road, t, score) {

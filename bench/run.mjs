@@ -1,14 +1,16 @@
 // The benchmark. Usage: node bench/run.mjs            (Indian highways, data in the repo)
 //                       node bench/run.mjs uk         (UK rural hold-out, needs scripts/prepare_uk.mjs first)
 //                       node bench/run.mjs uk-urban   (UK urban hold-out for amendment 1, prepare_uk.mjs ... urban)
+//                       node bench/run.mjs uk-b       (UK B-road hold-out for amendment 2, prepare_uk.mjs ... b)
 // Every number in the README, the site, the deck and the video comes from the JSON this writes.
 import fs from 'node:fs';
 import { index, isSerious, gap, YEAR, DAY, iso } from '../engine/records.js';
 import { meetsOfficial } from '../engine/blackspot.js';
-import { AMBER, isExposed, judge, replay, amberTest, listOn, stretches } from '../engine/amber.js';
+import { AMBER, isExposed, judge, replay, amberTest, steadyTest, listOn, stretches } from '../engine/amber.js';
 import { median } from '../engine/stats.js';
 
-const urban = process.argv[2] === 'uk-urban', uk = urban || process.argv[2] === 'uk';
+const set = process.argv[2], uk = ['uk', 'uk-urban', 'uk-b'].includes(set);
+const NAME = { uk: 'UK rural A roads', 'uk-urban': 'UK urban A roads', 'uk-b': 'UK B roads' };
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
 const target = (r) => isExposed(r) && isSerious(r); // what we try to prevent: someone on foot or two wheels killed or badly hurt
 const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
@@ -18,7 +20,7 @@ const inWindow = (road, i, t, f) => { let n = 0; for (const j of road.near[i]) {
 const cache = new Map();
 const averageOn = (road, t) => { const k = `${road.road}|${t}`; if (!cache.has(k)) { let n = 0; for (const r of road.list) { if (r.date > t) break; if (r.date > t - AMBER.years * YEAR && isExposed(r)) n++; } cache.set(k, n / stretches(road, t)); } return cache.get(k); };
 const LISTS = {
-  amber: (road, i, t) => { const j = judge(road, i, t, AMBER, averageOn(road, t)); return j.lit ? j.hits.length + 1 - j.chance : null; },
+  amber: (road, i, t) => { const j = judge(road, i, t, AMBER, averageOn(road, t)); return j.lit ? (j.steady ? 1000 : 0) + j.hits.length + 1 - j.chance : null; },
   official: (road, i, t) => { const m = meetsOfficial(road, i, t); return m ? m.crashes + m.deaths / 10 : null; },
   'most serious crashes': (road, i, t) => inWindow(road, i, t, isSerious) || null,
   'most crashes of any kind': (road, i, t) => inWindow(road, i, t, () => true) || null,
@@ -26,26 +28,35 @@ const LISTS = {
 };
 const nextYear = (s, t) => s.road.near[s.i].filter((j) => { const r = s.road.list[j]; return r.date > t && r.date <= t + YEAR && target(r); }).map((j) => s.road.list[j]);
 
-function evaluate(name, roads, dates) {
-  let black = 0, first = 0, sameDay = 0, lit = 0, litYears = 0, litAfter = 0, average = 0, blackAfter = 0;
-  const leads = [], litTotal = new Set(), blackTotal = new Set(), events = roads.flatMap((r) => r.list.filter(target));
-  const perRoad = [];
+/** What happened after each light came on, against the same road's average for the same length of time. */
+function aftermath(roads, lights) {
+  let places = 0, years = 0, crashes = 0, average = 0, full = 0, again = 0;
+  const seen = new Set();
   for (const road of roads) {
-    const end = road.end, amber = replay(road, amberTest()), official = replay(road, (r, i, t) => meetsOfficial(r, i, t));
-    lit += amber.length; black += official.length;
-    const span = (end - road.start) / YEAR, base = road.list.filter(target).length / stretches(road, end) / span;
-    for (const s of amber) {
-      const after = road.near[s.i].filter((j) => road.list[j].date > s.t && target(road.list[j]));
-      after.forEach((j) => litTotal.add(road.list[j]));
-      litAfter += after.length; litYears += (end - s.t) / YEAR; average += (base * (end - s.t)) / YEAR;
+    const base = road.list.filter(target).length / stretches(road, road.end) / ((road.end - road.start) / YEAR);
+    for (const s of lights.get(road)) {
+      const after = road.near[s.i].map((j) => road.list[j]).filter((r) => r.date > s.t && target(r));
+      after.forEach((r) => seen.add(r));
+      places++; crashes += after.length; years += (road.end - s.t) / YEAR; average += (base * (road.end - s.t)) / YEAR;
+      if (s.t <= road.end - YEAR) { full++; if (after.some((r) => r.date <= s.t + YEAR)) again++; }
     }
-    for (const b of official) {
-      road.near[b.i].forEach((j) => { if (road.list[j].date > b.t && target(road.list[j])) blackTotal.add(road.list[j]); });
-      const a = amber.filter((s) => gap(road.list[s.i], road.list[b.i]) <= AMBER.stretch).sort((p, q) => p.t - q.t)[0];
-      if (a && a.t < b.t) { first++; leads.push((b.t - a.t) / DAY); } else if (a && a.t === b.t) sameDay++;
-    }
-    perRoad.push({ road: road.road, lit: amber.map((s) => ({ km: road.list[s.i].km, on: iso(s.t), crashes: s.hits.length, serious: s.serious, chance: round(s.chance, 4) })), black: official.map((s) => ({ km: road.list[s.i].km, on: iso(s.t) })) });
   }
+  const all = roads.reduce((n, r) => n + r.list.filter(target).length, 0);
+  return { places, serious_after: seen.size, share_after: pct(seen.size, all), per_place_year: round(crashes / years, 3), times_road_average: round(crashes / average), again_within_a_year: again, with_a_full_year: full };
+}
+
+function evaluate(name, roads, dates) {
+  const each = (test) => new Map(roads.map((r) => [r, replay(r, test)]));
+  const flashing = each(amberTest()), steady = each(steadyTest()), black = each((r, i, t) => meetsOfficial(r, i, t));
+  const lead = (lights) => {
+    let first = 0; const days = [];
+    for (const road of roads) for (const b of black.get(road)) {
+      const a = lights.get(road).filter((s) => gap(road.list[s.i], road.list[b.i]) <= AMBER.stretch).sort((p, q) => p.t - q.t)[0];
+      if (a && a.t < b.t) { first++; days.push((b.t - a.t) / DAY); }
+    }
+    const n = [...black.values()].reduce((s, l) => s + l.length, 0);
+    return { black_spots: n, amber_first: first, share: pct(first, n), median_days: days.length ? Math.round(median(days)) : null };
+  };
   // Same number of stretches, chosen on the same day with the same records: who catches more of the next year's victims?
   const budget = [];
   for (const day of dates) {
@@ -59,21 +70,19 @@ function evaluate(name, roads, dates) {
     }
   }
   return {
-    name, crashes: roads.reduce((s, r) => s + r.list.length, 0), roads: roads.length, serious_exposed: events.length,
-    amber: { lit, serious_after: litTotal.size, share_after: pct(litTotal.size, events.length), per_stretch_year: round(litAfter / litYears, 3), times_road_average: round(litAfter / average) },
-    official: { listed: black, serious_after: blackTotal.size, share_after: pct(blackTotal.size, events.length) },
-    earlier: { black_spots: black, amber_first: first, same_day: sameDay, share: pct(first, black), median_days: leads.length ? Math.round(median(leads)) : null },
-    budget, perRoad,
+    name, crashes: roads.reduce((s, r) => s + r.list.length, 0), roads: roads.length, serious_exposed: roads.reduce((n, r) => n + r.list.filter(target).length, 0),
+    flashing: aftermath(roads, flashing), steady: aftermath(roads, steady), official: aftermath(roads, black), earlier: lead(flashing), earlier_steady: lead(steady), budget,
+    perRoad: roads.map((road) => ({ road: road.road, flashing: flashing.get(road).map((s) => ({ km: road.list[s.i].km, on: iso(s.t), crashes: s.hits.length, serious: s.serious, chance: round(s.chance, 5) })), steady: steady.get(road).map((s) => ({ km: road.list[s.i].km, on: iso(s.t) })), black: black.get(road).map((s) => ({ km: road.list[s.i].km, on: iso(s.t) })) })),
   };
 }
 
 const started = performance.now();
 let out;
 if (uk) {
-  const { records } = read(urban ? '../data/local/uk-urban.json' : '../data/local/uk.json');
+  const { records } = read(`../data/local/${set}.json`);
   const roads = index(records, AMBER.stretch / 2);
   for (const r of roads) { r.start = Date.UTC(2021, 0, 1); r.end = Date.UTC(2026, 0, 1); }
-  out = evaluate(`UK ${urban ? 'urban' : 'rural'} A roads, 2021 to 2025`, roads, ['2024-01-01', '2025-01-01']);
+  out = evaluate(`${NAME[set]}, 2021 to 2025`, roads, ['2024-01-01', '2025-01-01']);
   delete out.perRoad;
 } else {
   const { records } = read('../data/nhai.json');
@@ -83,12 +92,11 @@ if (uk) {
   const pick = (k) => roads.filter((r) => r.road.startsWith(k));
   out = { nh2: evaluate('NH-2 Barwa-Adda–Panagarh, 2015 to 2017', pick('NH-2'), ['2016-01-01', '2017-01-01']), nh9: evaluate('NH-9 Pune–Solapur, 2013 to 2018', pick('NH-9'), ['2014-01-01', '2015-01-01', '2018-01-01']) };
 }
-fs.writeFileSync(new URL(uk ? (urban ? './results-uk-urban.json' : './results-uk.json') : './results-india.json', import.meta.url), JSON.stringify(out, null, 1));
+fs.writeFileSync(new URL(uk ? `./results-${set}.json` : './results-india.json', import.meta.url), JSON.stringify(out, null, 1));
 for (const r of uk ? [out] : Object.values(out)) {
   console.log(`\n${r.name}\n  ${r.crashes} crashes, ${r.serious_exposed} killed or badly hurt a walker, cyclist or rider`);
-  console.log(`  amber: ${r.amber.lit} stretches, then ${r.amber.serious_after} more serious (${r.amber.share_after}%), ${r.amber.times_road_average}x the road average`);
-  console.log(`  official: ${r.official.listed} black spots, then ${r.official.serious_after} more (${r.official.share_after}%)`);
-  console.log(`  amber lit first on ${r.earlier.amber_first} of ${r.earlier.black_spots} black spots (${r.earlier.share}%), median ${r.earlier.median_days} days ahead`);
+  for (const k of ['flashing', 'steady', 'official']) console.log(`  ${k.padEnd(9)} ${r[k].places} places, then ${r[k].serious_after} more serious (${r[k].share_after}%), ${r[k].per_place_year} per place a year, ${r[k].times_road_average}x the road average, hit again within a year ${r[k].again_within_a_year} of ${r[k].with_a_full_year}`);
+  console.log(`  flashing came first on ${r.earlier.amber_first} of ${r.earlier.black_spots} black spots (${r.earlier.share}%), median ${r.earlier.median_days} days ahead; steady on ${r.earlier_steady.amber_first}, ${r.earlier_steady.median_days} days`);
   for (const b of r.budget) console.log(`  ${b.day} · ${b.stretches} stretches each · ${b.serious_next_year} in the next year · ` + Object.entries(b.caught).map(([k, v]) => `${k} ${v.crashes} (${v.share}%${v.listed < b.stretches ? `, only ${v.listed} listed` : ''})`).join(' · '));
 }
 console.log(`\n${Math.round(performance.now() - started)} ms`);

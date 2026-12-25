@@ -4,24 +4,44 @@
   "crashes": 1846,
   "roads": 1,
   "serious_exposed": 584,
-  "amber": {
-   "lit": 48,
+  "flashing": {
+   "places": 48,
    "serious_after": 242,
    "share_after": 41.4,
-   "per_stretch_year": 2.551,
-   "times_road_average": 3.22
+   "per_place_year": 2.551,
+   "times_road_average": 3.22,
+   "again_within_a_year": 37,
+   "with_a_full_year": 42
+  },
+  "steady": {
+   "places": 17,
+   "serious_after": 131,
+   "share_after": 22.4,
+   "per_place_year": 4.756,
+   "times_road_average": 6,
+   "again_within_a_year": 11,
+   "with_a_full_year": 12
   },
   "official": {
-   "listed": 62,
+   "places": 62,
    "serious_after": 226,
-   "share_after": 38.7
+   "share_after": 38.7,
+   "per_place_year": 3.035,
+   "times_road_average": 3.83,
+   "again_within_a_year": 33,
+   "with_a_full_year": 38
   },
   "earlier": {
    "black_spots": 62,
    "amber_first": 33,
-   "same_day": 1,
    "share": 53.2,
    "median_days": 251
+  },
+  "earlier_steady": {
+   "black_spots": 62,
+   "amber_first": 7,
+   "share": 11.3,
+   "median_days": 60
   },
   "budget": [
    {
@@ -156,146 +176,146 @@
   "perRoad": [
    {
     "road": "NH-2 Barwa-Adda–Panagarh",
-    "lit": [
+    "flashing": [
      {
       "km": 498.3,
       "on": "2015-01-30",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0012
+      "chance": 0.00115
      },
      {
       "km": 496.5,
       "on": "2015-02-08",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.002
+      "chance": 0.00203
      },
      {
       "km": 493.35,
       "on": "2015-02-16",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0028
+      "chance": 0.00284
      },
      {
       "km": 492.05,
       "on": "2015-03-08",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.006
+      "chance": 0.00602
      },
      {
       "km": 495.9,
       "on": "2015-03-09",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0069
+      "chance": 0.00687
      },
      {
       "km": 495.25,
       "on": "2015-03-10",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0073
+      "chance": 0.00732
      },
      {
       "km": 499.1,
       "on": "2015-03-15",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0082
+      "chance": 0.00825
      },
      {
       "km": 494.7,
       "on": "2015-04-01",
       "crashes": 2,
       "serious": 2,
-      "chance": 0.0108
+      "chance": 0.01079
      },
      {
       "km": 497.75,
       "on": "2015-04-19",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0011
+      "chance": 0.00114
      },
      {
       "km": 501.3,
       "on": "2015-04-22",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0188
+      "chance": 0.01877
      },
      {
       "km": 482.75,
       "on": "2015-04-29",
       "crashes": 2,
       "serious": 2,
-      "chance": 0.0202
+      "chance": 0.02017
      },
      {
       "km": 423.76,
       "on": "2015-05-08",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0286
+      "chance": 0.02856
      },
      {
       "km": 491.2,
       "on": "2015-05-10",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0311
+      "chance": 0.03105
      },
      {
       "km": 508.25,
       "on": "2015-05-25",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0418
+      "chance": 0.04182
      },
      {
       "km": 493.9,
       "on": "2015-06-07",
       "crashes": 2,
       "serious": 2,
-      "chance": 0.0487
+      "chance": 0.04866
      },
      {
       "km": 456.6,
       "on": "2015-06-09",
       "crashes": 2,
       "serious": 2,
-      "chance": 0.0497
+      "chance": 0.04966
      },
      {
       "km": 489.39,
       "on": "2015-08-03",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0126
+      "chance": 0.01264
      },
      {
       "km": 420.36,
       "on": "2015-10-17",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0276
+      "chance": 0.02757
      },
      {
       "km": 403.08,
       "on": "2015-10-21",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0298
+      "chance": 0.02982
      },
      {
       "km": 500.3,
       "on": "2015-10-25",
       "crashes": 3,
       "serious": 3,
-      "chance": 0.0312
+      "chance": 0.03122
      },
      {
       "km": 422.52,
@@ -309,70 +329,70 @@
       "on": "2015-10-28",
       "crashes": 3,
       "serious": 2,
-      "chance": 0.0327
+      "chance": 0.03266
      },
      {
       "km": 436.32,
       "on": "2015-11-10",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0356
+      "chance": 0.03563
      },
      {
       "km": 487.8,
       "on": "2015-11-26",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0387
+      "chance": 0.03873
      },
      {
       "km": 431.7,
       "on": "2015-12-01",
       "crashes": 3,
       "serious": 2,
-      "chance": 0.0414
+      "chance": 0.04142
      },
      {
       "km": 507,
       "on": "2015-12-05",
       "crashes": 3,
       "serious": 3,
-      "chance": 0.0431
+      "chance": 0.04308
      },
      {
       "km": 490.15,
       "on": "2015-12-11",
       "crashes": 3,
       "serious": 2,
-      "chance": 0.0459
+      "chance": 0.04591
      },
      {
       "km": 487.25,
       "on": "2015-12-12",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0465
+      "chance": 0.04649
      },
      {
       "km": 434.32,
       "on": "2015-12-20",
       "crashes": 3,
       "serious": 3,
-      "chance": 0.0494
+      "chance": 0.04943
      },
      {
       "km": 497.2,
       "on": "2016-01-23",
       "crashes": 4,
       "serious": 3,
-      "chance": 0.0136
+      "chance": 0.01362
      },
      {
       "km": 492.7,
       "on": "2016-02-03",
       "crashes": 4,
       "serious": 4,
-      "chance": 0.016
+      "chance": 0.01597
      },
      {
       "km": 434.96,
@@ -386,112 +406,182 @@
       "on": "2016-03-18",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0304
+      "chance": 0.03038
      },
      {
       "km": 424.6,
       "on": "2016-03-24",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0334
+      "chance": 0.03345
      },
      {
       "km": 486.65,
       "on": "2016-05-02",
       "crashes": 4,
       "serious": 3,
-      "chance": 0.0421
+      "chance": 0.04209
      },
      {
       "km": 425.25,
       "on": "2016-05-20",
       "crashes": 4,
       "serious": 3,
-      "chance": 0.0462
+      "chance": 0.04621
      },
      {
       "km": 438.42,
       "on": "2016-09-04",
       "crashes": 5,
       "serious": 1,
-      "chance": 0.0257
+      "chance": 0.02571
      },
      {
       "km": 501.85,
       "on": "2016-09-17",
       "crashes": 5,
       "serious": 4,
-      "chance": 0.0299
+      "chance": 0.02993
      },
      {
       "km": 484.75,
       "on": "2016-09-24",
       "crashes": 5,
       "serious": 4,
-      "chance": 0.0321
+      "chance": 0.03206
      },
      {
       "km": 430.14,
       "on": "2016-10-01",
       "crashes": 5,
       "serious": 5,
-      "chance": 0.0329
+      "chance": 0.03288
      },
      {
       "km": 488.4,
       "on": "2016-10-03",
       "crashes": 5,
       "serious": 4,
-      "chance": 0.0332
+      "chance": 0.03316
      },
      {
       "km": 433.42,
       "on": "2016-10-20",
       "crashes": 5,
       "serious": 5,
-      "chance": 0.0431
+      "chance": 0.04311
      },
      {
       "km": 486.1,
       "on": "2017-03-08",
       "crashes": 6,
       "serious": 5,
-      "chance": 0.0336
+      "chance": 0.03355
      },
      {
       "km": 425.92,
       "on": "2017-04-09",
       "crashes": 6,
       "serious": 5,
-      "chance": 0.0419
+      "chance": 0.04191
      },
      {
       "km": 482.15,
       "on": "2017-04-25",
       "crashes": 6,
       "serious": 4,
-      "chance": 0.0458
+      "chance": 0.04582
      },
      {
       "km": 504.2,
       "on": "2017-08-25",
       "crashes": 7,
       "serious": 6,
-      "chance": 0.0337
+      "chance": 0.03366
      },
      {
       "km": 435.52,
       "on": "2017-09-12",
       "crashes": 7,
       "serious": 4,
-      "chance": 0.0377
+      "chance": 0.03772
      },
      {
       "km": 437.07,
       "on": "2017-10-09",
       "crashes": 7,
       "serious": 4,
-      "chance": 0.0463
+      "chance": 0.04626
+     }
+    ],
+    "steady": [
+     {
+      "km": 498.45,
+      "on": "2015-02-25"
+     },
+     {
+      "km": 494.85,
+      "on": "2015-05-01"
+     },
+     {
+      "km": 496.5,
+      "on": "2015-05-06"
+     },
+     {
+      "km": 499.1,
+      "on": "2015-07-09"
+     },
+     {
+      "km": 497.75,
+      "on": "2015-07-19"
+     },
+     {
+      "km": 495.9,
+      "on": "2015-12-06"
+     },
+     {
+      "km": 501.35,
+      "on": "2016-01-14"
+     },
+     {
+      "km": 493.6,
+      "on": "2016-02-03"
+     },
+     {
+      "km": 492.3,
+      "on": "2016-02-06"
+     },
+     {
+      "km": 497.2,
+      "on": "2016-02-12"
+     },
+     {
+      "km": 494.25,
+      "on": "2016-05-13"
+     },
+     {
+      "km": 506.9,
+      "on": "2016-11-05"
+     },
+     {
+      "km": 491.25,
+      "on": "2017-07-01"
+     },
+     {
+      "km": 429.94,
+      "on": "2017-07-15"
+     },
+     {
+      "km": 488.65,
+      "on": "2017-07-30"
+     },
+     {
+      "km": 500.05,
+      "on": "2017-09-08"
+     },
+     {
+      "km": 493,
+      "on": "2017-10-09"
      }
     ],
     "black": [
@@ -752,24 +842,44 @@
   "crashes": 1383,
   "roads": 1,
   "serious_exposed": 185,
-  "amber": {
-   "lit": 41,
+  "flashing": {
+   "places": 41,
    "serious_after": 30,
    "share_after": 16.2,
-   "per_stretch_year": 0.262,
-   "times_road_average": 1.77
+   "per_place_year": 0.262,
+   "times_road_average": 1.77,
+   "again_within_a_year": 12,
+   "with_a_full_year": 37
+  },
+  "steady": {
+   "places": 3,
+   "serious_after": 4,
+   "share_after": 2.2,
+   "per_place_year": 0.474,
+   "times_road_average": 3.2,
+   "again_within_a_year": 0,
+   "with_a_full_year": 3
   },
   "official": {
-   "listed": 34,
+   "places": 34,
    "serious_after": 9,
-   "share_after": 4.9
+   "share_after": 4.9,
+   "per_place_year": 0.217,
+   "times_road_average": 1.47,
+   "again_within_a_year": 5,
+   "with_a_full_year": 17
   },
   "earlier": {
    "black_spots": 34,
    "amber_first": 16,
-   "same_day": 1,
    "share": 47.1,
    "median_days": 196
+  },
+  "earlier_steady": {
+   "black_spots": 34,
+   "amber_first": 1,
+   "share": 2.9,
+   "median_days": 978
   },
   "budget": [
    {
@@ -936,34 +1046,34 @@
   "perRoad": [
    {
     "road": "NH-9 Pune–Solapur",
-    "lit": [
+    "flashing": [
      {
       "km": 226,
       "on": "2013-11-15",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0025
+      "chance": 0.00245
      },
      {
       "km": 178.2,
       "on": "2014-01-25",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0218
+      "chance": 0.02176
      },
      {
       "km": 223.4,
       "on": "2014-01-25",
       "crashes": 2,
       "serious": 2,
-      "chance": 0.0218
+      "chance": 0.02176
      },
      {
       "km": 213,
       "on": "2014-01-25",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0218
+      "chance": 0.02176
      },
      {
       "km": 233,
@@ -977,77 +1087,77 @@
       "on": "2014-04-20",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0372
+      "chance": 0.03719
      },
      {
       "km": 194,
       "on": "2014-04-22",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0383
+      "chance": 0.03826
      },
      {
       "km": 232.4,
       "on": "2014-04-27",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0415
+      "chance": 0.04155
      },
      {
       "km": 173.2,
       "on": "2014-05-01",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0427
+      "chance": 0.04266
      },
      {
       "km": 241.6,
       "on": "2014-05-03",
       "crashes": 2,
       "serious": 1,
-      "chance": 0.0449
+      "chance": 0.04493
      },
      {
       "km": 235.2,
       "on": "2014-05-10",
       "crashes": 2,
       "serious": 2,
-      "chance": 0.0484
+      "chance": 0.04841
      },
      {
       "km": 204,
       "on": "2014-09-18",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0206
+      "chance": 0.02059
      },
      {
       "km": 173.8,
       "on": "2014-11-15",
       "crashes": 3,
       "serious": 3,
-      "chance": 0.0268
+      "chance": 0.02679
      },
      {
       "km": 185.5,
       "on": "2014-11-18",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0278
+      "chance": 0.02783
      },
      {
       "km": 183.6,
       "on": "2015-01-04",
       "crashes": 3,
       "serious": 2,
-      "chance": 0.0327
+      "chance": 0.03274
      },
      {
       "km": 152.3,
       "on": "2015-01-05",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0056
+      "chance": 0.00556
      },
      {
       "km": 168.8,
@@ -1061,14 +1171,14 @@
       "on": "2015-02-21",
       "crashes": 3,
       "serious": 1,
-      "chance": 0.0493
+      "chance": 0.04925
      },
      {
       "km": 230.4,
       "on": "2015-03-28",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0136
+      "chance": 0.01363
      },
      {
       "km": 219.6,
@@ -1082,21 +1192,21 @@
       "on": "2017-02-02",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0217
+      "chance": 0.02168
      },
      {
       "km": 178.8,
       "on": "2017-02-27",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0223
+      "chance": 0.02232
      },
      {
       "km": 177.6,
       "on": "2017-03-29",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0253
+      "chance": 0.02535
      },
      {
       "km": 184.4,
@@ -1110,119 +1220,133 @@
       "on": "2017-04-05",
       "crashes": 4,
       "serious": 3,
-      "chance": 0.0261
+      "chance": 0.02605
      },
      {
       "km": 218.2,
       "on": "2017-04-26",
       "crashes": 5,
       "serious": 1,
-      "chance": 0.0051
+      "chance": 0.00514
      },
      {
       "km": 190,
       "on": "2017-06-06",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0264
+      "chance": 0.02641
      },
      {
       "km": 221.2,
       "on": "2017-07-10",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0264
+      "chance": 0.02641
      },
      {
       "km": 210.6,
       "on": "2017-08-05",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0264
+      "chance": 0.02641
      },
      {
       "km": 242.6,
       "on": "2017-08-20",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0253
+      "chance": 0.02535
      },
      {
       "km": 228.6,
       "on": "2017-08-24",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0253
+      "chance": 0.02535
      },
      {
       "km": 186.2,
       "on": "2017-09-08",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.024
+      "chance": 0.02397
      },
      {
       "km": 225.3,
       "on": "2017-09-29",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0243
+      "chance": 0.02431
      },
      {
       "km": 187.8,
       "on": "2017-10-23",
       "crashes": 4,
       "serious": 3,
-      "chance": 0.0279
+      "chance": 0.02787
      },
      {
       "km": 239.7,
       "on": "2017-11-10",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0309
+      "chance": 0.03092
      },
      {
       "km": 191.6,
       "on": "2017-11-12",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.0313
+      "chance": 0.03132
      },
      {
       "km": 166.6,
       "on": "2017-12-14",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0342
+      "chance": 0.03417
      },
      {
       "km": 175.4,
       "on": "2018-01-10",
       "crashes": 4,
       "serious": 1,
-      "chance": 0.038
+      "chance": 0.03805
      },
      {
       "km": 188.4,
       "on": "2018-04-01",
       "crashes": 4,
       "serious": 3,
-      "chance": 0.0301
+      "chance": 0.03014
      },
      {
       "km": 181.6,
       "on": "2018-04-18",
       "crashes": 4,
       "serious": 2,
-      "chance": 0.0313
+      "chance": 0.03132
      },
      {
       "km": 217.4,
       "on": "2018-05-15",
       "crashes": 5,
       "serious": 1,
-      "chance": 0.0067
+      "chance": 0.00668
+     }
+    ],
+    "steady": [
+     {
+      "km": 152.3,
+      "on": "2015-01-26"
+     },
+     {
+      "km": 241.8,
+      "on": "2015-07-17"
+     },
+     {
+      "km": 184.4,
+      "on": "2017-12-07"
      }
     ],
     "black": [

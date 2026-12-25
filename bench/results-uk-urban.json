@@ -1,0 +1,155 @@
+{
+ "name": "UK urban A roads, 2021 to 2025",
+ "crashes": 145958,
+ "roads": 3235,
+ "serious_exposed": 21961,
+ "amber": {
+  "lit": 3139,
+  "serious_after": 5395,
+  "share_after": 24.6,
+  "per_stretch_year": 0.687,
+  "times_road_average": 1.97
+ },
+ "official": {
+  "listed": 1171,
+  "serious_after": 2758,
+  "share_after": 12.6
+ },
+ "earlier": {
+  "black_spots": 1171,
+  "amber_first": 881,
+  "same_day": 39,
+  "share": 75.2,
+  "median_days": 467
+ },
+ "budget": [
+  {
+   "day": "2024-01-01",
+   "stretches": 630,
+   "serious_next_year": 4285,
+   "caught": {
+    "amber": {
+     "listed": 630,
+     "crashes": 779,
+     "share": 18.2
+    },
+    "official": {
+     "listed": 630,
+     "crashes": 683,
+     "share": 15.9
+    },
+    "most serious crashes": {
+     "listed": 630,
+     "crashes": 677,
+     "share": 15.8
+    },
+    "most crashes of any kind": {
+     "listed": 630,
+     "crashes": 819,
+     "share": 19.1
+    },
+    "most walker and rider crashes": {
+     "listed": 630,
+     "crashes": 831,
+     "share": 19.4
+    }
+   }
+  },
+  {
+   "day": "2024-01-01",
+   "stretches": 1660,
+   "serious_next_year": 4285,
+   "caught": {
+    "amber": {
+     "listed": 1660,
+     "crashes": 1145,
+     "share": 26.7
+    },
+    "official": {
+     "listed": 630,
+     "crashes": 683,
+     "share": 15.9
+    },
+    "most serious crashes": {
+     "listed": 1660,
+     "crashes": 1194,
+     "share": 27.9
+    },
+    "most crashes of any kind": {
+     "listed": 1660,
+     "crashes": 1361,
+     "share": 31.8
+    },
+    "most walker and rider crashes": {
+     "listed": 1660,
+     "crashes": 1399,
+     "share": 32.6
+    }
+   }
+  },
+  {
+   "day": "2025-01-01",
+   "stretches": 678,
+   "serious_next_year": 4627,
+   "caught": {
+    "amber": {
+     "listed": 678,
+     "crashes": 904,
+     "share": 19.5
+    },
+    "official": {
+     "listed": 678,
+     "crashes": 774,
+     "share": 16.7
+    },
+    "most serious crashes": {
+     "listed": 678,
+     "crashes": 777,
+     "share": 16.8
+    },
+    "most crashes of any kind": {
+     "listed": 678,
+     "crashes": 912,
+     "share": 19.7
+    },
+    "most walker and rider crashes": {
+     "listed": 678,
+     "crashes": 952,
+     "share": 20.6
+    }
+   }
+  },
+  {
+   "day": "2025-01-01",
+   "stretches": 1796,
+   "serious_next_year": 4627,
+   "caught": {
+    "amber": {
+     "listed": 1796,
+     "crashes": 1325,
+     "share": 28.6
+    },
+    "official": {
+     "listed": 678,
+     "crashes": 774,
+     "share": 16.7
+    },
+    "most serious crashes": {
+     "listed": 1796,
+     "crashes": 1316,
+     "share": 28.4
+    },
+    "most crashes of any kind": {
+     "listed": 1796,
+     "crashes": 1570,
+     "share": 33.9
+    },
+    "most walker and rider crashes": {
+     "listed": 1796,
+     "crashes": 1600,
+     "share": 34.6
+    }
+   }
+  }
+ ]
+}

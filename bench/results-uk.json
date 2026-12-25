@@ -1,5 +1,5 @@
 {
- "name": "UK rural A roads, 2021 to 2025 (hold-out)",
+ "name": "UK rural A roads, 2021 to 2025",
  "crashes": 79851,
  "roads": 3303,
  "serious_exposed": 10000,
@@ -30,8 +30,8 @@
    "caught": {
     "amber": {
      "listed": 17,
-     "crashes": 5,
-     "share": 0.3
+     "crashes": 12,
+     "share": 0.6
     },
     "official": {
      "listed": 17,
@@ -94,8 +94,8 @@
    "caught": {
     "amber": {
      "listed": 27,
-     "crashes": 12,
-     "share": 0.6
+     "crashes": 17,
+     "share": 0.8
     },
     "official": {
      "listed": 27,
