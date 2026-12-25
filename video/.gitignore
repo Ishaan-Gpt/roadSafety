@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+build/
+rec/*/
+vo/
+sfx/
+out/
+*.wav
+*.m4a
+*.mp4
+*.h264
+*.log

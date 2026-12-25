@@ -1,0 +1,366 @@
+<!doctype html><meta charset="utf-8" /><title>Film preview</title>
+<style>
+  @font-face {
+    font-family: 'Yatra One';
+    src: url(node_modules/@fontsource/yatra-one/files/yatra-one-latin-400-normal.woff2);
+  }
+  @font-face {
+    font-family: 'Yatra One';
+    src: url(node_modules/@fontsource/yatra-one/files/yatra-one-devanagari-400-normal.woff2);
+    unicode-range: U+0900-097F;
+  }
+  @font-face {
+    font-family: 'Anek Latin Variable';
+    src: url(node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2);
+    font-weight: 100 800;
+    font-stretch: 75% 125%;
+  }
+  @font-face {
+    font-family: 'Anek Latin Variable';
+    src: url(node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-ext-standard-normal.woff2);
+    font-weight: 100 800;
+    font-stretch: 75% 125%;
+    unicode-range: U+20A0-20CF;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: #191815;
+    color: #e9ede4;
+    font-family: 'Anek Latin Variable', sans-serif;
+    overflow: hidden;
+  }
+  #st {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    aspect-ratio: 16/9;
+    width: min(100vw, 177.78vh);
+    cursor: pointer;
+  }
+  #st canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #go {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 700;
+    background: rgba(34, 33, 29, 0.7);
+    border: 0;
+    color: inherit;
+    font-family: inherit;
+    width: 100%;
+    cursor: pointer;
+  }
+  body:not(.cap) #st {
+    inset: 0 0 auto 0;
+    margin: 0 auto;
+    width: min(100vw, calc((100vh - 118px) * 1.7778));
+  }
+  #ui {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 118px;
+    padding: 8px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    touch-action: none;
+    user-select: none;
+  }
+  #tr {
+    position: relative;
+    height: 28px;
+    cursor: pointer;
+    outline-offset: 2px;
+  }
+  #tr:focus-visible,
+  #ui button:focus-visible {
+    outline: 2px solid #d8b23c;
+  }
+  #tr:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10px;
+    height: 8px;
+    border-radius: 4px;
+    background: #45433c;
+  }
+  #fl {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    height: 8px;
+    border-radius: 4px;
+    background: #d8b23c;
+    width: 0;
+  }
+  #kn {
+    position: absolute;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background: #e9ede4;
+  }
+  #tr u {
+    position: absolute;
+    top: 10px;
+    width: 2px;
+    height: 8px;
+    background: #191815;
+  }
+  #tip {
+    position: absolute;
+    bottom: 30px;
+    transform: translateX(-50%);
+    background: #e9ede4;
+    color: #22211d;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    display: none;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .r {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex: none;
+  }
+  #ch {
+    overflow-x: auto;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  #ui button {
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: #33312b;
+    color: #e9ede4;
+    font:
+      600 14px 'Anek Latin Variable',
+      sans-serif;
+    padding: 2px 11px 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #ui button:hover {
+    background: #45433c;
+  }
+  #ui button.on {
+    background: #d8b23c;
+    color: #22211d;
+  }
+  #pp {
+    min-width: 66px;
+  }
+  #tm {
+    font:
+      600 14px 'Anek Latin Variable',
+      monospace;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+</style>
+<div id="st"><canvas id="gl"></canvas><canvas id="hud"></canvas><button id="go">Building the world…</button></div>
+<div id="ui">
+  <div id="tr" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0">
+    <div id="fl"></div>
+    <div id="kn"></div>
+    <div id="tip"></div>
+  </div>
+  <div class="r">
+    <button id="pp">Play</button><button id="b5">Back 5 s</button><button id="f5">Forward 5 s</button><span id="tm"></span>
+  </div>
+  <div class="r" id="ch"></div>
+</div>
+<audio id="a" src="build/mix.m4a" preload="auto"></audio>
+<script type="importmap">
+  { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+  await Promise.all([
+    document.fonts.load('400 40px "Yatra One"', 'A9'),
+    document.fonts.load('400 40px "Yatra One"', 'कि'),
+    document.fonts.load('700 condensed 40px "Anek Latin Variable"', 'A9'),
+    document.fonts.load('700 condensed 40px "Anek Latin Variable"', '₹'),
+  ]);
+  const f = await import('./engine/film.js');
+  await import('./shots/index.js');
+  const { TL } = await import('./engine/lib.js');
+  document.title = TL.title;
+  window.F = f;
+  window.TL = TL;
+  const go = document.getElementById('go'),
+    a = document.getElementById('a'),
+    st = document.getElementById('st'),
+    ui = document.getElementById('ui'),
+    q = new URLSearchParams(location.search);
+  if (q.has('cap')) {
+    go.remove();
+    ui.remove();
+    document.body.className = 'cap';
+    document.getElementById('st').style.cursor = 'none';
+  }
+  try {
+    await Promise.all(window.LOADS || []);
+  } catch (e) {
+    go.textContent = e.message;
+    throw e;
+  }
+  f.frame(+(q.get('t') || 0.6));
+  window.READY = true;
+  if (!q.has('cap')) {
+    const wt = f.SH.flatMap((s) => [s.a + 0.02, (s.a + s.b) / 2, s.b - 0.05]);
+    for (let i = 0; i < wt.length; i++) {
+      f.frame(wt[i]);
+      if (i % 4 == 0) {
+        go.textContent = 'Loading scenes ' + Math.round((i / wt.length) * 100) + '%';
+        await new Promise((r) => setTimeout(r));
+      }
+    }
+    f.frame(0.6);
+    go.textContent = 'Press to play with sound';
+    window.WARM = true;
+    const $ = (i) => document.getElementById(i),
+      tr = $('tr'),
+      tip = $('tip'),
+      T = TL.total,
+      mm = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+    let s = 0.6,
+      l = 0,
+      drag = false,
+      want = null,
+      resume = false;
+    const C = [];
+    for (const l of TL.lines) if (C.at(-1)?.n !== l.chapter) C.push({ t: C.length ? Math.max(0, l.t - 0.2) : 0, n: l.chapter });
+    C.forEach((c) => {
+      const b = document.createElement('button');
+      b.textContent = c.n;
+      b.onclick = () => seek(c.t);
+      $('ch').append(b);
+      c.b = b;
+      if (c.t) {
+        const u = document.createElement('u');
+        u.style.left = (c.t / T) * 100 + '%';
+        $('fl').after(u);
+      }
+    });
+    let on = null;
+    const show = () => {
+      const p = (s / T) * 100 + '%';
+      $('fl').style.width = p;
+      $('kn').style.left = p;
+      $('tm').textContent = mm(s) + ' / ' + mm(T);
+      tr.setAttribute('aria-valuemax', Math.round(T));
+      tr.setAttribute('aria-valuenow', Math.round(s));
+      tr.setAttribute('aria-valuetext', mm(s));
+      const c = C.findLast((c) => s >= c.t - 0.01);
+      if (c !== on) {
+        on?.b.classList.remove('on');
+        c.b.classList.add('on');
+        on = c;
+        const h = $('ch');
+        h.scrollLeft = c.b.offsetLeft - h.offsetLeft - h.clientWidth / 2 + c.b.offsetWidth / 2;
+      }
+      $('pp').textContent = a.paused && !(drag && resume) ? 'Play' : 'Pause';
+    };
+    const seek = (t) => {
+      want = Math.max(0, Math.min(T - 0.05, t));
+      go.style.display = 'none';
+    };
+    const play = () => {
+        go.style.display = 'none';
+        if (a.ended || a.currentTime > T - 0.1) seek(0);
+        a.play();
+      },
+      tog = () => (a.paused ? play() : a.pause());
+    go.onclick = (e) => {
+      e.stopPropagation();
+      play();
+    };
+    st.onclick = tog;
+    $('pp').onclick = tog;
+    const cur = () => want ?? a.currentTime;
+    $('b5').onclick = () => seek(cur() - 5);
+    $('f5').onclick = () => seek(cur() + 5);
+    const px = (e) => {
+      const r = tr.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * T;
+    };
+    tr.onpointerdown = (e) => {
+      drag = true;
+      resume = !a.paused;
+      a.pause();
+      tr.setPointerCapture(e.pointerId);
+      seek(px(e));
+    };
+    tr.onpointermove = (e) => {
+      const t = px(e);
+      tip.style.display = 'block';
+      tip.style.left = Math.max(6, Math.min(94, (t / T) * 100)) + '%';
+      tip.textContent = mm(t) + '  ' + C.findLast((c) => t >= c.t).n;
+      if (drag) seek(t);
+    };
+    tr.onpointerup = tr.onpointercancel = () => {
+      if (!drag) return;
+      drag = false;
+      if (resume) a.play();
+    };
+    tr.onpointerleave = () => {
+      if (!drag) tip.style.display = 'none';
+    };
+    addEventListener('keydown', (e) => {
+      const k = e.code;
+      if (k === 'Space') {
+        e.preventDefault();
+        tog();
+      } else if (k === 'ArrowRight' || k === 'ArrowLeft') {
+        e.preventDefault();
+        seek(cur() + (k === 'ArrowRight' ? 5 : -5));
+      } else if (k === 'Home') seek(0);
+      else if (k === 'End') seek(T - 1);
+    });
+    addEventListener('keyup', (e) => {
+      if (e.code === 'Space') e.preventDefault();
+    });
+    const loop = (n) => {
+      if (want !== null) {
+        s = want;
+        a.currentTime = want;
+        want = null;
+        f.frame(s);
+      } else if (!a.paused && !a.seeking) {
+        const c = a.currentTime;
+        if (Math.abs(c - s) > 0.12) s = c;
+        else s += Math.min(0.1, (n - l) / 1e3) * 0.98 + (c - s) * 0.06;
+        f.frame(s);
+      }
+      show();
+      l = n;
+      requestAnimationFrame(loop);
+    };
+    window.SEEK = () => ({ s, a: a.currentTime, paused: a.paused });
+    requestAnimationFrame(loop);
+  }
+</script>

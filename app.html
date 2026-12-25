@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amber Spot, the working tool</title>
+<meta name="description" content="Play a highway's crash records day by day, see which 500 m stretches light up for people on foot and two wheels, and open the evidence and the work sheet behind each light.">
+<meta name="theme-color" content="#edf0ee">
+<meta property="og:title" content="Amber Spot, the working tool">
+<meta property="og:description" content="Three years of real highway crash records, and the lights that come on before the official rule does.">
+<meta property="og:image" content="site/og.png">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/css/base.css">
+<link rel="stylesheet" href="site/css/app.css">
+</head>
+<body data-panel="road">
+<a class="skip" href="#timeline">Skip to the timeline</a>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Amber Spot, back to the story"><svg viewBox="0 0 22 30" width="22" height="30" aria-hidden="true"><path d="M2 29V13.5a9 9 0 0 1 18 0V29z" fill="#fafbfa" stroke="#1d1e1c" stroke-width="1.8"/><path d="M2.9 16.6v-3.1a8.1 8.1 0 0 1 16.2 0v3.1z" fill="#f2c81b"/><circle cx="11" cy="3.2" r="3.1" fill="#ff8a00"/></svg><span>Amber Spot</span></a>
+  <div class="roads" id="roads" role="group" aria-label="Road"></div>
+  <p class="scatter-note" id="scatter-note" role="status" hidden>The same crashes, scattered at random</p>
+  <nav class="tools" id="tools" aria-label="Tools">
+    <button type="button" data-panel="register">Use your own register</button>
+    <button type="button" data-panel="luck">Could this be luck?</button>
+    <button type="button" data-panel="check">Check our numbers</button>
+    <a href="index.html">The story</a>
+  </nav>
+</header>
+<main class="desk">
+  <h1 class="sr">Amber Spot: crash records on the road, day by day</h1>
+  <section class="field" aria-label="The road">
+    <dl class="counts" id="counters" aria-label="Counts up to the date shown">
+      <div id="count-crashes"><dt>crashes on record</dt><dd><b>0</b></dd></div>
+      <div id="count-exposed"><dt>involved people on foot or two wheels</dt><dd><b>0</b></dd></div>
+      <div id="count-flashed"><dt>places flashed: go and look</dt><dd><i class="sw sw--amber"></i><b>0</b></dd></div>
+      <div id="count-steady"><dt>went steady: spend here</dt><dd><i class="sw sw--steady"></i><b>0</b></dd></div>
+      <div id="count-official"><dt>meet the official black-spot rule</dt><dd><i class="sw sw--black"></i><b>0</b></dd></div>
+    </dl>
+    <div class="ribbon" id="ribbon"></div>
+    <p class="key" id="key"><span><svg viewBox="0 0 44 12" width="44" height="12" aria-hidden="true"><circle cx="5" cy="6" r="1.7"/><circle cx="19" cy="6" r="3.1"/><rect x="32" y="2.4" width="7.2" height="7.2"/></svg>Above the road, on foot, cycling or on two wheels: minor, grievous, death.</span><span><svg viewBox="0 0 36 12" width="36" height="12" aria-hidden="true" class="o"><rect x="4" y="4.2" width="1.8" height="3.6"/><rect x="16" y="2.8" width="2.6" height="6.4"/><rect x="28" y="2.4" width="4.6" height="7.2"/></svg>Below it, everyone else.</span><span>One dash and one gap in the middle of the road make 500 m.</span></p>
+  </section>
+  <aside class="stone" id="stone" data-state="dark" aria-labelledby="stone-title">
+    <span class="beacon" aria-hidden="true"><i></i></span>
+    <div class="stone-cap"><span id="stone-road">NH-2</span><button type="button" id="stone-close" data-action="close" aria-label="Back to the road" hidden></button></div>
+    <div class="stone-face">
+      <p class="stone-sign is-word" id="stone-sign">Wait</p>
+      <h2 id="stone-title">Reading the crash records</h2>
+      <div class="stone-body" id="stone-body" tabindex="0" role="region" aria-labelledby="stone-title"><p class="lede">Three thousand crashes are being laid along two roads.</p><noscript><p class="lede">This tool does its counting in your browser, so it needs JavaScript switched on. The story page explains the method without it.</p></noscript></div>
+    </div>
+  </aside>
+</main>
+<footer class="strip-road on-tar" id="timeline" aria-label="Time"></footer>
+<p class="sr" id="say" role="status" aria-live="polite"></p>
+<dialog class="sheet" id="sheet" aria-label="Work sheet for the District Road Safety Committee">
+  <div class="sheet-acts"><button type="button" class="btn btn--main" id="sheet-print" data-action="print" data-icon="print">Print</button><button type="button" class="btn" id="sheet-copy" data-action="copy" data-icon="copy">Copy</button><button type="button" class="btn" id="sheet-download" data-action="download" data-icon="download">Download</button><span id="sheet-said" role="status"></span><button type="button" class="btn btn--bare" id="sheet-close" data-action="sheet-close" data-icon="close" aria-label="Close the sheet"></button></div>
+  <article id="sheet-text" tabindex="-1"></article>
+</dialog>
+<script type="module" src="site/app/main.js"></script>
+</body>
+</html>

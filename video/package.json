@@ -1,0 +1,23 @@
+{
+  "name": "amber-spot-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "python audio/voice.py && python audio/timeline.py",
+    "record": "node tools/record.mjs",
+    "cuts": "node tools/cuts.mjs",
+    "sound": "node tools/cuts.mjs && python audio/score.py && python audio/mix.py",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "grab": "node tools/grab.mjs",
+    "board": "node tools/board.mjs",
+    "sweep": "node tools/sweep.mjs",
+    "export": "node tools/export.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource/yatra-one": "^5.3.1",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0"
+  }
+}

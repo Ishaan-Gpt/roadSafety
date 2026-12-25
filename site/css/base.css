@@ -1,0 +1,44 @@
+/* Amber Spot. Painted stone, tar, road paint, lime wash. Amber is only ever the light. */
+@font-face { font-family: 'Anek'; src: url('../fonts/anek-latin.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0020-2012, U+2013-20B8, U+20BA-FFFF; }
+@font-face { font-family: 'Anek'; src: url('../fonts/anek-rupee.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Yatra'; src: url('../fonts/yatra-one.woff2') format('woff2'); font-display: swap; unicode-range: U+0020-20B8; }
+@font-face { font-family: 'Yatra'; src: url('../fonts/yatra-rupee.woff2') format('woff2'); font-display: swap; unicode-range: U+20B9; }
+:root {
+  --lime: #edf0ee;        /* lime wash on a wall, a little blue in it */
+  --lime-2: #e0e4e1;
+  --coat: #fafbfa;        /* a fresh coat */
+  --tar: #252624;
+  --tar-2: #33342f;
+  --ink: #1d1e1c;
+  --ink-2: #50544e;
+  --ink-3: #6b6f68;
+  --rule: rgb(29 30 28 / .14);
+  --rule-2: rgb(29 30 28 / .28);
+  --yellow: #f2c81b;      /* the top of the stone */
+  --amber: #ff8a00;       /* the light, nothing else */
+  --amber-deep: #c25f00;
+  --on-tar: #f3f5f2;
+  --on-tar-2: #b9beb6;
+  --sans: 'Anek', 'Noto Sans', system-ui, sans-serif;
+  --paint: 'Yatra', 'Anek', system-ui, sans-serif;  /* what is lettered on a stone */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--lime); color: var(--ink); font: 430 17px/1.5 var(--sans); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.on-tar :focus-visible, .on-tar:focus-visible { outline-color: var(--yellow); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+/* The light. Never faster than once a second, and still when motion is unwelcome. */
+@keyframes flash { 0%, 46% { opacity: 1; } 54%, 96% { opacity: var(--dim, .16); } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
