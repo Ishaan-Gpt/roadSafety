@@ -1,0 +1,76 @@
+{
+ "NH-9 Pune–Solapur": {
+  "after dark (18:00 to 06:00)": {
+   "serious": 85,
+   "at_a_flashing_place": 16,
+   "share": 19
+  },
+  "daylight": {
+   "serious": 100,
+   "at_a_flashing_place": 14,
+   "share": 14
+  },
+  "rain": {
+   "serious": 5,
+   "at_a_flashing_place": 0,
+   "share": 0
+  },
+  "on foot": {
+   "serious": 8,
+   "at_a_flashing_place": 0,
+   "share": 0
+  },
+  "cycling": {
+   "serious": 2,
+   "at_a_flashing_place": 0,
+   "share": 0
+  },
+  "two-wheeler": {
+   "serious": 177,
+   "at_a_flashing_place": 30,
+   "share": 17
+  },
+  "deaths": {
+   "serious": 42,
+   "at_a_flashing_place": 7,
+   "share": 17
+  }
+ },
+ "NH-2 Barwa-Adda–Panagarh": {
+  "after dark (18:00 to 06:00)": {
+   "serious": 328,
+   "at_a_flashing_place": 145,
+   "share": 44
+  },
+  "daylight": {
+   "serious": 256,
+   "at_a_flashing_place": 97,
+   "share": 38
+  },
+  "rain": {
+   "serious": 30,
+   "at_a_flashing_place": 12,
+   "share": 40
+  },
+  "on foot": {
+   "serious": 182,
+   "at_a_flashing_place": 88,
+   "share": 48
+  },
+  "cycling": {
+   "serious": 51,
+   "at_a_flashing_place": 23,
+   "share": 45
+  },
+  "two-wheeler": {
+   "serious": 383,
+   "at_a_flashing_place": 146,
+   "share": 38
+  },
+  "deaths": {
+   "serious": 100,
+   "at_a_flashing_place": 38,
+   "share": 38
+  }
+ }
+}

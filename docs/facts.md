@@ -52,7 +52,7 @@ Marks were written down and committed before each run (`docs/protocol.md`). Ever
 - **British steady lights:** 2.2 to 3.4 times the road's average, and on B roads no better per place than an official black spot.
 - **A plain count of walker and rider crashes finds the next crashes about as well as our list, sometimes better.** The gain comes from counting the right people, early and including minor crashes. The statistics are there to say which lights could be luck.
 - **A flashing light can be luck.** Scattered at random, about 47 places would flash on NH-2. That is why flashing only asks for a visit.
-- **Night, rain, rural:** half the crashes behind the lights happened at night and the light works on them the same way. Rain is too rare in the records to judge. "Mist or fog" is ticked in May in these files, so we do not use the weather column.
+- **Night, rain, rural:** both Indian highways are rural National Highways. On NH-2, flashing places held 44% of the serious crashes after dark (145 of 328) and 38% of those in daylight (97 of 256); 48% of those on foot (88 of 182). In rain 12 of 30, too few to lean on. "Mist or fog" is ticked in May in these files, so the weather column is shaky (`bench/results-conditions.json`).
 - The rule was designed on the Indian files, so the Indian numbers are not an unseen test. The British ones are.
 - It needs crashes to be recorded with a place. It cannot see a danger nobody has been hurt by yet.
 - Nobody has repaired a road because of Amber Spot yet. It is a working tool tested on past records, not a proven saver of lives.

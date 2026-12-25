@@ -6,7 +6,12 @@
   "description": "Amber Spot: warns about a dangerous stretch of road before it becomes an official black spot.",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bench/run.mjs",
+    "shuffle": "node bench/shuffle.mjs",
+    "conditions": "node bench/conditions.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
