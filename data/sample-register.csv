@@ -1,0 +1,961 @@
+FIR No,Highway,Chainage,Date of Accident,Time,Severity,Persons Killed,Vehicles and Persons Involved,Nature of Accident,Cause
+1,NH-2,495+900,01/01/2015,08:00,Minor Injury,0,two-wheeler,overturning,speeding
+2,NH-2,502+000,01/01/2015,17:00,Minor Injury,0,truck,skidding,loss of control
+3,NH-2,493+350,02/01/2015,09:00,Minor Injury,0,two-wheeler,overturning,speeding
+5,NH-2,493+100,02/01/2015,15:00,Minor Injury,0,not recorded,overturning,speeding
+6,NH-2,509+350,03/01/2015,23:00,Minor Injury,0,car,other,loss of control
+8,NH-2,492+250,04/01/2015,03:00,Minor Injury,0,truck,skidding,loss of control
+9,NH-2,513+450,06/01/2015,23:00,Fatal,2,two-wheeler,overturning,speeding
+12,NH-2,507+200,09/01/2015,18:00,Minor Injury,0,truck,skidding,speeding
+15,NH-2,504+700,12/01/2015,06:00,No Injury,0,truck,overturning,loss of control
+17,NH-2,502+000,15/01/2015,17:00,Minor Injury,0,truck,skidding,speeding
+20,NH-2,501+300,17/01/2015,16:00,Grievous Injury,0,truck and car,overturning,speeding
+24,NH-2,513+400,21/01/2015,00:00,Minor Injury,0,truck,overturning,loss of control
+X1,NH-2,,03/03/2015,10:00,Minor Injury,0,car,rear-end,speeding
+26,NH-2,495+400,23/01/2015,22:00,Minor Injury,0,two-wheeler,skidding,loss of control
+27,NH-2,494+400,24/01/2015,21:00,Grievous Injury,0,two-wheeler,overturning,speeding
+29,NH-2,492+050,24/01/2015,23:00,Grievous Injury,0,two-wheeler,overturning,speeding
+30,NH-2,498+300,25/01/2015,17:00,Minor Injury,0,truck,skidding,loss of control
+32,NH-2,501+950,26/01/2015,12:00,Minor Injury,0,truck and car,skidding,loss of control
+33,NH-2,498+450,27/01/2015,18:00,Minor Injury,0,two-wheeler,skidding,loss of control
+34,NH-2,498+500,27/01/2015,10:00,Grievous Injury,0,not recorded,overturning,speeding
+35,NH-2,495+850,28/01/2015,03:00,Minor Injury,0,truck,overturning,loss of control
+36,NH-2,490+500,28/01/2015,10:00,Minor Injury,0,not recorded,head-on,speeding
+37,NH-2,501+150,29/01/2015,19:00,Minor Injury,0,two-wheeler,skidding,speeding
+38,NH-2,504+600,30/01/2015,15:00,Minor Injury,0,not recorded,skidding,drink-driving
+39,NH-2,498+500,30/01/2015,22:00,Grievous Injury,0,two-wheeler,overturning,speeding
+40,NH-2,482+750,31/01/2015,05:00,Grievous Injury,0,truck,right-turn,loss of control
+42,NH-2,496+141,03/02/2015,11:00,Minor Injury,0,not recorded,overturning,loss of control
+43,NH-2,499+100,03/02/2015,12:00,Grievous Injury,0,car and cyclist,head-on,speeding
+45,NH-2,496+500,06/02/2015,21:00,Minor Injury,0,two-wheeler,skidding,loss of control
+46,NH-2,484+550,06/02/2015,11:00,Minor Injury,0,two-wheeler,overturning,loss of control
+48,NH-2,496+750,08/02/2015,10:00,Grievous Injury,0,truck and two-wheeler,head-on,loss of control
+52,NH-2,498+500,10/02/2015,06:00,No Injury,0,truck,other,loss of control
+53,NH-2,497+450,11/02/2015,14:00,Fatal,1,not recorded,side-swipe,other
+54,NH-2,493+600,16/02/2015,11:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+55,NH-2,490+950,16/02/2015,09:00,Grievous Injury,0,not recorded,overturning,loss of control
+57,NH-2,490+950,16/02/2015,09:00,Minor Injury,0,truck,other,loss of control
+59,NH-2,488+050,18/02/2015,18:00,Minor Injury,0,not recorded,overturning,loss of control
+63,NH-2,487+800,20/02/2015,07:00,Grievous Injury,0,truck,overturning,loss of control
+64,NH-2,499+950,20/02/2015,22:00,Grievous Injury,0,car,skidding,loss of control
+65,NH-2,487+000,21/02/2015,23:00,Minor Injury,0,truck,overturning,loss of control
+X2,NH-2,495+200,31/02/2015,11:00,Fatal,1,pedestrian,hit pedestrian,speeding
+65,NH-2,487+000,21/02/2015,23:00,Minor Injury,0,truck,overturning,loss of control
+66,NH-2,507+450,23/02/2015,12:00,No Injury,0,truck,skidding,loss of control
+71,NH-2,498+600,25/02/2015,22:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+72,NH-2,495+500,25/02/2015,22:00,No Injury,0,truck,skidding,speeding
+73,NH-2,491+600,26/02/2015,19:00,No Injury,0,truck,skidding,loss of control
+74,NH-2,490+150,26/02/2015,09:00,No Injury,0,truck,skidding,loss of control
+77,NH-2,495+250,27/02/2015,06:00,Minor Injury,0,truck,overturning,speeding
+82,NH-2,491+600,03/03/2015,12:00,Grievous Injury,0,two-wheeler,overturning,speeding
+83,NH-2,486+300,03/03/2015,01:00,Fatal,1,not recorded,head-on,speeding
+85,NH-2,485+000,04/03/2015,01:00,Fatal,1,cyclist,head-on,speeding
+86,NH-2,498+000,07/03/2015,16:00,Minor Injury,0,two-wheeler,overturning,loss of control
+87,NH-2,491+800,08/03/2015,13:00,Minor Injury,0,two-wheeler,overturning,loss of control
+88,NH-2,497+750,08/03/2015,10:00,Minor Injury,0,two-wheeler,overturning,loss of control
+90,NH-2,496+000,09/03/2015,05:00,Fatal,1,two-wheeler,skidding,speeding
+92,NH-2,495+050,10/03/2015,22:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+93,NH-2,491+950,11/03/2015,08:00,Fatal,1,truck,head-on,speeding
+94,NH-2,494+700,11/03/2015,07:00,Fatal,1,truck and two-wheeler,overturning,speeding
+95,NH-2,514+000,11/03/2015,21:00,Grievous Injury,0,not recorded,head-on,loss of control
+96,NH-2,484+000,12/03/2015,03:00,Grievous Injury,0,truck,rear-end,loss of control
+99,NH-2,515+230,13/03/2015,01:00,Grievous Injury,0,truck,overturning,loss of control
+102,NH-2,482+700,15/03/2015,00:00,No Injury,0,car,overturning,loss of control
+103,NH-2,498+600,15/03/2015,19:00,Grievous Injury,0,car,rear-end,speeding
+104,NH-2,499+250,15/03/2015,15:00,Minor Injury,0,two-wheeler,head-on,loss of control
+110,NH-2,492+300,22/03/2015,21:00,Grievous Injury,0,truck and bus,head-on,loss of control
+112,NH-2,489+800,26/03/2015,01:00,Fatal,1,truck,head-on,other
+116,NH-2,495+350,28/03/2015,17:00,Fatal,1,truck,overturning,speeding
+120,NH-2,498+580,31/03/2015,00:00,Minor Injury,0,car,other,loss of control
+121,NH-2,494+850,01/04/2015,23:00,Grievous Injury,0,two-wheeler,overturning,speeding
+126,NH-2,493+750,04/04/2015,23:00,Grievous Injury,0,two-wheeler,overturning,speeding
+127,NH-2,506+750,06/04/2015,17:00,Grievous Injury,0,two-wheeler,skidding,speeding
+129,NH-2,503+450,06/04/2015,22:00,Grievous Injury,0,truck,overturning,speeding
+131,NH-2,508+650,07/04/2015,11:00,Minor Injury,0,two-wheeler,skidding,loss of control
+132,NH-2,496+600,08/04/2015,21:00,Minor Injury,0,car and truck,overturning,speeding
+133,NH-2,507+300,09/04/2015,03:00,Fatal,1,car and truck,head-on,loss of control
+134,NH-2,508+250,10/04/2015,15:00,Minor Injury,0,two-wheeler and truck,overturning,loss of control
+136,NH-2,485+750,11/04/2015,17:00,Grievous Injury,0,bus,other,speeding
+137,NH-2,483+000,11/04/2015,04:00,Grievous Injury,0,two-wheeler,overturning,speeding
+139,NH-2,491+200,12/04/2015,03:00,Minor Injury,0,car,skidding,speeding
+140,NH-2,492+850,14/04/2015,07:00,Grievous Injury,0,truck,skidding,speeding
+141,NH-2,498+400,14/04/2015,14:00,Grievous Injury,0,truck and two-wheeler,overturning,loss of control
+142,NH-2,499+150,15/04/2015,20:00,Minor Injury,0,two-wheeler,head-on,loss of control
+143,NH-2,494+400,16/04/2015,09:00,Grievous Injury,0,truck,rear-end,speeding
+144,NH-2,514+300,16/04/2015,10:00,Minor Injury,0,truck,skidding,loss of control
+145,NH-2,504+200,17/04/2015,01:00,Grievous Injury,0,truck,right-turn,speeding
+146,NH-2,491+250,17/04/2015,01:00,Minor Injury,0,two-wheeler,rear-end,loss of control
+147,NH-2,481+900,17/04/2015,01:00,Minor Injury,0,truck,overturning,loss of control
+150,NH-2,494+800,19/04/2015,03:00,Grievous Injury,0,truck,overturning,loss of control
+151,NH-2,497+750,19/04/2015,12:00,Grievous Injury,0,two-wheeler,other,speeding
+152,NH-2,496+250,21/04/2015,15:00,Minor Injury,0,bus and two-wheeler,overturning,speeding
+X3,NH-2,499+000,,,Minor Injury,0,two-wheeler,skidding,other
+X4,NH-2,490+100,12/06/2015,20:00,unknown,0,truck,rear-end,other
+141,NH-2,498+400,14/04/2015,14:00,Grievous Injury,0,truck and two-wheeler,overturning,loss of control
+153,NH-2,504+300,21/04/2015,01:00,Minor Injury,0,truck,skidding,loss of control
+154,NH-2,501+350,22/04/2015,18:00,Grievous Injury,0,car and two-wheeler,overturning,speeding
+156,NH-2,507+900,25/04/2015,12:00,Grievous Injury,0,car,skidding,speeding
+157,NH-2,502+000,25/04/2015,04:00,Minor Injury,0,truck,overturning,speeding
+161,NH-2,500+700,27/04/2015,22:00,Minor Injury,0,car,overturning,speeding
+162,NH-2,499+300,27/04/2015,08:00,Minor Injury,0,truck,overturning,speeding
+163,NH-2,492+900,28/04/2015,18:00,Minor Injury,0,not recorded,overturning,speeding
+164,NH-2,482+900,29/04/2015,00:00,Grievous Injury,0,two-wheeler,overturning,speeding
+165,NH-2,500+300,29/04/2015,02:00,Grievous Injury,0,two-wheeler,other,speeding
+167,NH-2,492+950,30/04/2015,18:00,Grievous Injury,0,cyclist,overturning,speeding
+168,NH-2,494+850,01/05/2015,23:00,Grievous Injury,0,two-wheeler,overturning,speeding
+172,NH-2,501+350,02/05/2015,21:00,Grievous Injury,0,cyclist,overturning,speeding
+173,NH-2,487+350,03/05/2015,21:00,Minor Injury,0,two-wheeler,skidding,other
+175,NH-2,496+500,06/05/2015,22:00,Minor Injury,0,two-wheeler,overturning,speeding
+178,NH-2,502+000,07/05/2015,13:00,No Injury,0,truck,other,speeding
+181,NH-2,502+050,08/05/2015,22:00,Minor Injury,0,truck,head-on,loss of control
+182,NH-2,509+417,09/05/2015,22:00,Minor Injury,0,pedestrian,overturning,speeding
+183,NH-2,502+600,09/05/2015,22:00,No Injury,0,truck,skidding,speeding
+185,NH-2,491+400,10/05/2015,22:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+187,NH-2,489+390,11/05/2015,10:00,Grievous Injury,0,car,skidding,loss of control
+188,NH-2,496+650,11/05/2015,21:00,Minor Injury,0,two-wheeler,skidding,loss of control
+189,NH-2,491+450,12/05/2015,05:00,Minor Injury,0,cyclist,overturning,speeding
+190,NH-2,489+500,12/05/2015,06:00,Minor Injury,0,cyclist,overturning,speeding
+196,NH-2,495+100,16/05/2015,18:00,Minor Injury,0,two-wheeler,skidding,speeding
+198,NH-2,503+490,17/05/2015,05:00,Minor Injury,0,two-wheeler,skidding,speeding
+199,NH-2,496+750,17/05/2015,22:00,Minor Injury,0,truck,overturning,speeding
+201,NH-2,496+800,18/05/2015,14:00,Minor Injury,0,cyclist,overturning,speeding
+202,NH-2,513+200,19/05/2015,15:00,Minor Injury,0,truck and car,overturning,speeding
+203,NH-2,494+950,19/05/2015,06:00,No Injury,0,truck,skidding,speeding
+205,NH-2,491+100,20/05/2015,01:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+206,NH-2,495+950,20/05/2015,05:00,Grievous Injury,0,car,skidding,loss of control
+207,NH-2,487+900,21/05/2015,02:00,No Injury,0,truck,skidding,loss of control
+209,NH-2,493+300,23/05/2015,05:00,Minor Injury,0,car,skidding,loss of control
+210,NH-2,497+500,25/05/2015,12:00,Minor Injury,0,pedestrian,overturning,speeding
+211,NH-2,494+350,25/05/2015,18:00,Fatal,1,pedestrian,head-on,loss of control
+212,NH-2,508+200,25/05/2015,00:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+215,NH-2,491+120,27/05/2015,16:00,No Injury,0,truck,skidding,speeding
+216,NH-2,483+960,28/05/2015,02:00,Grievous Injury,0,truck,overturning,speeding
+217,NH-2,494+350,28/05/2015,10:00,Grievous Injury,0,two-wheeler,overturning,speeding
+220,NH-2,497+350,30/05/2015,16:00,Grievous Injury,0,two-wheeler,overturning,speeding
+222,NH-2,489+460,31/05/2015,07:00,No Injury,0,truck,overturning,speeding
+223,NH-2,501+550,31/05/2015,10:00,Grievous Injury,0,car and three-wheeler,overturning,speeding
+227,NH-2,501+900,02/06/2015,02:00,Grievous Injury,0,car,overturning,loss of control
+228,NH-2,495+350,03/06/2015,09:00,Grievous Injury,0,two-wheeler,other,loss of control
+237,NH-2,515+230,04/06/2015,01:00,Minor Injury,0,truck,other,drink-driving
+239,NH-2,494+700,05/06/2015,02:00,Minor Injury,0,three-wheeler,skidding,speeding
+242,NH-2,492+850,06/06/2015,15:00,No Injury,0,truck and car,overturning,loss of control
+244,NH-2,493+900,07/06/2015,19:00,Grievous Injury,0,two-wheeler,other,speeding
+248,NH-2,505+900,09/06/2015,01:00,Minor Injury,0,tractor,other,loss of control
+249,NH-2,486+900,10/06/2015,22:00,Grievous Injury,0,pedestrian,overturning,speeding
+250,NH-2,496+100,10/06/2015,13:00,Minor Injury,0,two-wheeler,overturning,loss of control
+252,NH-2,488+650,11/06/2015,22:00,Minor Injury,0,pedestrian,overturning,speeding
+255,NH-2,501+600,15/06/2015,21:00,Grievous Injury,0,two-wheeler and truck,overturning,other
+259,NH-2,487+850,19/06/2015,17:00,Minor Injury,0,car,overturning,loss of control
+260,NH-2,484+950,19/06/2015,17:00,No Injury,0,car,overturning,speeding
+261,NH-2,506+850,19/06/2015,23:00,Fatal,1,two-wheeler,head-on,speeding
+263,NH-2,497+000,21/06/2015,00:00,Grievous Injury,0,pedestrian,overturning,other
+264,NH-2,494+500,23/06/2015,13:00,Minor Injury,0,two-wheeler,skidding,speeding
+265,NH-2,498+400,25/06/2015,12:00,Minor Injury,0,two-wheeler,overturning,speeding
+268,NH-2,513+250,28/06/2015,04:00,Fatal,1,truck,head-on,loss of control
+270,NH-2,499+300,29/06/2015,22:00,Grievous Injury,0,two-wheeler,overturning,speeding
+271,NH-2,507+200,30/06/2015,04:00,No Injury,0,truck,overturning,loss of control
+272,NH-2,497+200,30/06/2015,02:00,Minor Injury,0,car,overturning,speeding
+273,NH-2,500+500,30/06/2015,20:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+274,NH-2,490+800,02/07/2015,02:00,Minor Injury,0,pedestrian,other,other
+276,NH-2,496+700,02/07/2015,10:00,Minor Injury,0,truck,overturning,loss of control
+278,NH-2,494+450,05/07/2015,15:00,Minor Injury,0,car,overturning,loss of control
+281,NH-2,501+700,08/07/2015,17:00,Minor Injury,0,car,other,loss of control
+282,NH-2,496+150,09/07/2015,16:00,Minor Injury,0,two-wheeler,skidding,speeding
+283,NH-2,499+100,09/07/2015,00:00,Minor Injury,0,car and two-wheeler,overturning,speeding
+284,NH-2,493+100,12/07/2015,20:00,Grievous Injury,0,pedestrian,overturning,loss of control
+286,NH-2,501+700,14/07/2015,09:00,No Injury,0,truck,other,speeding
+288,NH-2,496+350,16/07/2015,16:00,Grievous Injury,0,three-wheeler and two-wheeler,overturning,speeding
+290,NH-2,487+900,18/07/2015,19:00,Grievous Injury,0,pedestrian,overturning,speeding
+291,NH-2,498+000,19/07/2015,21:00,Fatal,1,two-wheeler,skidding,other
+293,NH-2,489+500,21/07/2015,07:00,Minor Injury,0,pedestrian,overturning,speeding
+294,NH-2,502+000,23/07/2015,15:00,Minor Injury,0,car,other,speeding
+295,NH-2,502+050,23/07/2015,05:00,Fatal,1,truck,other,loss of control
+301,NH-2,490+000,28/07/2015,13:00,Grievous Injury,0,two-wheeler,skidding,speeding
+302,NH-2,484+550,28/07/2015,05:00,Grievous Injury,0,truck,overturning,speeding
+305,NH-2,496+500,02/08/2015,09:00,Grievous Injury,0,not recorded,other,speeding
+306,NH-2,489+300,03/08/2015,12:00,Grievous Injury,0,two-wheeler,skidding,speeding
+310,NH-2,495+000,08/08/2015,04:00,Minor Injury,0,car,right-turn,drink-driving
+312,NH-2,490+050,08/08/2015,14:00,Grievous Injury,0,car,overturning,speeding
+313,NH-2,504+350,09/08/2015,08:00,Fatal,5,truck,rear-end,loss of control
+316,NH-2,499+250,11/08/2015,09:00,Minor Injury,0,two-wheeler,skidding,speeding
+321,NH-2,499+000,16/08/2015,19:00,Grievous Injury,0,two-wheeler,overturning,speeding
+322,NH-2,493+850,16/08/2015,09:00,Grievous Injury,0,two-wheeler,other,drink-driving
+324,NH-2,496+500,19/08/2015,20:00,Fatal,1,cyclist,other,speeding
+325,NH-2,499+250,20/08/2015,09:00,Grievous Injury,0,two-wheeler,skidding,speeding
+327,NH-2,495+550,21/08/2015,12:00,Fatal,2,two-wheeler,skidding,speeding
+328,NH-2,488+000,21/08/2015,14:00,Minor Injury,0,cyclist,other,loss of control
+329,NH-2,486+650,22/08/2015,13:00,Grievous Injury,0,truck,other,speeding
+330,NH-2,499+250,22/08/2015,15:00,Minor Injury,0,two-wheeler,skidding,speeding
+331,NH-2,508+200,26/08/2015,21:00,Grievous Injury,0,truck,overturning,loss of control
+332,NH-2,487+250,29/08/2015,20:00,Minor Injury,0,two-wheeler,overturning,loss of control
+336,NH-2,496+250,05/09/2015,08:00,Minor Injury,0,truck and cyclist,overturning,speeding
+339,NH-2,499+250,08/09/2015,18:00,Minor Injury,0,two-wheeler,skidding,speeding
+341,NH-2,501+800,08/09/2015,05:00,No Injury,0,truck,overturning,speeding
+342,NH-2,499+750,10/09/2015,15:00,Grievous Injury,0,car,overturning,loss of control
+344,NH-2,501+950,11/09/2015,15:00,Grievous Injury,0,truck,overturning,speeding
+345,NH-2,483+550,11/09/2015,16:00,Grievous Injury,0,truck and two-wheeler,overturning,speeding
+346,NH-2,481+451,12/09/2015,05:00,Minor Injury,0,truck,overturning,speeding
+350,NH-2,500+200,15/09/2015,19:00,No Injury,0,truck,overturning,loss of control
+354,NH-2,504+800,19/09/2015,22:00,Grievous Injury,0,cyclist,other,other
+355,NH-2,506+100,19/09/2015,21:00,Grievous Injury,0,not recorded,overturning,loss of control
+357,NH-2,481+250,20/09/2015,08:00,Minor Injury,0,two-wheeler,skidding,loss of control
+358,NH-2,489+950,21/09/2015,06:00,Minor Injury,0,truck,overturning,loss of control
+363,NH-2,495+000,23/09/2015,18:00,No Injury,0,truck,overturning,speeding
+365,NH-2,496+250,24/09/2015,09:00,Grievous Injury,0,two-wheeler,overturning,speeding
+369,NH-2,501+000,01/10/2015,11:00,Minor Injury,0,two-wheeler,skidding,loss of control
+370,NH-2,489+950,03/10/2015,11:00,Minor Injury,0,two-wheeler,other,speeding
+372,NH-2,499+300,04/10/2015,05:00,Grievous Injury,0,car and truck,other,speeding
+373,NH-2,496+300,05/10/2015,19:00,Minor Injury,0,cyclist,overturning,speeding
+374,NH-2,500+700,05/10/2015,07:00,No Injury,0,car,other,loss of control
+375,NH-2,510+950,05/10/2015,17:00,Minor Injury,0,truck,overturning,loss of control
+376,NH-2,493+600,06/10/2015,17:00,Minor Injury,0,two-wheeler,overturning,speeding
+378,NH-2,500+550,07/10/2015,14:00,Minor Injury,0,truck,skidding,loss of control
+380,NH-2,506+400,10/10/2015,03:00,Minor Injury,0,truck and car,side-swipe,loss of control
+382,NH-2,509+000,11/10/2015,07:00,Grievous Injury,0,truck and car,head-on,loss of control
+383,NH-2,506+650,11/10/2015,05:00,Minor Injury,0,bus,side-swipe,speeding
+386,NH-2,496+600,11/10/2015,23:00,Grievous Injury,0,cyclist,other,loss of control
+388,NH-2,508+000,12/10/2015,01:00,Minor Injury,0,truck,other,loss of control
+390,NH-2,492+700,13/10/2015,07:00,Grievous Injury,0,truck,overturning,speeding
+391,NH-2,482+200,14/10/2015,12:00,Grievous Injury,0,two-wheeler,head-on,loss of control
+395,NH-2,502+050,17/10/2015,22:00,Grievous Injury,0,truck,other,loss of control
+396,NH-2,514+700,19/10/2015,00:00,Grievous Injury,0,truck,other,loss of control
+397,NH-2,498+050,19/10/2015,21:00,Grievous Injury,0,two-wheeler,other,speeding
+398,NH-2,492+250,19/10/2015,09:00,Minor Injury,0,two-wheeler,skidding,other
+401,NH-2,489+000,20/10/2015,22:00,Grievous Injury,0,truck,skidding,speeding
+403,NH-2,498+200,21/10/2015,10:00,Grievous Injury,0,car,other,loss of control
+404,NH-2,481+900,22/10/2015,21:00,Grievous Injury,0,cyclist,overturning,speeding
+405,NH-2,488+350,23/10/2015,07:00,No Injury,0,truck,overturning,loss of control
+408,NH-2,500+050,25/10/2015,11:00,Grievous Injury,0,cyclist,skidding,other
+416,NH-2,495+700,29/10/2015,13:00,Minor Injury,0,car,other,loss of control
+417,NH-2,482+300,30/10/2015,04:00,Minor Injury,0,truck,overturning,loss of control
+419,NH-2,495+550,01/11/2015,13:00,Minor Injury,0,three-wheeler,other,speeding
+420,NH-2,509+450,01/11/2015,16:00,Minor Injury,0,truck,other,loss of control
+421,NH-2,507+250,02/11/2015,00:00,Minor Injury,0,truck,overturning,loss of control
+423,NH-2,495+400,04/11/2015,20:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+424,NH-2,510+050,04/11/2015,22:00,Grievous Injury,0,truck,other,loss of control
+425,NH-2,491+300,05/11/2015,04:00,Grievous Injury,0,truck,other,loss of control
+426,NH-2,503+350,07/11/2015,15:00,Minor Injury,0,pedestrian,hit pedestrian,drink-driving
+427,NH-2,486+350,08/11/2015,14:00,Minor Injury,0,pedestrian,hit pedestrian,drink-driving
+428,NH-2,507+000,08/11/2015,00:00,Minor Injury,0,truck,overturning,loss of control
+433,NH-2,499+300,12/11/2015,07:00,Grievous Injury,0,two-wheeler and bus,overturning,speeding
+434,NH-2,495+800,12/11/2015,15:00,Grievous Injury,0,two-wheeler,skidding,speeding
+438,NH-2,502+350,15/11/2015,23:00,Minor Injury,0,car,other,speeding
+439,NH-2,511+240,18/11/2015,13:00,Minor Injury,0,car,skidding,loss of control
+440,NH-2,495+100,18/11/2015,08:00,Minor Injury,0,two-wheeler,skidding,speeding
+443,NH-2,484+500,22/11/2015,10:00,No Injury,0,truck,other,loss of control
+444,NH-2,501+550,22/11/2015,17:00,Grievous Injury,0,two-wheeler,overturning,speeding
+447,NH-2,489+600,24/11/2015,20:00,Minor Injury,0,not recorded,skidding,drink-driving
+448,NH-2,487+550,26/11/2015,19:00,Minor Injury,0,two-wheeler,overturning,loss of control
+449,NH-2,506+800,27/11/2015,02:00,No Injury,0,car,overturning,speeding
+451,NH-2,496+500,28/11/2015,12:00,Grievous Injury,0,two-wheeler,skidding,speeding
+453,NH-2,507+000,29/11/2015,05:00,Grievous Injury,0,truck,other,loss of control
+455,NH-2,491+760,29/11/2015,00:00,Grievous Injury,0,car and truck,other,speeding
+461,NH-2,500+100,04/12/2015,20:00,Fatal,1,two-wheeler,skidding,loss of control
+463,NH-2,507+150,05/12/2015,12:00,Fatal,1,two-wheeler,overturning,speeding
+464,NH-2,513+000,05/12/2015,11:00,Grievous Injury,0,truck,skidding,speeding
+466,NH-2,496+000,06/12/2015,13:00,Minor Injury,0,two-wheeler,other,loss of control
+468,NH-2,495+450,08/12/2015,17:00,Grievous Injury,0,two-wheeler,other,speeding
+471,NH-2,495+050,11/12/2015,02:00,Grievous Injury,0,car,overturning,loss of control
+472,NH-2,509+500,11/12/2015,04:00,Minor Injury,0,truck,overturning,loss of control
+473,NH-2,490+300,11/12/2015,16:00,Grievous Injury,0,cyclist,overturning,speeding
+474,NH-2,487+400,12/12/2015,00:00,Grievous Injury,0,two-wheeler,skidding,other
+475,NH-2,489+300,13/12/2015,16:00,Grievous Injury,0,two-wheeler,other,loss of control
+479,NH-2,506+650,17/12/2015,10:00,No Injury,0,truck,other,loss of control
+480,NH-2,492+340,17/12/2015,10:00,Minor Injury,0,two-wheeler,overturning,loss of control
+484,NH-2,498+950,18/12/2015,10:00,Grievous Injury,0,truck,other,loss of control
+485,NH-2,487+505,19/12/2015,08:00,Minor Injury,0,truck,overturning,loss of control
+489,NH-2,506+050,22/12/2015,00:00,No Injury,0,truck,other,loss of control
+492,NH-2,490+150,25/12/2015,21:00,Grievous Injury,0,two-wheeler,other,speeding
+493,NH-2,482+480,25/12/2015,08:00,Minor Injury,0,truck,other,drink-driving
+498,NH-2,496+050,29/12/2015,18:00,Grievous Injury,0,two-wheeler,overturning,speeding
+499,NH-2,496+300,30/12/2015,13:00,Grievous Injury,0,car and cyclist,hit cyclist,loss of control
+500,NH-2,501+450,30/12/2015,06:00,No Injury,0,truck,overturning,loss of control
+502,NH-2,502+500,31/12/2015,13:00,No Injury,0,two-wheeler,other,loss of control
+503,NH-2,488+000,01/01/2016,22:00,Grievous Injury,0,two-wheeler,overturning,other
+504,NH-2,495+450,03/01/2016,00:00,Minor Injury,0,two-wheeler,overturning,loss of control
+505,NH-2,504+850,05/01/2016,23:00,No Injury,0,truck,other,loss of control
+507,NH-2,497+300,07/01/2016,17:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+509,NH-2,493+600,07/01/2016,18:00,Grievous Injury,0,two-wheeler,other,loss of control
+512,NH-2,489+600,09/01/2016,20:00,Grievous Injury,0,two-wheeler and cyclist,hit cyclist,loss of control
+521,NH-2,492+000,13/01/2016,01:00,Fatal,1,not recorded,head-on,other
+524,NH-2,501+600,14/01/2016,22:00,Grievous Injury,0,two-wheeler,skidding,speeding
+525,NH-2,501+250,14/01/2016,22:00,Grievous Injury,0,two-wheeler,skidding,speeding
+528,NH-2,488+100,19/01/2016,23:00,Grievous Injury,0,two-wheeler,head-on,drink-driving
+529,NH-2,492+050,20/01/2016,06:00,Grievous Injury,0,two-wheeler,overturning,speeding
+530,NH-2,492+900,21/01/2016,19:00,Fatal,1,two-wheeler,skidding,speeding
+532,NH-2,492+550,22/01/2016,19:00,Grievous Injury,0,car and two-wheeler,skidding,loss of control
+535,NH-2,497+200,23/01/2016,17:00,Minor Injury,0,truck and two-wheeler,overturning,loss of control
+537,NH-2,495+500,24/01/2016,15:00,Fatal,2,car and truck,rear-end,speeding
+540,NH-2,514+400,25/01/2016,14:00,No Injury,0,truck,overturning,loss of control
+541,NH-2,495+600,25/01/2016,17:00,Grievous Injury,0,pedestrian,overturning,speeding
+543,NH-2,498+450,26/01/2016,02:00,Grievous Injury,0,two-wheeler,other,loss of control
+547,NH-2,506+400,28/01/2016,05:00,Minor Injury,0,truck,overturning,loss of control
+550,NH-2,506+750,31/01/2016,15:00,Grievous Injury,0,two-wheeler,skidding,speeding
+551,NH-2,492+150,01/02/2016,11:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+552,NH-2,485+100,02/02/2016,09:00,No Injury,0,truck,overturning,loss of control
+554,NH-2,482+750,02/02/2016,00:00,Grievous Injury,0,two-wheeler,other,loss of control
+555,NH-2,510+200,03/02/2016,01:00,No Injury,0,truck,other,loss of control
+556,NH-2,507+000,03/02/2016,02:00,Minor Injury,0,truck,other,drink-driving
+557,NH-2,496+600,03/02/2016,10:00,Fatal,1,truck and two-wheeler,skidding,speeding
+558,NH-2,492+800,03/02/2016,17:00,Grievous Injury,0,two-wheeler,other,speeding
+559,NH-2,493+650,03/02/2016,14:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+562,NH-2,492+200,06/02/2016,09:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+564,NH-2,506+400,08/02/2016,05:00,Minor Injury,0,two-wheeler,overturning,speeding
+566,NH-2,498+400,09/02/2016,19:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+567,NH-2,487+700,09/02/2016,19:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+568,NH-2,497+050,10/02/2016,00:00,Grievous Injury,0,pedestrian,overturning,loss of control
+569,NH-2,493+600,10/02/2016,16:00,Grievous Injury,0,pedestrian,overturning,loss of control
+572,NH-2,497+100,11/02/2016,11:00,Grievous Injury,0,two-wheeler,skidding,speeding
+573,NH-2,485+300,11/02/2016,22:00,Grievous Injury,0,pedestrian,overturning,loss of control
+574,NH-2,497+200,12/02/2016,19:00,Minor Injury,0,pedestrian,overturning,speeding
+576,NH-2,494+450,13/02/2016,00:00,Minor Injury,0,pedestrian,overturning,speeding
+577,NH-2,499+600,13/02/2016,20:00,Minor Injury,0,pedestrian,overturning,speeding
+578,NH-2,496+000,13/02/2016,10:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+580,NH-2,494+250,14/02/2016,14:00,Grievous Injury,0,pedestrian,overturning,loss of control
+586,NH-2,488+400,19/02/2016,21:00,Grievous Injury,0,truck,overturning,loss of control
+589,NH-2,493+650,21/02/2016,16:00,Grievous Injury,0,three-wheeler and cyclist,hit cyclist,loss of control
+591,NH-2,499+350,22/02/2016,21:00,Grievous Injury,0,not recorded,overturning,loss of control
+595,NH-2,484+750,24/02/2016,20:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+598,NH-2,507+200,26/02/2016,22:00,No Injury,0,truck,other,loss of control
+599,NH-2,500+600,26/02/2016,22:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+600,NH-2,507+150,26/02/2016,10:00,Minor Injury,0,truck,skidding,speeding
+601,NH-2,496+850,27/02/2016,05:00,Minor Injury,0,truck,overturning,speeding
+602,NH-2,506+650,27/02/2016,12:00,Minor Injury,0,two-wheeler,skidding,speeding
+604,NH-2,497+450,28/02/2016,17:00,Minor Injury,0,two-wheeler,skidding,loss of control
+607,NH-2,507+150,29/02/2016,01:00,Grievous Injury,0,car,skidding,loss of control
+611,NH-2,497+300,02/03/2016,11:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+612,NH-2,496+250,02/03/2016,09:00,Minor Injury,0,truck and car,overturning,loss of control
+614,NH-2,496+850,03/03/2016,00:00,Fatal,1,two-wheeler,other,drink-driving
+616,NH-2,485+350,04/03/2016,19:00,Grievous Injury,0,two-wheeler,overturning,speeding
+618,NH-2,508+700,05/03/2016,05:00,Minor Injury,0,truck and car,overturning,speeding
+619,NH-2,507+150,05/03/2016,00:00,Minor Injury,0,truck,other,loss of control
+621,NH-2,503+250,06/03/2016,23:00,Minor Injury,0,truck and car,overturning,loss of control
+628,NH-2,501+520,11/03/2016,12:00,No Injury,0,truck,skidding,speeding
+629,NH-2,498+950,11/03/2016,13:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+630,NH-2,490+425,11/03/2016,20:00,Minor Injury,0,two-wheeler,overturning,loss of control
+631,NH-2,495+940,11/03/2016,09:00,Minor Injury,0,truck,skidding,drink-driving
+632,NH-2,505+200,12/03/2016,00:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+634,NH-2,486+750,13/03/2016,09:00,Grievous Injury,0,pedestrian,overturning,speeding
+635,NH-2,491+500,13/03/2016,12:00,Grievous Injury,0,truck,overturning,speeding
+636,NH-2,497+950,13/03/2016,02:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+637,NH-2,501+950,13/03/2016,06:00,Minor Injury,0,bus,other,speeding
+639,NH-2,497+750,14/03/2016,02:00,Fatal,1,pedestrian,overturning,loss of control
+640,NH-2,501+950,14/03/2016,06:00,Minor Injury,0,car,overturning,loss of control
+641,NH-2,493+000,17/03/2016,23:00,Minor Injury,0,car,other,loss of control
+642,NH-2,495+450,17/03/2016,00:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+643,NH-2,491+600,17/03/2016,13:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+644,NH-2,496+150,17/03/2016,22:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+649,NH-2,486+250,21/03/2016,19:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+650,NH-2,501+200,21/03/2016,17:00,Minor Injury,0,two-wheeler,skidding,loss of control
+651,NH-2,492+300,22/03/2016,21:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+653,NH-2,492+350,23/03/2016,22:00,Grievous Injury,0,truck,overturning,loss of control
+654,NH-2,499+150,23/03/2016,09:00,Grievous Injury,0,two-wheeler,skidding,speeding
+655,NH-2,500+150,23/03/2016,20:00,Minor Injury,0,two-wheeler,other,loss of control
+656,NH-2,486+600,24/03/2016,13:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+658,NH-2,495+200,25/03/2016,18:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+659,NH-2,494+350,25/03/2016,14:00,Grievous Injury,0,truck,overturning,loss of control
+662,NH-2,504+400,29/03/2016,18:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+670,NH-2,504+250,04/04/2016,20:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+672,NH-2,496+300,05/04/2016,23:00,Grievous Injury,0,cyclist,hit cyclist,loss of control
+673,NH-2,499+200,06/04/2016,12:00,Minor Injury,0,car,other,loss of control
+677,NH-2,501+200,07/04/2016,08:00,Grievous Injury,0,two-wheeler and cyclist,overturning,loss of control
+681,NH-2,495+800,11/04/2016,18:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+683,NH-2,505+900,14/04/2016,05:00,Grievous Injury,0,truck,other,loss of control
+686,NH-2,510+200,16/04/2016,22:00,Minor Injury,0,truck,other,loss of control
+687,NH-2,488+000,17/04/2016,22:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+688,NH-2,510+300,17/04/2016,00:00,Minor Injury,0,truck,other,loss of control
+690,NH-2,507+250,19/04/2016,05:00,No Injury,0,truck,other,loss of control
+691,NH-2,494+250,20/04/2016,05:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+695,NH-2,501+950,24/04/2016,06:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+698,NH-2,496+000,26/04/2016,01:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+700,NH-2,501+900,28/04/2016,08:00,Minor Injury,0,truck and pedestrian,hit pedestrian,speeding
+702,NH-2,492+950,30/04/2016,21:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+703,NH-2,497+000,01/05/2016,21:00,Minor Injury,0,two-wheeler,other,speeding
+704,NH-2,486+800,02/05/2016,20:00,Minor Injury,0,pedestrian,skidding,drink-driving
+705,NH-2,487+200,03/05/2016,16:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+706,NH-2,494+250,04/05/2016,12:00,Grievous Injury,0,truck,other,loss of control
+707,NH-2,499+250,05/05/2016,13:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+709,NH-2,485+300,06/05/2016,22:00,Grievous Injury,0,truck,overturning,speeding
+711,NH-2,508+400,11/05/2016,23:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+712,NH-2,494+250,13/05/2016,07:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+713,NH-2,488+400,13/05/2016,19:00,No Injury,0,car,other,speeding
+714,NH-2,504+250,13/05/2016,14:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+716,NH-2,493+900,14/05/2016,15:00,No Injury,0,truck,overturning,loss of control
+720,NH-2,498+400,17/05/2016,17:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+722,NH-2,498+060,18/05/2016,12:00,No Injury,0,car,overturning,loss of control
+723,NH-2,493+800,20/05/2016,19:00,Minor Injury,0,two-wheeler,other,speeding
+725,NH-2,494+250,21/05/2016,20:00,Grievous Injury,0,car and pedestrian,hit pedestrian,speeding
+728,NH-2,492+840,23/05/2016,00:00,Minor Injury,0,truck,other,loss of control
+733,NH-2,494+100,25/05/2016,05:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+734,NH-2,494+000,25/05/2016,00:00,Grievous Injury,0,two-wheeler,overturning,speeding
+735,NH-2,498+000,25/05/2016,03:00,Grievous Injury,0,two-wheeler,head-on,speeding
+736,NH-2,507+750,26/05/2016,16:00,No Injury,0,car,other,loss of control
+738,NH-2,507+000,26/05/2016,16:00,No Injury,0,two-wheeler,overturning,speeding
+740,NH-2,497+100,27/05/2016,23:00,Minor Injury,0,two-wheeler,other,loss of control
+741,NH-2,500+650,28/05/2016,10:00,Minor Injury,0,two-wheeler,skidding,speeding
+746,NH-2,492+400,05/06/2016,16:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+752,NH-2,501+850,08/06/2016,12:00,Minor Injury,0,truck,skidding,loss of control
+754,NH-2,494+000,09/06/2016,12:00,No Injury,0,two-wheeler,side-swipe,speeding
+756,NH-2,495+440,12/06/2016,15:00,Grievous Injury,0,cyclist,hit cyclist,loss of control
+758,NH-2,497+400,14/06/2016,13:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+767,NH-2,494+450,17/06/2016,16:00,Fatal,1,truck and two-wheeler,side-swipe,speeding
+768,NH-2,513+270,17/06/2016,21:00,No Injury,0,truck,skidding,speeding
+772,NH-2,497+000,18/06/2016,08:00,Minor Injury,0,car,other,speeding
+773,NH-2,507+400,19/06/2016,15:00,No Injury,0,car,skidding,speeding
+774,NH-2,494+100,19/06/2016,22:00,No Injury,0,pedestrian,hit pedestrian,speeding
+775,NH-2,499+500,20/06/2016,17:00,Minor Injury,0,truck and car,side-swipe,loss of control
+776,NH-2,490+650,20/06/2016,15:00,Minor Injury,0,two-wheeler,other,loss of control
+777,NH-2,498+700,22/06/2016,06:00,Grievous Injury,0,truck,other,speeding
+778,NH-2,501+600,22/06/2016,02:00,Minor Injury,0,car,other,speeding
+779,NH-2,505+100,23/06/2016,14:00,Grievous Injury,0,truck,skidding,loss of control
+783,NH-2,492+400,25/06/2016,21:00,Grievous Injury,0,two-wheeler,side-swipe,speeding
+789,NH-2,492+250,27/06/2016,15:00,Grievous Injury,0,truck,side-swipe,speeding
+790,NH-2,486+750,27/06/2016,08:00,Minor Injury,0,truck,skidding,loss of control
+791,NH-2,500+000,28/06/2016,09:00,Minor Injury,0,truck,side-swipe,loss of control
+792,NH-2,498+600,28/06/2016,00:00,Grievous Injury,0,two-wheeler,other,loss of control
+793,NH-2,494+500,28/06/2016,15:00,Minor Injury,0,truck,skidding,loss of control
+794,NH-2,498+050,29/06/2016,10:00,Grievous Injury,0,truck,skidding,speeding
+795,NH-2,492+250,30/06/2016,23:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+796,NH-2,495+100,30/06/2016,20:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+797,NH-2,501+380,01/07/2016,07:00,Minor Injury,0,truck,skidding,other
+798,NH-2,497+850,02/07/2016,06:00,No Injury,0,truck,skidding,loss of control
+800,NH-2,505+700,02/07/2016,09:00,Minor Injury,0,truck,skidding,loss of control
+802,NH-2,506+200,03/07/2016,00:00,Grievous Injury,0,car,other,loss of control
+806,NH-2,494+000,07/07/2016,21:00,Minor Injury,0,truck,skidding,speeding
+807,NH-2,506+250,07/07/2016,08:00,Grievous Injury,0,truck,skidding,loss of control
+810,NH-2,502+700,09/07/2016,00:00,Minor Injury,0,truck,skidding,loss of control
+811,NH-2,490+200,09/07/2016,09:00,Minor Injury,0,two-wheeler and car,side-swipe,speeding
+813,NH-2,486+500,11/07/2016,09:00,Minor Injury,0,truck,skidding,loss of control
+815,NH-2,494+300,12/07/2016,01:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+820,NH-2,512+300,17/07/2016,16:00,No Injury,0,truck and car,side-swipe,loss of control
+824,NH-2,506+900,23/07/2016,22:00,Grievous Injury,0,cyclist,head-on,loss of control
+825,NH-2,492+800,24/07/2016,05:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+826,NH-2,490+300,24/07/2016,01:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+828,NH-2,501+400,25/07/2016,12:00,No Injury,0,not recorded,skidding,loss of control
+831,NH-2,509+850,27/07/2016,05:00,Grievous Injury,0,truck,head-on,loss of control
+833,NH-2,497+050,28/07/2016,11:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+834,NH-2,508+100,29/07/2016,23:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+835,NH-2,506+300,29/07/2016,08:00,Minor Injury,0,car,other,loss of control
+838,NH-2,503+700,31/07/2016,01:00,Grievous Injury,0,bus,overturning,loss of control
+840,NH-2,501+400,02/08/2016,11:00,Grievous Injury,0,car,overturning,speeding
+843,NH-2,510+600,04/08/2016,03:00,Minor Injury,0,truck,other,loss of control
+846,NH-2,499+200,06/08/2016,20:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+853,NH-2,493+800,12/08/2016,17:00,Grievous Injury,0,two-wheeler,other,loss of control
+854,NH-2,495+650,13/08/2016,08:00,Grievous Injury,0,truck,skidding,loss of control
+855,NH-2,499+350,13/08/2016,13:00,No Injury,0,two-wheeler,overturning,loss of control
+862,NH-2,507+500,19/08/2016,17:00,Grievous Injury,0,pedestrian,skidding,other
+867,NH-2,483+400,21/08/2016,16:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+868,NH-2,496+650,22/08/2016,06:00,Minor Injury,0,truck,overturning,loss of control
+869,NH-2,491+500,23/08/2016,01:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+870,NH-2,498+500,23/08/2016,14:00,Minor Injury,0,truck,overturning,loss of control
+873,NH-2,488+300,24/08/2016,11:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+875,NH-2,501+150,25/08/2016,16:00,Minor Injury,0,two-wheeler,skidding,speeding
+876,NH-2,494+550,26/08/2016,00:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+878,NH-2,492+400,27/08/2016,07:00,Grievous Injury,0,pedestrian,hit pedestrian,other
+879,NH-2,488+650,28/08/2016,18:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,other
+880,NH-2,491+250,29/08/2016,12:00,Grievous Injury,0,car,overturning,loss of control
+883,NH-2,496+350,30/08/2016,12:00,Grievous Injury,0,two-wheeler,skidding,speeding
+884,NH-2,506+650,30/08/2016,23:00,Minor Injury,0,truck,head-on,loss of control
+885,NH-2,486+350,31/08/2016,07:00,Grievous Injury,0,pedestrian,hit pedestrian,drink-driving
+888,NH-2,488+550,03/09/2016,20:00,Grievous Injury,0,two-wheeler,skidding,speeding
+889,NH-2,500+250,03/09/2016,23:00,Fatal,1,pedestrian,hit pedestrian,loss of control
+891,NH-2,499+000,05/09/2016,10:00,Minor Injury,0,truck and bus,rear-end,loss of control
+895,NH-2,493+900,05/09/2016,14:00,Minor Injury,0,truck and car,head-on,loss of control
+896,NH-2,497+500,07/09/2016,17:00,Minor Injury,0,car and truck,rear-end,loss of control
+897,NH-2,499+800,07/09/2016,10:00,Minor Injury,0,bus and car,rear-end,loss of control
+901,NH-2,497+580,08/09/2016,10:00,Grievous Injury,0,truck,head-on,loss of control
+902,NH-2,485+500,09/09/2016,03:00,Minor Injury,0,pedestrian,hit pedestrian,drink-driving
+906,NH-2,496+800,11/09/2016,18:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+907,NH-2,494+750,12/09/2016,22:00,Grievous Injury,0,truck and pedestrian,hit pedestrian,loss of control
+910,NH-2,494+620,13/09/2016,13:00,Grievous Injury,0,two-wheeler,other,speeding
+911,NH-2,484+970,13/09/2016,21:00,Grievous Injury,0,two-wheeler,other,drink-driving
+913,NH-2,496+600,14/09/2016,14:00,Minor Injury,0,two-wheeler,skidding,loss of control
+914,NH-2,492+300,15/09/2016,12:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+915,NH-2,492+300,16/09/2016,19:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+916,NH-2,491+850,16/09/2016,18:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+917,NH-2,498+250,16/09/2016,10:00,Minor Injury,0,two-wheeler,other,loss of control
+919,NH-2,506+800,17/09/2016,17:00,Grievous Injury,0,two-wheeler,other,drink-driving
+920,NH-2,501+850,17/09/2016,20:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+921,NH-2,491+900,17/09/2016,22:00,Grievous Injury,0,car and two-wheeler,overturning,drink-driving
+922,NH-2,499+350,17/09/2016,20:00,Grievous Injury,0,truck and two-wheeler,skidding,drink-driving
+923,NH-2,508+050,18/09/2016,18:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+924,NH-2,502+050,18/09/2016,02:00,Minor Injury,0,truck,other,loss of control
+927,NH-2,497+050,20/09/2016,12:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+929,NH-2,511+700,20/09/2016,03:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+930,NH-2,493+100,20/09/2016,08:00,Minor Injury,0,car,skidding,loss of control
+932,NH-2,491+840,22/09/2016,08:00,Minor Injury,0,bus and truck,overturning,loss of control
+934,NH-2,504+300,24/09/2016,09:00,Grievous Injury,0,truck and two-wheeler,right-turn,loss of control
+935,NH-2,484+750,24/09/2016,12:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+936,NH-2,494+300,24/09/2016,11:00,Minor Injury,0,two-wheeler,overturning,loss of control
+950,NH-2,488+450,03/10/2016,16:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+951,NH-2,495+525,04/10/2016,23:00,Grievous Injury,0,two-wheeler,skidding,speeding
+956,NH-2,483+950,06/10/2016,02:00,Grievous Injury,0,truck and car,other,loss of control
+957,NH-2,494+100,06/10/2016,20:00,Minor Injury,0,car,overturning,speeding
+958,NH-2,495+210,06/10/2016,20:00,Grievous Injury,0,two-wheeler,rear-end,drink-driving
+959,NH-2,494+400,07/10/2016,20:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+961,NH-2,498+800,08/10/2016,06:00,Grievous Injury,0,pedestrian,hit pedestrian,drink-driving
+962,NH-2,491+450,08/10/2016,07:00,Grievous Injury,0,two-wheeler,other,speeding
+963,NH-2,494+750,08/10/2016,22:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+964,NH-2,493+300,08/10/2016,19:00,Minor Injury,0,not recorded,other,loss of control
+965,NH-2,489+750,09/10/2016,22:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,loss of control
+966,NH-2,481+850,09/10/2016,11:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+969,NH-2,491+300,10/10/2016,00:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+970,NH-2,492+200,10/10/2016,16:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+971,NH-2,486+100,10/10/2016,14:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+972,NH-2,493+300,10/10/2016,18:00,Minor Injury,0,bus and two-wheeler,overturning,loss of control
+973,NH-2,487+700,10/10/2016,23:00,Fatal,1,pedestrian,hit pedestrian,speeding
+974,NH-2,494+350,11/10/2016,22:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+975,NH-2,494+300,11/10/2016,04:00,Grievous Injury,0,two-wheeler,skidding,speeding
+976,NH-2,485+400,11/10/2016,00:00,Minor Injury,0,pedestrian,hit pedestrian,drink-driving
+978,NH-2,492+400,12/10/2016,01:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+980,NH-2,512+600,12/10/2016,04:00,Fatal,1,pedestrian,hit pedestrian,speeding
+981,NH-2,499+250,14/10/2016,18:00,Grievous Injury,0,two-wheeler,skidding,speeding
+982,NH-2,494+150,14/10/2016,22:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+984,NH-2,500+300,15/10/2016,05:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+985,NH-2,490+100,15/10/2016,05:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+988,NH-2,507+950,18/10/2016,09:00,Grievous Injury,0,truck and pedestrian,hit pedestrian,loss of control
+989,NH-2,497+500,19/10/2016,19:00,Minor Injury,0,truck,overturning,speeding
+994,NH-2,495+450,21/10/2016,00:00,Minor Injury,0,truck,overturning,speeding
+997,NH-2,495+600,22/10/2016,14:00,Minor Injury,0,truck,side-swipe,speeding
+999,NH-2,506+150,24/10/2016,10:00,Minor Injury,0,car,head-on,loss of control
+1001,NH-2,500+450,25/10/2016,11:00,Grievous Injury,0,truck,head-on,loss of control
+1002,NH-2,495+500,25/10/2016,22:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1003,NH-2,484+450,26/10/2016,05:00,Minor Injury,0,truck,overturning,loss of control
+1004,NH-2,498+700,26/10/2016,15:00,Minor Injury,0,two-wheeler,overturning,loss of control
+1005,NH-2,499+350,27/10/2016,13:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1007,NH-2,498+050,27/10/2016,07:00,Minor Injury,0,car and cyclist,hit cyclist,drink-driving
+1008,NH-2,483+750,28/10/2016,15:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1012,NH-2,482+200,29/10/2016,13:00,Grievous Injury,0,car and pedestrian,hit pedestrian,loss of control
+1014,NH-2,496+750,30/10/2016,15:00,Minor Injury,0,truck,other,loss of control
+1016,NH-2,497+700,01/11/2016,08:00,Minor Injury,0,two-wheeler,overturning,loss of control
+1019,NH-2,508+300,04/11/2016,10:00,Minor Injury,0,truck and two-wheeler,side-swipe,speeding
+1020,NH-2,506+900,05/11/2016,14:00,Fatal,1,truck and two-wheeler,head-on,loss of control
+1022,NH-2,496+150,05/11/2016,12:00,Minor Injury,0,two-wheeler,side-swipe,loss of control
+1023,NH-2,482+700,07/11/2016,00:00,Grievous Injury,0,car and two-wheeler,overturning,loss of control
+1025,NH-2,504+300,10/11/2016,10:00,Grievous Injury,0,pedestrian,other,other
+1026,NH-2,494+450,10/11/2016,11:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1027,NH-2,486+600,10/11/2016,12:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1029,NH-2,502+200,11/11/2016,15:00,Minor Injury,0,car,other,loss of control
+1030,NH-2,491+400,13/11/2016,17:00,Fatal,2,two-wheeler,rear-end,speeding
+1031,NH-2,497+350,13/11/2016,20:00,Fatal,1,pedestrian,hit pedestrian,drink-driving
+1032,NH-2,495+450,13/11/2016,22:00,Minor Injury,0,two-wheeler,other,drink-driving
+1033,NH-2,492+350,14/11/2016,04:00,Minor Injury,0,not recorded,other,speeding
+1034,NH-2,509+400,14/11/2016,17:00,Grievous Injury,0,two-wheeler,other,speeding
+1035,NH-2,512+750,14/11/2016,03:00,Fatal,2,truck,other,other
+1036,NH-2,512+750,15/11/2016,02:00,Fatal,1,truck,other,other
+1038,NH-2,499+250,18/11/2016,11:00,Minor Injury,0,two-wheeler,skidding,speeding
+1039,NH-2,483+100,18/11/2016,08:00,Minor Injury,0,truck,skidding,speeding
+1042,NH-2,491+620,19/11/2016,07:00,Minor Injury,0,truck,other,other
+1048,NH-2,506+000,23/11/2016,23:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1051,NH-2,503+400,24/11/2016,23:00,Grievous Injury,0,truck,head-on,loss of control
+1052,NH-2,495+700,24/11/2016,01:00,Grievous Injury,0,truck,skidding,speeding
+1053,NH-2,494+500,24/11/2016,05:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1056,NH-2,489+500,27/11/2016,16:00,Grievous Injury,0,truck and tractor,side-swipe,loss of control
+1057,NH-2,509+150,27/11/2016,12:00,Grievous Injury,0,two-wheeler,skidding,other
+1060,NH-2,497+700,29/11/2016,08:00,Grievous Injury,0,bus and pedestrian,hit pedestrian,loss of control
+1062,NH-2,481+850,29/11/2016,15:00,Minor Injury,0,two-wheeler,skidding,drink-driving
+1069,NH-2,508+440,01/12/2016,01:00,Grievous Injury,0,car,other,speeding
+1070,NH-2,485+400,02/12/2016,07:00,Minor Injury,0,truck,side-swipe,speeding
+1072,NH-2,508+500,03/12/2016,23:00,Grievous Injury,0,car,other,loss of control
+1073,NH-2,497+950,03/12/2016,05:00,Grievous Injury,0,car,overturning,speeding
+1076,NH-2,509+600,04/12/2016,03:00,Grievous Injury,0,car,overturning,speeding
+1079,NH-2,493+900,05/12/2016,08:00,Grievous Injury,0,two-wheeler,other,speeding
+1080,NH-2,509+600,05/12/2016,04:00,Grievous Injury,0,car,overturning,speeding
+1081,NH-2,513+200,06/12/2016,01:00,Minor Injury,0,two-wheeler,other,speeding
+1083,NH-2,509+700,08/12/2016,05:00,Minor Injury,0,truck,right-turn,loss of control
+1084,NH-2,497+400,08/12/2016,19:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1085,NH-2,484+000,10/12/2016,04:00,No Injury,0,truck,other,loss of control
+1086,NH-2,490+100,11/12/2016,17:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1088,NH-2,501+560,12/12/2016,16:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+1089,NH-2,495+800,12/12/2016,21:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+1090,NH-2,492+400,13/12/2016,15:00,Grievous Injury,0,two-wheeler and cyclist,hit cyclist,loss of control
+1091,NH-2,495+300,13/12/2016,03:00,Minor Injury,0,truck,head-on,loss of control
+1093,NH-2,493+180,14/12/2016,08:00,No Injury,0,car,overturning,loss of control
+1094,NH-2,497+400,14/12/2016,22:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1095,NH-2,488+900,15/12/2016,21:00,Minor Injury,0,two-wheeler,side-swipe,loss of control
+1096,NH-2,484+200,15/12/2016,18:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1097,NH-2,494+300,15/12/2016,20:00,Minor Injury,0,cyclist,hit cyclist,drink-driving
+1099,NH-2,515+300,15/12/2016,17:00,Minor Injury,0,truck and car,head-on,loss of control
+1100,NH-2,496+140,16/12/2016,18:00,Minor Injury,0,two-wheeler,skidding,speeding
+1102,NH-2,520+360,17/12/2016,04:00,Minor Injury,0,bus and car,head-on,loss of control
+1105,NH-2,496+600,20/12/2016,14:00,Minor Injury,0,pedestrian,skidding,other
+1106,NH-2,498+750,21/12/2016,13:00,Minor Injury,0,two-wheeler,skidding,other
+1109,NH-2,506+600,23/12/2016,22:00,No Injury,0,car,skidding,loss of control
+1110,NH-2,506+250,24/12/2016,19:00,Grievous Injury,0,truck and two-wheeler,overturning,speeding
+1111,NH-2,487+650,26/12/2016,07:00,Grievous Injury,0,bus and truck,head-on,speeding
+1113,NH-2,490+750,27/12/2016,18:00,Grievous Injury,0,truck and two-wheeler,side-swipe,loss of control
+1115,NH-2,507+300,28/12/2016,01:00,Minor Injury,0,two-wheeler,skidding,speeding
+1116,NH-2,485+750,30/12/2016,18:00,Fatal,3,two-wheeler,other,speeding
+1117,NH-2,492+350,30/12/2016,14:00,Minor Injury,0,truck,right-turn,loss of control
+1118,NH-2,496+550,31/12/2016,20:00,Minor Injury,0,two-wheeler and cyclist,hit cyclist,loss of control
+1119,NH-2,494+500,01/01/2017,18:00,Fatal,2,two-wheeler,head-on,speeding
+1120,NH-2,499+350,01/01/2017,21:00,Minor Injury,0,two-wheeler,side-swipe,speeding
+1125,NH-2,514+250,02/01/2017,05:00,Minor Injury,0,truck,side-swipe,loss of control
+1127,NH-2,486+100,03/01/2017,01:00,Minor Injury,0,truck and car,overturning,speeding
+1131,NH-2,497+850,06/01/2017,22:00,Grievous Injury,0,truck,side-swipe,speeding
+1132,NH-2,497+750,06/01/2017,22:00,Grievous Injury,0,truck and two-wheeler,overturning,loss of control
+1134,NH-2,483+950,07/01/2017,00:00,Grievous Injury,0,truck and car,side-swipe,loss of control
+1135,NH-2,496+980,09/01/2017,16:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1136,NH-2,499+300,09/01/2017,20:00,Fatal,1,truck,other,speeding
+1139,NH-2,502+700,10/01/2017,00:00,Minor Injury,0,truck,overturning,loss of control
+1140,NH-2,517+200,10/01/2017,11:00,Minor Injury,0,truck,right-turn,loss of control
+1143,NH-2,487+800,13/01/2017,23:00,Minor Injury,0,bus,head-on,speeding
+1144,NH-2,494+800,14/01/2017,11:00,Minor Injury,0,truck,skidding,loss of control
+1146,NH-2,501+450,14/01/2017,05:00,No Injury,0,bus,other,loss of control
+1147,NH-2,492+000,14/01/2017,03:00,Grievous Injury,0,car,other,loss of control
+1149,NH-2,499+100,15/01/2017,18:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1152,NH-2,496+900,16/01/2017,15:00,Minor Injury,0,two-wheeler and pedestrian,hit pedestrian,drink-driving
+1154,NH-2,498+550,18/01/2017,23:00,No Injury,0,truck and car,overturning,loss of control
+1155,NH-2,496+250,19/01/2017,05:00,Minor Injury,0,two-wheeler,other,drink-driving
+1156,NH-2,519+850,19/01/2017,12:00,Minor Injury,0,truck,overturning,loss of control
+1158,NH-2,482+150,20/01/2017,15:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1160,NH-2,491+100,21/01/2017,12:00,Grievous Injury,0,car,rear-end,loss of control
+1164,NH-2,499+250,24/01/2017,12:00,Minor Injury,0,truck,overturning,loss of control
+1165,NH-2,496+500,25/01/2017,09:00,Minor Injury,0,pedestrian,hit pedestrian,other
+1166,NH-2,488+700,25/01/2017,12:00,Grievous Injury,0,car and pedestrian,hit pedestrian,loss of control
+1167,NH-2,484+750,26/01/2017,22:00,Fatal,2,car and pedestrian,hit pedestrian,loss of control
+1168,NH-2,487+900,26/01/2017,20:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1169,NH-2,483+980,27/01/2017,09:00,Minor Injury,0,car and truck,skidding,drink-driving
+1170,NH-2,520+665,27/01/2017,17:00,Minor Injury,0,car,overturning,loss of control
+1172,NH-2,493+700,28/01/2017,19:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1173,NH-2,493+250,29/01/2017,23:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+1175,NH-2,517+200,30/01/2017,10:00,Minor Injury,0,car,other,loss of control
+1176,NH-2,494+350,30/01/2017,12:00,Minor Injury,0,pedestrian,hit pedestrian,drink-driving
+1177,NH-2,496+500,31/01/2017,22:00,Grievous Injury,0,truck and two-wheeler,skidding,speeding
+1180,NH-2,501+400,03/02/2017,15:00,Minor Injury,0,pedestrian,side-swipe,loss of control
+1181,NH-2,482+250,03/02/2017,21:00,Minor Injury,0,two-wheeler,overturning,speeding
+1183,NH-2,501+300,04/02/2017,21:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1185,NH-2,489+200,05/02/2017,12:00,Grievous Injury,0,truck and car,side-swipe,loss of control
+1186,NH-2,496+300,05/02/2017,18:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+1187,NH-2,496+800,05/02/2017,23:00,Minor Injury,0,car,other,loss of control
+1189,NH-2,498+700,06/02/2017,21:00,Grievous Injury,0,two-wheeler,other,speeding
+1190,NH-2,495+300,06/02/2017,18:00,Grievous Injury,0,tractor,side-swipe,other
+1192,NH-2,498+500,07/02/2017,21:00,Minor Injury,0,truck and two-wheeler,skidding,loss of control
+1195,NH-2,520+900,11/02/2017,23:00,Minor Injury,0,truck,skidding,loss of control
+1196,NH-2,510+000,11/02/2017,10:00,Minor Injury,0,car,other,loss of control
+1197,NH-2,507+050,11/02/2017,20:00,Grievous Injury,0,pedestrian,head-on,speeding
+1200,NH-2,507+500,13/02/2017,18:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1202,NH-2,505+050,17/02/2017,06:00,Grievous Injury,0,pedestrian,overturning,speeding
+1207,NH-2,521+120,18/02/2017,11:00,Minor Injury,0,truck,other,loss of control
+1209,NH-2,497+150,19/02/2017,12:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1211,NH-2,499+250,21/02/2017,19:00,Grievous Injury,0,cyclist,hit cyclist,loss of control
+1215,NH-2,506+450,23/02/2017,20:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1217,NH-2,500+000,24/02/2017,21:00,Minor Injury,0,not recorded,other,loss of control
+1218,NH-2,495+700,24/02/2017,10:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1220,NH-2,499+250,26/02/2017,18:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1224,NH-2,503+100,27/02/2017,12:00,Grievous Injury,0,two-wheeler,head-on,speeding
+1225,NH-2,501+200,28/02/2017,19:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1226,NH-2,486+000,28/02/2017,15:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,loss of control
+1229,NH-2,499+250,03/03/2017,11:00,Minor Injury,0,two-wheeler,skidding,drink-driving
+1232,NH-2,493+250,05/03/2017,15:00,Minor Injury,0,two-wheeler,skidding,speeding
+1233,NH-2,489+300,05/03/2017,19:00,Grievous Injury,0,bus and pedestrian,hit pedestrian,loss of control
+1235,NH-2,495+800,06/03/2017,17:00,Fatal,1,truck and car,head-on,loss of control
+1236,NH-2,494+300,07/03/2017,18:00,Minor Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1238,NH-2,486+350,08/03/2017,19:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1242,NH-2,507+750,09/03/2017,17:00,Minor Injury,0,truck,side-swipe,loss of control
+1243,NH-2,481+500,09/03/2017,16:00,Grievous Injury,0,bus and two-wheeler,side-swipe,loss of control
+1245,NH-2,495+600,11/03/2017,20:00,Minor Injury,0,cyclist,hit cyclist,speeding
+1246,NH-2,510+200,11/03/2017,05:00,Minor Injury,0,car,other,loss of control
+1247,NH-2,496+150,12/03/2017,11:00,Minor Injury,0,two-wheeler,overturning,speeding
+1248,NH-2,514+350,12/03/2017,07:00,Minor Injury,0,truck,overturning,loss of control
+1252,NH-2,520+200,14/03/2017,17:00,Fatal,1,bus and truck,other,other
+1255,NH-2,511+250,15/03/2017,23:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1256,NH-2,509+900,15/03/2017,16:00,Fatal,1,truck and two-wheeler,overturning,loss of control
+1257,NH-2,488+000,17/03/2017,11:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1259,NH-2,482+200,18/03/2017,07:00,No Injury,0,truck and car,overturning,loss of control
+1260,NH-2,514+000,19/03/2017,08:00,Fatal,1,truck and two-wheeler,head-on,loss of control
+1264,NH-2,490+850,21/03/2017,12:00,No Injury,0,truck and bus,head-on,loss of control
+1268,NH-2,496+500,22/03/2017,22:00,Minor Injury,0,car and cyclist,hit cyclist,loss of control
+1273,NH-2,502+050,23/03/2017,18:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1274,NH-2,511+050,23/03/2017,01:00,Minor Injury,0,truck,head-on,loss of control
+1275,NH-2,496+500,23/03/2017,22:00,Grievous Injury,0,car and cyclist,hit cyclist,speeding
+1276,NH-2,520+660,24/03/2017,09:00,Minor Injury,0,truck,other,loss of control
+1278,NH-2,487+500,24/03/2017,16:00,No Injury,0,not recorded,overturning,speeding
+1279,NH-2,494+900,24/03/2017,02:00,Minor Injury,0,truck,head-on,speeding
+1280,NH-2,510+200,25/03/2017,01:00,Minor Injury,0,truck,overturning,loss of control
+1282,NH-2,482+700,27/03/2017,08:00,No Injury,0,truck,other,loss of control
+1284,NH-2,502+900,28/03/2017,21:00,Grievous Injury,0,two-wheeler,other,drink-driving
+1287,NH-2,515+400,30/03/2017,02:00,Minor Injury,0,car,overturning,loss of control
+1288,NH-2,494+450,30/03/2017,13:00,No Injury,0,car,overturning,speeding
+1289,NH-2,496+500,30/03/2017,14:00,Minor Injury,0,two-wheeler,skidding,speeding
+1290,NH-2,490+850,30/03/2017,03:00,Grievous Injury,0,truck,head-on,other
+1292,NH-2,495+000,01/04/2017,11:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+1293,NH-2,499+250,03/04/2017,18:00,Minor Injury,0,bus and car,overturning,loss of control
+1294,NH-2,494+300,04/04/2017,06:00,No Injury,0,truck,other,loss of control
+1295,NH-2,488+900,04/04/2017,18:00,Grievous Injury,0,truck,overturning,loss of control
+1296,NH-2,488+900,04/04/2017,19:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1297,NH-2,510+400,04/04/2017,01:00,Fatal,1,truck,overturning,speeding
+1300,NH-2,504+000,05/04/2017,09:00,No Injury,0,truck,other,speeding
+1303,NH-2,514+000,06/04/2017,00:00,Grievous Injury,0,truck,overturning,speeding
+1304,NH-2,520+660,06/04/2017,17:00,Fatal,2,truck and two-wheeler,overturning,other
+1305,NH-2,497+750,06/04/2017,16:00,No Injury,0,truck and car,overturning,speeding
+1306,NH-2,492+250,06/04/2017,18:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,loss of control
+1307,NH-2,487+150,07/04/2017,08:00,Grievous Injury,0,truck and two-wheeler,head-on,loss of control
+1310,NH-2,520+000,09/04/2017,14:00,Fatal,1,two-wheeler,head-on,loss of control
+1312,NH-2,497+700,09/04/2017,00:00,Minor Injury,0,truck,skidding,speeding
+1317,NH-2,506+800,10/04/2017,13:00,Grievous Injury,0,truck and two-wheeler,skidding,loss of control
+1318,NH-2,514+500,11/04/2017,08:00,No Injury,0,truck,side-swipe,loss of control
+1320,NH-2,491+100,12/04/2017,02:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1322,NH-2,513+150,13/04/2017,08:00,Minor Injury,0,truck,rear-end,speeding
+1323,NH-2,498+400,13/04/2017,13:00,No Injury,0,car,other,loss of control
+1325,NH-2,501+950,14/04/2017,23:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1326,NH-2,511+400,14/04/2017,01:00,Minor Injury,0,car,head-on,loss of control
+1327,NH-2,504+300,14/04/2017,19:00,Fatal,1,bus,overturning,speeding
+1328,NH-2,493+450,15/04/2017,18:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1333,NH-2,494+350,18/04/2017,11:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+1335,NH-2,512+400,19/04/2017,16:00,Minor Injury,0,truck,overturning,loss of control
+1339,NH-2,495+400,21/04/2017,00:00,Grievous Injury,0,car,head-on,speeding
+1340,NH-2,486+902,22/04/2017,09:00,Grievous Injury,0,two-wheeler,other,loss of control
+1341,NH-2,494+400,22/04/2017,06:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+1342,NH-2,502+500,23/04/2017,18:00,Grievous Injury,0,truck,overturning,loss of control
+1343,NH-2,482+600,23/04/2017,23:00,Minor Injury,0,truck,other,loss of control
+1345,NH-2,499+900,24/04/2017,08:00,Fatal,1,two-wheeler and truck,skidding,speeding
+1346,NH-2,482+200,25/04/2017,17:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1351,NH-2,520+670,28/04/2017,14:00,Minor Injury,0,car,other,drink-driving
+1352,NH-2,481+800,28/04/2017,23:00,Fatal,4,car and truck,head-on,speeding
+1355,NH-2,493+200,30/04/2017,06:00,Minor Injury,0,truck,other,other
+1359,NH-2,514+500,01/05/2017,16:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1360,NH-2,496+550,02/05/2017,15:00,No Injury,0,truck and car,overturning,loss of control
+1362,NH-2,491+110,03/05/2017,07:00,No Injury,0,car and truck,overturning,drink-driving
+1365,NH-2,498+600,04/05/2017,10:00,Minor Injury,0,truck and two-wheeler,skidding,loss of control
+1366,NH-2,491+800,05/05/2017,19:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,loss of control
+1368,NH-2,498+600,05/05/2017,10:00,Minor Injury,0,truck,overturning,loss of control
+1372,NH-2,503+960,07/05/2017,23:00,Minor Injury,0,truck,other,loss of control
+1384,NH-2,493+200,11/05/2017,06:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+1385,NH-2,498+900,11/05/2017,17:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1386,NH-2,492+200,11/05/2017,10:00,Grievous Injury,0,car and pedestrian,hit pedestrian,speeding
+1390,NH-2,494+120,12/05/2017,06:00,Minor Injury,0,car,other,speeding
+1391,NH-2,488+450,12/05/2017,06:00,Fatal,1,two-wheeler,other,speeding
+1392,NH-2,488+900,12/05/2017,05:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1393,NH-2,511+900,13/05/2017,04:00,Grievous Injury,0,truck,overturning,loss of control
+1394,NH-2,496+550,14/05/2017,09:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1400,NH-2,499+250,17/05/2017,19:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1402,NH-2,492+350,18/05/2017,12:00,Grievous Injury,0,not recorded,other,loss of control
+1403,NH-2,520+670,18/05/2017,13:00,Fatal,1,two-wheeler,other,speeding
+1404,NH-2,492+550,19/05/2017,00:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1405,NH-2,501+150,19/05/2017,12:00,Minor Injury,0,truck,other,speeding
+1406,NH-2,489+700,19/05/2017,21:00,Grievous Injury,0,two-wheeler,other,speeding
+1408,NH-2,504+000,20/05/2017,09:00,No Injury,0,truck,other,loss of control
+1415,NH-2,492+250,22/05/2017,12:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1417,NH-2,504+000,23/05/2017,05:00,Minor Injury,0,truck,other,loss of control
+1419,NH-2,493+800,24/05/2017,03:00,Grievous Injury,0,two-wheeler,other,loss of control
+1421,NH-2,493+800,25/05/2017,03:00,Grievous Injury,0,two-wheeler,other,speeding
+1427,NH-2,506+850,27/05/2017,00:00,Fatal,1,car and truck,head-on,speeding
+1428,NH-2,520+700,28/05/2017,15:00,Minor Injury,0,two-wheeler,other,loss of control
+1430,NH-2,504+250,29/05/2017,00:00,No Injury,0,truck,skidding,loss of control
+1433,NH-2,494+940,31/05/2017,09:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1435,NH-2,485+000,01/06/2017,13:00,Grievous Injury,0,two-wheeler,other,drink-driving
+1436,NH-2,518+300,01/06/2017,10:00,Grievous Injury,0,car,other,speeding
+1437,NH-2,504+450,01/06/2017,22:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,loss of control
+1442,NH-2,510+000,04/06/2017,04:00,Grievous Injury,0,truck,other,speeding
+1446,NH-2,507+100,07/06/2017,21:00,Grievous Injury,0,truck and two-wheeler,overturning,speeding
+1447,NH-2,490+350,07/06/2017,16:00,Minor Injury,0,truck,skidding,loss of control
+1449,NH-2,489+600,08/06/2017,20:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1451,NH-2,500+100,10/06/2017,06:00,No Injury,0,truck,other,other
+1452,NH-2,510+100,10/06/2017,23:00,No Injury,0,car,other,loss of control
+1453,NH-2,508+200,10/06/2017,23:00,Grievous Injury,0,car,overturning,loss of control
+1454,NH-2,504+950,11/06/2017,21:00,Grievous Injury,0,car,other,speeding
+1455,NH-2,501+150,11/06/2017,16:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+1457,NH-2,512+100,12/06/2017,17:00,No Injury,0,car,skidding,speeding
+1459,NH-2,519+100,14/06/2017,10:00,No Injury,0,tractor,skidding,loss of control
+1460,NH-2,510+850,14/06/2017,19:00,Minor Injury,0,truck,overturning,speeding
+1464,NH-2,499+900,16/06/2017,20:00,No Injury,0,car,other,speeding
+1465,NH-2,504+300,16/06/2017,01:00,Minor Injury,0,truck,other,speeding
+1466,NH-2,500+120,17/06/2017,04:00,No Injury,0,car,other,loss of control
+1468,NH-2,500+120,18/06/2017,20:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1470,NH-2,499+950,19/06/2017,20:00,Grievous Injury,0,cyclist,hit cyclist,other
+1478,NH-2,497+900,22/06/2017,06:00,Minor Injury,0,two-wheeler,other,speeding
+1480,NH-2,487+900,23/06/2017,09:00,Grievous Injury,0,bus and truck,overturning,speeding
+1482,NH-2,488+300,24/06/2017,10:00,Grievous Injury,0,two-wheeler and car,other,speeding
+1483,NH-2,492+250,24/06/2017,22:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1485,NH-2,500+110,25/06/2017,01:00,Minor Injury,0,truck and car,overturning,speeding
+1487,NH-2,495+700,26/06/2017,12:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1492,NH-2,500+820,28/06/2017,11:00,Grievous Injury,0,car,other,speeding
+1493,NH-2,506+800,28/06/2017,04:00,No Injury,0,truck,other,loss of control
+1494,NH-2,506+150,28/06/2017,07:00,No Injury,0,truck,other,speeding
+1496,NH-2,518+600,29/06/2017,14:00,Grievous Injury,0,truck,head-on,speeding
+1497,NH-2,491+150,30/06/2017,21:00,Grievous Injury,0,two-wheeler and cyclist,hit cyclist,loss of control
+1499,NH-2,491+150,01/07/2017,00:00,Minor Injury,0,pedestrian,side-swipe,loss of control
+1503,NH-2,493+550,04/07/2017,00:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+1504,NH-2,512+600,04/07/2017,03:00,Minor Injury,0,truck,overturning,loss of control
+1505,NH-2,494+800,04/07/2017,16:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1507,NH-2,483+850,06/07/2017,17:00,Minor Injury,0,car,other,loss of control
+1508,NH-2,500+100,06/07/2017,16:00,Grievous Injury,0,bus and two-wheeler,skidding,loss of control
+1509,NH-2,497+800,07/07/2017,23:00,Grievous Injury,0,two-wheeler,other,drink-driving
+1510,NH-2,498+300,08/07/2017,19:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,drink-driving
+1511,NH-2,481+600,08/07/2017,19:00,Grievous Injury,0,car,overturning,loss of control
+1512,NH-2,518+600,08/07/2017,15:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1513,NH-2,491+300,09/07/2017,19:00,Minor Injury,0,two-wheeler,other,loss of control
+1515,NH-2,507+050,12/07/2017,21:00,Grievous Injury,0,car,other,speeding
+1517,NH-2,508+100,14/07/2017,03:00,Grievous Injury,0,car and truck,other,loss of control
+1522,NH-2,496+050,16/07/2017,13:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1524,NH-2,504+350,18/07/2017,01:00,Minor Injury,0,truck,other,loss of control
+1527,NH-2,508+500,20/07/2017,11:00,No Injury,0,car,skidding,other
+1529,NH-2,488+700,21/07/2017,16:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1531,NH-2,487+300,22/07/2017,16:00,Grievous Injury,0,car and two-wheeler,other,loss of control
+1535,NH-2,504+850,26/07/2017,22:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+1536,NH-2,506+750,26/07/2017,22:00,Grievous Injury,0,cyclist,hit cyclist,speeding
+1537,NH-2,499+000,26/07/2017,19:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1540,NH-2,495+800,27/07/2017,04:00,Grievous Injury,0,car,overturning,speeding
+1542,NH-2,502+850,29/07/2017,19:00,Minor Injury,0,car,right-turn,speeding
+1543,NH-2,515+950,30/07/2017,10:00,Fatal,1,two-wheeler and truck,overturning,speeding
+1545,NH-2,488+650,30/07/2017,08:00,Minor Injury,0,truck and two-wheeler,overturning,speeding
+1547,NH-2,514+800,31/07/2017,13:00,Grievous Injury,0,truck,overturning,speeding
+1548,NH-2,500+100,31/07/2017,15:00,Fatal,1,two-wheeler,other,speeding
+1549,NH-2,499+100,31/07/2017,13:00,Grievous Injury,0,car,skidding,speeding
+1550,NH-2,496+250,31/07/2017,22:00,Minor Injury,0,truck and car,rear-end,speeding
+1551,NH-2,492+650,01/08/2017,21:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1553,NH-2,484+050,02/08/2017,16:00,Minor Injury,0,two-wheeler,other,speeding
+1556,NH-2,491+800,03/08/2017,16:00,Minor Injury,0,two-wheeler and pedestrian,hit pedestrian,loss of control
+1557,NH-2,512+960,03/08/2017,05:00,Grievous Injury,0,truck and pedestrian,hit pedestrian,speeding
+1558,NH-2,485+600,04/08/2017,11:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1561,NH-2,520+700,05/08/2017,09:00,Grievous Injury,0,car and bus,other,loss of control
+1563,NH-2,501+490,06/08/2017,17:00,Grievous Injury,0,truck,other,loss of control
+1565,NH-2,512+900,07/08/2017,02:00,Grievous Injury,0,truck,other,loss of control
+1568,NH-2,496+350,08/08/2017,21:00,Minor Injury,0,two-wheeler,skidding,drink-driving
+1569,NH-2,509+200,08/08/2017,17:00,No Injury,0,truck,right-turn,speeding
+1573,NH-2,500+950,10/08/2017,21:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1574,NH-2,489+750,10/08/2017,22:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+1577,NH-2,496+300,11/08/2017,22:00,Fatal,1,two-wheeler,head-on,speeding
+1579,NH-2,520+000,12/08/2017,17:00,Grievous Injury,0,truck,other,speeding
+1580,NH-2,515+950,13/08/2017,11:00,Grievous Injury,0,bus and two-wheeler,head-on,loss of control
+1581,NH-2,511+900,13/08/2017,03:00,Grievous Injury,0,truck,side-swipe,speeding
+1582,NH-2,487+500,13/08/2017,19:00,Grievous Injury,0,two-wheeler,overturning,drink-driving
+1584,NH-2,492+750,16/08/2017,11:00,Grievous Injury,0,three-wheeler and two-wheeler,overturning,loss of control
+1585,NH-2,492+300,16/08/2017,18:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1586,NH-2,501+600,16/08/2017,15:00,Minor Injury,0,car,other,speeding
+1589,NH-2,481+200,18/08/2017,11:00,Grievous Injury,0,two-wheeler,side-swipe,speeding
+1591,NH-2,485+900,18/08/2017,22:00,Grievous Injury,0,car,skidding,speeding
+1593,NH-2,487+100,20/08/2017,13:00,Grievous Injury,0,two-wheeler,overturning,loss of control
+1598,NH-2,494+500,21/08/2017,18:00,Grievous Injury,0,two-wheeler,other,loss of control
+1599,NH-2,491+300,21/08/2017,18:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1600,NH-2,497+700,21/08/2017,00:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+1602,NH-2,499+250,22/08/2017,12:00,Minor Injury,0,two-wheeler,skidding,speeding
+1603,NH-2,497+850,22/08/2017,23:00,Minor Injury,0,truck,other,speeding
+1605,NH-2,508+300,23/08/2017,05:00,Minor Injury,0,truck,other,speeding
+1607,NH-2,499+100,25/08/2017,15:00,Minor Injury,0,bus and two-wheeler,overturning,loss of control
+1608,NH-2,504+100,25/08/2017,18:00,Minor Injury,0,two-wheeler,other,loss of control
+1609,NH-2,491+700,26/08/2017,11:00,Grievous Injury,0,truck and cyclist,hit cyclist,loss of control
+1610,NH-2,489+350,26/08/2017,17:00,Grievous Injury,0,truck and car,other,loss of control
+1611,NH-2,481+950,26/08/2017,19:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1612,NH-2,481+800,26/08/2017,01:00,Grievous Injury,0,car,other,other
+1613,NH-2,481+100,27/08/2017,16:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1614,NH-2,499+100,28/08/2017,14:00,Minor Injury,0,bus,head-on,other
+1615,NH-2,489+350,28/08/2017,13:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+1617,NH-2,511+000,29/08/2017,09:00,Grievous Injury,0,bus and truck,other,loss of control
+1621,NH-2,481+950,31/08/2017,14:00,Grievous Injury,0,tractor and two-wheeler,overturning,loss of control
+1622,NH-2,495+100,31/08/2017,22:00,Grievous Injury,0,cyclist,hit cyclist,loss of control
+1625,NH-2,504+150,01/09/2017,20:00,No Injury,0,truck,other,loss of control
+1626,NH-2,497+750,03/09/2017,03:00,No Injury,0,bus,other,loss of control
+1627,NH-2,492+150,04/09/2017,23:00,Grievous Injury,0,two-wheeler,other,drink-driving
+1632,NH-2,491+900,06/09/2017,22:00,Grievous Injury,0,two-wheeler,side-swipe,other
+1635,NH-2,497+500,07/09/2017,10:00,Minor Injury,0,truck and car,side-swipe,speeding
+1638,NH-2,499+950,08/09/2017,06:00,Grievous Injury,0,pedestrian and cyclist,hit cyclist,drink-driving
+1639,NH-2,485+100,08/09/2017,14:00,Grievous Injury,0,truck and pedestrian,hit pedestrian,speeding
+1642,NH-2,499+250,10/09/2017,10:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1647,NH-2,513+500,11/09/2017,00:00,Grievous Injury,0,bus,skidding,speeding
+1649,NH-2,502+200,12/09/2017,12:00,Grievous Injury,0,two-wheeler,other,speeding
+1651,NH-2,500+100,13/09/2017,04:00,No Injury,0,truck,other,speeding
+1652,NH-2,491+850,13/09/2017,18:00,Fatal,2,two-wheeler and pedestrian,hit pedestrian,speeding
+1653,NH-2,493+250,13/09/2017,04:00,Grievous Injury,0,car,other,speeding
+1658,NH-2,497+500,15/09/2017,10:00,Minor Injury,0,two-wheeler,side-swipe,speeding
+1659,NH-2,487+800,17/09/2017,18:00,Grievous Injury,0,car,other,loss of control
+1661,NH-2,496+700,17/09/2017,15:00,Minor Injury,0,tractor,skidding,loss of control
+1664,NH-2,509+800,19/09/2017,18:00,Grievous Injury,0,not recorded,other,loss of control
+1665,NH-2,495+100,19/09/2017,12:00,Minor Injury,0,two-wheeler and bus,other,speeding
+1667,NH-2,486+350,20/09/2017,22:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1668,NH-2,498+300,22/09/2017,19:00,Minor Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1669,NH-2,504+500,22/09/2017,05:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1672,NH-2,512+800,23/09/2017,04:00,Fatal,2,car and truck,other,speeding
+1673,NH-2,505+000,23/09/2017,16:00,Grievous Injury,0,truck and two-wheeler,overturning,loss of control
+1676,NH-2,481+850,24/09/2017,00:00,Grievous Injury,0,truck,side-swipe,loss of control
+1677,NH-2,493+800,24/09/2017,21:00,Grievous Injury,0,two-wheeler,other,loss of control
+1682,NH-2,500+400,25/09/2017,10:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1685,NH-2,511+800,26/09/2017,10:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1686,NH-2,483+500,26/09/2017,10:00,Grievous Injury,0,truck and two-wheeler,side-swipe,speeding
+1687,NH-2,492+400,27/09/2017,13:00,Minor Injury,0,two-wheeler,skidding,drink-driving
+1688,NH-2,518+200,27/09/2017,23:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1690,NH-2,493+100,28/09/2017,05:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1691,NH-2,501+850,28/09/2017,06:00,Grievous Injury,0,truck,other,loss of control
+1693,NH-2,491+100,29/09/2017,22:00,Fatal,1,pedestrian,hit pedestrian,drink-driving
+1696,NH-2,509+750,30/09/2017,14:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1697,NH-2,494+700,30/09/2017,21:00,Minor Injury,0,bus and pedestrian,hit pedestrian,loss of control
+1703,NH-2,502+050,05/10/2017,20:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1705,NH-2,495+800,07/10/2017,19:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1707,NH-2,506+150,08/10/2017,15:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1708,NH-2,512+500,08/10/2017,18:00,Fatal,1,pedestrian,head-on,speeding
+1711,NH-2,495+300,09/10/2017,18:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1712,NH-2,493+100,09/10/2017,20:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1713,NH-2,499+100,10/10/2017,20:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1716,NH-2,496+100,11/10/2017,17:00,Grievous Injury,0,pedestrian,skidding,drink-driving
+1717,NH-2,484+000,12/10/2017,22:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1718,NH-2,486+250,12/10/2017,03:00,Minor Injury,0,bus,overturning,speeding
+1719,NH-2,501+100,13/10/2017,18:00,Minor Injury,0,two-wheeler,other,speeding
+1720,NH-2,500+100,14/10/2017,05:00,Grievous Injury,0,car,other,speeding
+1721,NH-2,507+400,14/10/2017,10:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+1722,NH-2,512+400,14/10/2017,23:00,Minor Injury,0,two-wheeler,other,speeding
+1724,NH-2,499+250,16/10/2017,04:00,Minor Injury,0,two-wheeler,skidding,speeding
+1730,NH-2,493+900,18/10/2017,21:00,Grievous Injury,0,car,other,speeding
+1733,NH-2,508+050,20/10/2017,18:00,Grievous Injury,0,two-wheeler,other,speeding
+1738,NH-2,488+000,22/10/2017,04:00,Fatal,3,car,other,drink-driving
+1740,NH-2,495+700,23/10/2017,12:00,Fatal,1,truck and two-wheeler,other,speeding
+1744,NH-2,507+100,25/10/2017,14:00,Minor Injury,0,two-wheeler,other,loss of control
+1746,NH-2,483+300,27/10/2017,16:00,Grievous Injury,0,pedestrian,hit pedestrian,loss of control
+1748,NH-2,490+900,28/10/2017,15:00,Grievous Injury,0,two-wheeler,skidding,loss of control
+1750,NH-2,492+250,31/10/2017,05:00,Minor Injury,0,pedestrian,hit pedestrian,loss of control
+1751,NH-2,501+400,01/11/2017,00:00,Grievous Injury,0,truck,other,loss of control
+1752,NH-2,496+600,01/11/2017,12:00,Minor Injury,0,two-wheeler,overturning,loss of control
+1754,NH-2,481+600,04/11/2017,17:00,Minor Injury,0,two-wheeler,skidding,drink-driving
+1758,NH-2,497+700,06/11/2017,17:00,Grievous Injury,0,two-wheeler,overturning,speeding
+1759,NH-2,487+050,06/11/2017,19:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1760,NH-2,494+400,07/11/2017,15:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1763,NH-2,487+850,10/11/2017,20:00,Grievous Injury,0,two-wheeler,other,drink-driving
+1769,NH-2,499+100,13/11/2017,19:00,Grievous Injury,0,two-wheeler,other,drink-driving
+1771,NH-2,488+600,14/11/2017,08:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1772,NH-2,501+250,15/11/2017,08:00,No Injury,0,truck,other,speeding
+1773,NH-2,495+050,15/11/2017,17:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1774,NH-2,491+900,15/11/2017,18:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1776,NH-2,497+750,16/11/2017,07:00,No Injury,0,truck,other,speeding
+1778,NH-2,508+400,17/11/2017,00:00,Minor Injury,0,car,other,speeding
+1779,NH-2,502+100,18/11/2017,17:00,Fatal,1,truck and pedestrian,hit pedestrian,speeding
+1781,NH-2,508+350,19/11/2017,20:00,Grievous Injury,0,car,other,speeding
+1783,NH-2,497+900,20/11/2017,07:00,Fatal,1,truck and two-wheeler,head-on,speeding
+1787,NH-2,497+350,23/11/2017,10:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1788,NH-2,496+700,24/11/2017,05:00,Minor Injury,0,bus,other,speeding
+1791,NH-2,487+500,25/11/2017,17:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1792,NH-2,495+200,25/11/2017,19:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1798,NH-2,504+400,28/11/2017,15:00,Fatal,1,two-wheeler,skidding,speeding
+1800,NH-2,512+700,29/11/2017,00:00,Grievous Injury,0,truck,side-swipe,speeding
+1801,NH-2,491+200,30/11/2017,21:00,Grievous Injury,0,two-wheeler and pedestrian,hit pedestrian,speeding
+1802,NH-2,488+400,30/11/2017,23:00,Grievous Injury,0,truck,overturning,speeding
+1803,NH-2,492+200,02/12/2017,07:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1804,NH-2,488+400,02/12/2017,23:00,No Injury,0,truck,other,speeding
+1808,NH-2,501+100,04/12/2017,12:00,Minor Injury,0,two-wheeler and cyclist,hit cyclist,speeding
+1809,NH-2,496+200,04/12/2017,17:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1810,NH-2,497+900,05/12/2017,05:00,No Injury,0,truck,overturning,speeding
+1811,NH-2,514+800,06/12/2017,21:00,Fatal,1,two-wheeler,rear-end,speeding
+1814,NH-2,497+700,08/12/2017,11:00,Grievous Injury,0,car,other,speeding
+1817,NH-2,507+085,10/12/2017,19:00,Grievous Injury,0,truck and cyclist,hit cyclist,speeding
+1819,NH-2,483+900,12/12/2017,21:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1822,NH-2,506+100,13/12/2017,02:00,No Injury,0,truck,other,speeding
+1823,NH-2,506+950,13/12/2017,19:00,Grievous Injury,0,cyclist and pedestrian,hit cyclist,speeding
+1824,NH-2,516+650,14/12/2017,03:00,Grievous Injury,0,truck,overturning,speeding
+1825,NH-2,493+550,16/12/2017,11:00,Minor Injury,0,car and truck,head-on,speeding
+1826,NH-2,492+500,16/12/2017,17:00,Minor Injury,0,pedestrian,hit pedestrian,speeding
+1827,NH-2,508+100,16/12/2017,20:00,Fatal,1,two-wheeler and truck,head-on,speeding
+1828,NH-2,490+200,16/12/2017,03:00,Fatal,1,truck,other,speeding
+1831,NH-2,486+150,17/12/2017,16:00,Minor Injury,0,pedestrian,hit pedestrian,other
+1832,NH-2,493+800,17/12/2017,20:00,Grievous Injury,0,truck and two-wheeler,head-on,speeding
+1835,NH-2,493+750,18/12/2017,20:00,Grievous Injury,0,two-wheeler and truck,overturning,speeding
+1838,NH-2,485+450,21/12/2017,19:00,Grievous Injury,0,two-wheeler,other,speeding
+1842,NH-2,489+600,25/12/2017,21:00,Minor Injury,0,two-wheeler,skidding,loss of control
+1843,NH-2,512+950,26/12/2017,10:00,Grievous Injury,0,truck,side-swipe,loss of control
+1844,NH-2,521+120,27/12/2017,12:00,Grievous Injury,0,two-wheeler,skidding,speeding
+1845,NH-2,493+750,27/12/2017,17:00,Grievous Injury,0,bus and pedestrian,hit pedestrian,speeding
+1846,NH-2,507+085,27/12/2017,08:00,Grievous Injury,0,pedestrian,hit pedestrian,speeding
+1849,NH-2,521+120,29/12/2017,08:00,Minor Injury,0,two-wheeler,skidding,other
+1850,NH-2,497+750,30/12/2017,19:00,Fatal,1,pedestrian,hit pedestrian,speeding
+1851,NH-2,505+150,30/12/2017,22:00,Grievous Injury,0,two-wheeler and cyclist,hit cyclist,speeding
+1852,NH-2,493+300,31/12/2017,03:00,Grievous Injury,0,truck,overturning,speeding
+1854,NH-2,493+500,31/12/2017,11:00,Grievous Injury,0,two-wheeler,skidding,drink-driving
+1855,NH-2,499+000,31/12/2017,18:00,Minor Injury,0,two-wheeler,other,speeding
