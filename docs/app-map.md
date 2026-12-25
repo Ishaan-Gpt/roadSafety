@@ -1,6 +1,15 @@
+RECORDABLE: v2
+
 # App map: addresses and handles for recording `app.html`
 
-Start it with `npm start` (http://localhost:4173). Wait for `body[data-ready="true"]` before doing anything. Looks right at 1440x900 and 1920x1080; the phone layout begins below 1000 px.
+Start it with `npm start` (http://localhost:4173). Wait for `body[data-ready="true"]` before doing anything. It is composed for 1440x900 and 1920x1080; the phone layout begins below 1000 px.
+
+## What is on screen
+The whole page is one painted land with the road folded across it. The lettering top left is the count, the kilometre stone on the right says everything else, and the shoulder of the road along the foot is time. Choosing a place walks the view towards it (1.1 s) and grows a stone beside it; closing the stone steps back.
+
+The land follows the month on the shown date: winter from December to mid January, palash red in mid March, dry gold in mid May, flooded green from late July to early September, white kash in mid October. In between, two seasons are mixed.
+
+**The opening.** Once per visit (once per browser tab session) the road is painted along its length and the stones and lights come up behind the brush. It starts the moment `data-ready` turns `true`, lasts 1.25 s, and `body.is-opening` is there while it runs. Any key or press skips it. A new browser context always shows it; to leave it out, run `sessionStorage.setItem('amber-spot-opened', '1')` before the page loads, or ask for reduced motion.
 
 ## Addresses (everything after `#`)
 | Key | Values | Meaning |
@@ -25,11 +34,13 @@ Changing the hash in an open page moves it there without a reload.
 | The day it goes steady | `app.html#road=nh2&date=2015-07-19&km=497.75` |
 | 402 days | `app.html#road=nh2&date=2016-05-25&km=497.75` (`#ahead` reads "402 days ahead of the official rule") |
 | All three years | `app.html#road=nh2` (48 flashed, 17 steady, 62 official) |
+| The land in flood, the lights at their warmest | `app.html#road=nh2&date=2017-08-20` |
+| Palash red | `app.html#road=nh2&date=2015-03-18` |
 | Work sheet | `app.html#road=nh2&km=497.75&panel=sheet` |
 | Did the work help? | `app.html#road=nh2&km=497.75&panel=work&workdone=2016-06-01` (cannot tell yet) |
 | Same check, a quiet stretch | `app.html#road=nh2&km=497.20&panel=work&workdone=2017-01-01` (reads "It is working". It is a what-if: no work is on record there, and the panel says so) |
 | Could this be luck? | `app.html#road=nh2&panel=luck&run=1` (20 scattered roads, about 10 s; the crashes fly to random places each round) |
-| Check our numbers | `app.html#panel=check` (runs on opening, under a second, 925 of 925) |
+| Check our numbers | `app.html#panel=check` (runs on opening, about a second, 925 of 925) |
 | A messy register | `app.html#panel=register` then click `#try-sample`, or `app.html#road=sample&panel=register` |
 | The road where it helps least | `app.html#road=nh9` |
 | A place with no light, and why | `app.html#road=nh2&km=455.2` |
@@ -37,22 +48,26 @@ Changing the hash in an open page moves it there without a reload.
 ## Handles
 | What | Selector |
 |---|---|
-| Page is ready | `body[data-ready="true"]`; playing: `body.is-playing`; scattered road shown: `body.is-scattered` |
+| Page is ready | `body[data-ready="true"]`; opening: `body.is-opening`; playing: `body.is-playing`; scattered road shown: `body.is-scattered`; view walked close to a place: `body.is-near` |
 | Road switch | `#roads [data-road="nh2"]`, `[data-road="nh9"]`, `[data-road="own"]` (after a register is loaded) |
 | Tools | `#tools [data-panel="register"]`, `[data-panel="luck"]`, `[data-panel="check"]` |
 | Play or pause | `#play` (`data-playing`) or the space bar |
 | Speed | `#speed` (click cycles; `data-speed` 0, 1, 2) |
-| Date | `#shown-date` (`data-date`), slider `#scrub` (left and right arrows move a day, with Shift 30 days) |
-| Counters | `#count-crashes`, `#count-exposed`, `#count-flashed`, `#count-steady`, `#count-official` (number in `b[data-value]`) |
-| The road | `#ribbon`; a light: `.light[data-km="497.75"]` with `data-state` `flashing` or `steady`; hidden until lit |
+| Date | `#shown-date` (`data-date`), slider `#scrub` (left and right arrows move a day, with Shift 30 days). The painted handle is `.tl-knob` |
+| The count, top left | `#counters`; inside it `#count-flashed`, `#count-official`, `#count-crashes`, `#count-exposed`, `#count-steady` (number in `b[data-value]`) |
+| The map | `#ribbon` (`data-season`); a light: `.light[data-km="497.75"]` with `data-state` `flashing` or `steady`; hidden until lit |
 | Next or previous light | `]` and `[` keys |
+| Kilometre stones on the map | `.kmstone[data-stone="495"]`; the one that grows beside the chosen place: `.rb-flag` |
 | The stone | `#stone` (`data-state`, `data-panel`), lettering `#stone-sign`, title `#stone-title`, scrolling part `#stone-body`, close `#stone-close` or Escape |
-| Dossier | `#ahead`, `#summary`, `#meaning`, `#evidence`, `#after`, `#fixes [data-fix]`, `#approval`, `#open-sheet`, `#open-work` |
+| Dossier | `#ahead`, tally `#tallied`, `#summary`, `#meaning`, `#evidence`, `#after`, `#fixes [data-fix]`, `#approval`, `#open-sheet`, `#open-work` |
 | Latest lights list | `#feed button` |
-| Sheet | `dialog#sheet`, text `#sheet-text`, `#sheet-print`, `#sheet-copy`, `#sheet-download`, `#sheet-close`, status `#sheet-said` |
+| Sheet | `dialog#sheet`, paper `#sheet-text`, `#sheet-print`, `#sheet-copy`, `#sheet-download`, `#sheet-close`, status `#sheet-said` |
 | Did the work help? | date `#work-date`, answer `#verdict` (`data-verdict`: `working`, `worse`, `cannot tell`, `not enough`), `#verdict-text` |
 | Register | file input `#register-file`, `#try-sample`, `#download-sample`, `#register-read`, `#refused [data-reason]`, `#column-map [data-field]`, `#register-roads button` |
 | Luck | `#luck-run`, `#luck-view`, chart rows `#luck-chart [data-row]` (`data-real`, `data-random`), `#luck-count`, `#luck-say` |
 | Check | `#recheck` (`data-state`: `running`, `match`, `mismatch`, `failed`; `data-matched`, `data-total`), rows `[data-path]` with `data-same`, `#recheck-run` |
+| On a phone | the map is the page and scrolls; the stone lies low and `#stone-grip`, or a pull on its head, raises it (`body.is-raised`); the four tools are behind `#menu` (`body.is-menu`) |
 
 Scroll inside the stone with `document.querySelector('#stone-body').scrollTo({ top: 500, behavior: 'smooth' })`.
+
+`node scripts/check-site.mjs` opens every address above and checks the numbers (about a minute; it needs Playwright). `--shots folder` also saves a picture of each address.

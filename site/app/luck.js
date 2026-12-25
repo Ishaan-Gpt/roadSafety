@@ -1,8 +1,8 @@
 // "Could this be luck?" Keep every crash and its date, scatter the places, and count the lights again.
-import { h, s, fill, num, plural } from './util.js';
+import { h, s, fill, num } from './util.js';
 import { run } from './client.js';
 
-const ROWS = [['flashing', 'Flashing', 'amber'], ['steady', 'Steady', 'steady'], ['official', 'Official black spots', 'black']];
+const ROWS = [['flashing', 'Flashing', 'lamp.lamp--flashing'], ['steady', 'Steady', 'lamp.lamp--steady'], ['official', 'Official black spots', 'roundel']];
 const seedsFrom = (n, base) => Array.from({ length: n }, (_, k) => ((base + k) * 7919 + 104729) % 2147483646 + 1);
 let committed = null;
 
@@ -16,9 +16,9 @@ export function luckPanel(app) {
     fill(chart, ...ROWS.map(([k, name, cls]) => {
       const seen = new Map(), marks = held.rounds.map((r) => { const v = r[k], n = seen.get(v) || 0; seen.set(v, n + 1); return s('circle', { cx: x(v), cy: 46 - 3 - Math.min(n, 6) * 5.4, r: 2.9, class: 'lk-dot' }); });
       const lab = s('text', { x: Math.min(W - 44, Math.max(4, x(real[k]) - 18)), y: 11, class: 'lk-real' }); lab.textContent = `${real[k]} real`;
-      return h('div.luck-row', { 'data-row': k, 'data-real': real[k], 'data-random': held.rounds.length ? avg(k).toFixed(1) : '' }, h('p', h(`i.sw.sw--${cls}`), h('b', name), held.rounds.length > 0 && h('span', `scattered: ${avg(k).toFixed(1)} on average`)), s('svg', { viewBox: `0 0 ${W} 50`, role: 'img', 'aria-label': `${name}: ${real[k]} on the real road${held.rounds.length ? `, ${avg(k).toFixed(1)} on average when scattered` : ''}` }, s('line', { x1: 8, x2: W - 8, y1: 47, y2: 47, class: 'lk-base' }), ...marks, s('line', { x1: x(real[k]), x2: x(real[k]), y1: 15, y2: 47, class: 'lk-line' }), lab));
+      return h('div.luck-row', { 'data-row': k, 'data-real': real[k], 'data-random': held.rounds.length ? avg(k).toFixed(1) : '' }, h('p', h(`i.${cls}`), h('b', name), held.rounds.length > 0 && h('span', `${avg(k).toFixed(1)} by luck`)), s('svg', { viewBox: `0 0 ${W} 50`, role: 'img', 'aria-label': `${name}: ${real[k]} on the real road${held.rounds.length ? `, ${avg(k).toFixed(1)} on average when scattered` : ''}` }, s('line', { x1: 8, x2: W - 8, y1: 47, y2: 47, class: 'lk-base' }), ...marks, ...[...seen].map(([v, n]) => { const hit = s('rect', { x: x(v) - 5, y: 12, width: 10, height: 36, class: 'lk-hit' }), tip = s('title'); tip.textContent = `${n} of ${held.rounds.length} scattered roads had ${v}`; hit.append(tip); return hit; }), s('line', { x1: x(real[k]), x2: x(real[k]), y1: 15, y2: 47, class: 'lk-line' }), lab));
     }), h('p.luck-axis', h('span', '0'), h('span', `${max} places`)));
-    count.textContent = held.rounds.length ? `${plural(held.rounds.length, 'scattered road')} so far, counted by the same engine in this browser.` : 'Nothing has been scattered yet. The lines show the real road.';
+    count.textContent = held.rounds.length ? `Each dot is one scattered road, ${held.rounds.length} so far, counted by the same engine in this browser.` : 'Nothing has been scattered yet. The lines show the real road.';
     if (held.rounds.length < 5) return say.replaceChildren(); const f = avg('flashing') / Math.max(1, real.flashing), st = avg('steady'), o = avg('official');
     fill(say, h('p', f > 0.7 ? `Luck lights about as many flashing places as the real road does, which is why flashing only ever asks for a visit.` : `The real road flashes in more places than luck would light.`), h('p', real.steady > 3 * st && real.steady >= 3 ? `Steady is a different matter: luck gives ${st.toFixed(1)} on average where this road has ${real.steady}, so a steady light is worth spending on.` : `Even steady lights are few here, so read them with care.`), h('p', o > real.official ? `Luck makes ${o.toFixed(0)} official black spots against ${real.official} real ones. With this many crashes, the official rule cannot tell a dangerous place from an average one.` : `The official rule finds ${real.official} places here against ${o.toFixed(1)} by luck.`));
     if (committed && !app.own) { const c = committed[road.road]; if (c) say.append(h('p.small', `Our committed run of ${committed.rounds} rounds gave ${c.flashing.places_if_random} flashing, ${c.steady.places_if_random} steady and ${c.official.places_if_random} official.`)); }

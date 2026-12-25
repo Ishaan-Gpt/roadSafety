@@ -1,7 +1,8 @@
 // The dossier: one stretch, seen from the date on the timeline. Everything dated later is left out, including the parts
 // the engine already knows (when it went steady, when the official rule was met, what happened next).
-import { h, s, fill, DAY, num, date, dateShort, kmSign, plural, who, how, hour, HARM, cap, isoDay, parseDay, clamp } from './util.js';
+import { h, s, fill, DAY, num, date, kmSign, plural, who, how, hour, HARM, cap, isoDay, parseDay, clamp, roadName } from './util.js';
 import { icon, whoIcon } from './icons.js';
+import { sheet as canvasSheet, tally } from './paint.js';
 import { analyse, sheet } from '../../engine/analyse.js';
 import { followUp } from '../../engine/followup.js';
 import { judge, isExposed, AMBER } from '../../engine/amber.js';
@@ -16,21 +17,28 @@ export function asOf(road, spot, t) {
   return { ...spot, steady, black, lead: black && black > spot.lit ? Math.round((black - spot.lit) / DAY) : null, later, laterSerious: later.filter(isSerious), laterDeaths: later.reduce((n, r) => n + (r.deaths || 0), 0), meaning };
 }
 const words = (text) => text.replace(/\d{4}-\d{2}-\d{2}/g, (d) => date(Date.parse(d)));
-const crashLine = (r) => h('li.crash', { 'data-record': r.id }, icon(whoIcon(r), 24), h('div', h('p', h('b', dateShort(r.date)), hour(r) ? `, ${hour(r)}` : ''), h('p.sub', `${cap(who(r))}${how(r) ? `, ${how(r)}` : ''}. ${cap(HARM[r.severity])}${r.deaths > 1 ? `s, ${r.deaths} people` : ''}.`), h('p.ref', [Number.isFinite(r.km) && `km ${kmSign(r.km)}`, r.id != null && `record ${r.id}`].filter(Boolean).join(' · '))));
+const crashLine = (r) => h('li.crash', { 'data-record': r.id }, icon(whoIcon(r), 24), h('div', h('p', h('b', date(r.date)), hour(r) ? `, ${hour(r)}` : ''), h('p.sub', `${cap(who(r))}${how(r) ? `, ${how(r)}` : ''}. ${cap(HARM[r.severity])}${r.deaths > 1 ? `s, ${r.deaths} people` : ''}.`), h('p.ref', [Number.isFinite(r.km) && `km ${kmSign(r.km)}`, r.id != null && `record ${r.id}`].filter(Boolean).join(', '))));
 
-/** This place on its own line of time: marks for crashes, amber for the light, black for the official rule. */
+/** Every crash here that involved someone on foot or two wheels, brushed on the stone as a tally. */
+function strokes(v) {
+  const n = v.hits.length + v.later.length, show = Math.min(n, 35), H = 44, gap = 11.5, group = gap * 5.3, per = Math.max(1, Math.floor(318 / group)), rows = Math.ceil(Math.ceil(show / 5) / per), w = 330, hh = rows * (H + 14) + 8, c = h('canvas.tally', { role: 'img', 'aria-label': `${plural(n, 'crash', 'crashes')} counted here` }), g = canvasSheet(c, w, hh, 2);
+  for (let r = 0; r < rows; r++) tally(g, 9, 5 + r * (H + 14), Math.min(show - r * per * 5, per * 5), { h: H, gap, w: 6 });
+  return h('div.tallied', c, h('p#tallied', h('b', num(n)), ` ${n === 1 ? 'crash' : 'crashes'} here involved people on foot or two wheels`));
+}
+
+/** This place on its own line of time, drawn as a length of road: chalk for crashes, amber for the light, black for the official rule. */
 function strip(road, spot, v, t) {
-  const W = 372, H = 74, y = 36, x = (d) => 6 + ((d - road.start) / (road.end - road.start || 1)) * (W - 12), near = road.near[spot.i].map((j) => road.list[j]).filter((r) => r.date <= t), g = [], used = [];
-  g.push(s('line', { x1: 6, x2: x(t), y1: y, y2: y, class: 'st-road' }), s('line', { x1: x(t), x2: W - 6, y1: y, y2: y, class: 'st-ahead' }));
-  if (v.lead) g.push(s('rect', { x: x(v.lit), y: y - 3, width: Math.max(2, x(v.black) - x(v.lit)), height: 6, class: 'st-lead' }));
-  for (const r of near) { const ex = isExposed(r), xx = x(r.date); let k = 0; while (used.some((q) => q.ex === ex && q.k === k && Math.abs(q.x - xx) < 6)) k++; used.push({ ex, k, x: xx }); const yy = ex ? y - 10 - k * 7 : y + 9 + k * 6; g.push(r.severity === 'fatal' ? s('rect', { x: xx - 3, y: yy - 3, width: 6, height: 6, class: ex ? 'mk' : 'mk mk--o' }) : ex ? s('circle', { cx: xx, cy: yy, r: r.severity === 'serious' ? 3 : 1.8, class: 'mk' }) : s('rect', { x: xx - 1, y: yy - (r.severity === 'serious' ? 2.6 : 1.4), width: 2, height: r.severity === 'serious' ? 5.2 : 2.8, class: 'mk mk--o' })); }
-  g.push(s('circle', { cx: x(v.lit), cy: y, r: 6, class: 'st-lit' })); if (v.black) g.push(s('circle', { cx: x(v.black), cy: y, r: 6, class: 'st-black' }));
-  for (let yr = new Date(road.start).getUTCFullYear(); yr <= new Date(road.end).getUTCFullYear(); yr++) { const tx = s('text', { x: clamp(x(Date.UTC(yr, 0, 1)), 6, W - 30), y: H - 3, class: 'st-year' }); tx.textContent = yr; g.push(tx); }
-  const said = `${plural(near.length, 'crash', 'crashes')} within 250 m up to ${date(t)}. Light on ${date(v.lit)}${v.black ? `, official rule met ${date(v.black)}` : ''}.`;
-  return h('figure.strip', s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': said }, ...g), h('figcaption', h('span', h('i.k.k--lit'), 'light'), v.black && h('span', h('i.k.k--black'), 'official rule'), h('span', h('i.k.k--dot'), 'on foot or two wheels'), h('span', h('i.k.k--bar'), 'others')));
+  const W = 372, H = 78, y = 44, x = (d) => 8 + ((d - road.start) / (road.end - road.start || 1)) * (W - 16), near = road.near[spot.i].map((j) => road.list[j]).filter((r) => r.date <= t), g = [], used = [];
+  g.push(s('line', { x1: 8, x2: W - 8, y1: y, y2: y, class: 'st-ahead' }), s('line', { x1: 8, x2: x(t), y1: y, y2: y, class: 'st-road' }));
+  if (v.lead) g.push(s('line', { x1: x(v.lit), x2: x(v.black), y1: y, y2: y, class: 'st-lead' }));
+  for (const r of near) { if (!isExposed(r)) continue; const xx = x(r.date); let k = 0; while (used.some((q) => q.k === k && Math.abs(q.x - xx) < 5)) k++; used.push({ k, x: xx }); const yy = y - 13 - k * 9; g.push(r.severity === 'fatal' ? s('path', { d: `M${xx - 3} ${yy - 3}l6 6m0-6l-6 6`, class: 'mk' }) : s('line', { x1: xx, x2: xx, y1: yy - (r.severity === 'serious' ? 3.6 : 1.8), y2: yy + (r.severity === 'serious' ? 3.6 : 1.8), class: 'mk' })); }
+  g.push(s('circle', { cx: x(v.lit), cy: y, r: 6.5, class: 'st-lit' })); if (v.black) g.push(s('circle', { cx: x(v.black), cy: y, r: 6.5, class: 'st-black' }));
+  for (let yr = new Date(road.start).getUTCFullYear(); yr <= new Date(road.end).getUTCFullYear(); yr++) { const tx = s('text', { x: clamp(x(Date.UTC(yr, 0, 1)), 8, W - 34), y: H - 6, class: 'st-year' }); tx.textContent = yr; g.push(tx); }
+  const said = `Crashes within 250 m up to ${date(t)}. Light on ${date(v.lit)}${v.black ? `, official rule met ${date(v.black)}` : ''}.`;
+  return h('figure.strip', s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': said }, ...g), h('figcaption', h('span', h('i.k.k--lit'), `lit ${date(v.lit)}`), v.black && h('span', h('i.k.k--black'), `official ${date(v.black)}`)));
 }
 function official(road, v, t) {
-  if (v.lead) return [h('strong', `${num(v.lead)} days ahead of the official rule`), `, which was met here on ${date(v.black)}.`];
+  if (v.lead) return [h('strong', h('b', num(v.lead)), ' days ahead of the official rule'), `, which was met here on ${date(v.black)}.`];
   if (v.black) return [`The official rule got here first, on ${date(v.black)}, ${plural(Math.round((v.lit - v.black) / DAY), 'day')} before this light.`];
   return [`Up to ${date(t)} this place had not met the official rule of five serious crashes or ten deaths.`];
 }
@@ -42,7 +50,7 @@ export function placePanel(app) {
   return {
     key: `${road.road}|${spot.id}|${v.later.length}|${state}|${v.black}`, state, sign: Number.isFinite(spot.at.km) ? kmSign(spot.at.km) : `No. ${spot.id + 1}`, title: `${cap(state)} amber since ${date(v.steady ? v.steady.t : v.lit)}`,
     body: [
-      strip(road, spot, v, t), h('p.ahead#ahead', ...official(road, v, t)), h('p#summary', v.summary), h('p#meaning', words(v.meaning)), v.steady && gap(v.steady.at, spot.at) > 1 && Number.isFinite(v.steady.at.km) && h('p.small', `The steady count is taken over the 500 m around km ${kmSign(v.steady.at.km)}, a few steps from where the light first came on.`),
+      !v.lead && strokes(v), h(`p.ahead${v.lead ? '.has-lead' : ''}#ahead`, ...official(road, v, t)), v.lead && strokes(v), strip(road, spot, v, t), h('p#summary', v.summary), h('p#meaning', words(v.meaning)), v.steady && gap(v.steady.at, spot.at) > 1 && Number.isFinite(v.steady.at.km) && h('p.small', `The steady count is taken over the 500 m around km ${kmSign(v.steady.at.km)}, a few steps from where the light first came on.`),
       h('div.acts', h('button.btn.btn--main#open-sheet', { type: 'button', 'data-action': 'sheet', onclick: () => app.go({ panel: 'sheet' }) }, 'Open the work sheet'), h('button.btn#open-work', { type: 'button', 'data-action': 'work', onclick: () => app.go({ panel: 'work' }) }, 'Did the work help?')),
       h('section', h('h3', 'What the light saw'), h('ul.crashes#evidence', v.hits.map(crashLine))),
       h('section', h('h3', 'What happened here afterwards'), h('p#after', after), v.later.length > 0 && h('ul.crashes', v.later.slice(0, 4).map(crashLine)), v.later.length > 4 && h('details', h('summary', `The other ${num(v.later.length - 4)}`), h('ul.crashes', v.later.slice(4).map(crashLine)))),
@@ -60,6 +68,25 @@ function unlit(app) {
 }
 
 export function sheetText(app) { return sheet(app.road, asOf(app.road, app.spot, app.t)); }
+
+const PEOPLE = { pedestrian: 'Person on foot', cyclist: 'Cyclist', 'two-wheeler': 'Two-wheeler rider', car: 'Car', truck: 'Truck', bus: 'Bus', 'three-wheeler': 'Three-wheeler', tractor: 'Tractor' };
+/** The same sheet, laid out as the paper an office would file: letterhead, evidence table, boxes to sign and room for a stamp. */
+export function sheetView(app) {
+  const { road } = app, v = asOf(app.road, app.spot, app.t), km = Number.isFinite(v.at.km), row = (k, ...d) => h('div', h('dt', k), h('dd', ...d)), blank = (label, extra = '') => h(`div.sign${extra}`, h('span', label));
+  return [
+    h('header.paper-head', h('p', h('b', 'Amber Spot'), 'For the District Road Safety Committee'), h('p.paper-no', h('span', 'Sheet drawn up from records to'), date(app.t))),
+    h('h2', 'Accident-prone spot: recommendation for short-term work'),
+    h('dl.paper-facts', row('Road', roadName(road.road).full), row('Place', km ? `km ${(v.at.km - 0.25).toFixed(2)} to km ${(v.at.km + 0.25).toFixed(2)}` : `within 250 m of ${(v.at.y / 110574).toFixed(5)} N`), row('Flashing amber since', date(v.lit)), v.steady && row('Steady amber since', date(v.steady.t)), v.black && row('Official rule met', date(v.black))),
+    h('h3', 'Why this stretch'), h('p', `${v.summary} ${words(v.meaning)}`),
+    h('h3', 'Evidence on the day it lit'),
+    h('table.paper-table', h('thead', h('tr', ['No.', 'Date', 'Hour', km && 'Kilometre', 'Who was involved', 'How', 'Harm', 'Record'].filter(Boolean).map((c) => h('th', { scope: 'col' }, c)))), h('tbody', v.hits.map((r, i) => h('tr', h('td', String(i + 1)), h('td', date(r.date)), h('td', r.hour != null ? `${String(r.hour).padStart(2, '0')}:00` : 'not noted'), km && h('td', kmSign(r.km)), h('td', (r.users || []).map((q) => PEOPLE[q] || cap(q)).join(', ')), h('td', how(r) ? cap(how(r)) : 'Not noted'), h('td', cap(HARM[r.severity])), h('td', r.id != null ? String(r.id) : ''))))),
+    h('h3', 'Recommended work'),
+    h('ol.paper-work', v.fixes.map((f) => h('li', h('b', `${f.title}. `), f.what, h('span', `Reason: ${f.why}. Standard: ${f.standard}. ${f.effect ? `Known effect: ${f.effect} (${f.source}).` : 'There is no reliable figure for the effect, so measure it here.'}`)))),
+    h('h3', 'Approval'), h('p', 'Up to ₹10 lakh: NHAI Project Director. Up to ₹25 lakh: NHAI Regional Officer.'),
+    h('div.paper-sign', blank('Site inspected by'), blank('Date of visit'), blank('Approved by'), blank('Work completed on'), h('div.stamp', h('span', 'Office stamp'))),
+    h('p.paper-foot', 'The crash records point to the place. An engineer must visit before any work is ordered.'),
+  ].filter(Boolean);
+}
 
 const WORD = { working: 'It is working', worse: 'It got worse', 'cannot tell': 'Cannot tell yet', 'not enough': 'Not enough to go on' };
 export function workPanel(app) {

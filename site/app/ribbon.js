@@ -1,159 +1,164 @@
-// The road, folded like a strip map and drawn to scale. Every crash is one mark stacked on the verge where it happened:
-// people on foot or two wheels above the road, everyone else below it. Lights sit on the 500 m they stand for.
-import { h, s, clamp, calm, date, dateShort, kmSign, who, how, hour, HARM, cap, DAY } from './util.js';
+// The painted road map. The land is painted once per season by land.js and never touched again; over it stand the things
+// that change with the date: chalk marks for crashes, the lights, the official roundels and the kilometre stones.
+import { h, clamp, calm, date, kmSign, who, how, hour, HARM, cap } from './util.js';
 import { isExposed } from '../../engine/amber.js';
+import { fold } from './path.js';
+import { SEASONS, season, paint as paintLand } from './land.js';
+import { stone as paintStone, rnd } from './paint.js';
 
-const LAND = 420, MOVE = 620, STONE = 34;
-const out = (x) => 1 - (1 - x) ** 3, inout = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const MOVE = 620, OPEN = 1250, CHALK = '#f0f1e6', TILE = 220, NEAR = 1.55;
+const inout = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2), px = (v) => `${v.toFixed(1)}px`;
 
 export class Ribbon {
   constructor(root, { onPick, onLight }) {
-    this.root = root; this.onPick = onPick; this.onLight = onLight; this.t = -Infinity; this.shown = 0; this.born = null; this.sel = null;
-    this.svg = s('svg', { class: 'rb-road', 'aria-hidden': 'true' }); this.canvas = h('canvas.rb-marks', { 'aria-hidden': 'true' });
-    this.blacks = h('div.rb-blacks', { 'aria-hidden': 'true' }); this.stones = h('div.rb-stones', { 'aria-hidden': 'true' });
+    this.root = root; this.onPick = onPick; this.onLight = onLight; this.t = -Infinity; this.shown = 0; this.drawn = 0; this.sel = null; this.zoom = 1;
+    this.seasons = Object.fromEntries(SEASONS.map((n) => [n, h('canvas.rb-season', { 'aria-hidden': 'true', 'data-season': n })])); this.have = new Set();
+    this.bare = h('canvas.rb-bare', { 'aria-hidden': 'true', hidden: true }); this.chalk = h('div.rb-marks', { 'aria-hidden': 'true' }); this.hits = h('div.rb-hits', { 'aria-hidden': 'true' }, Array.from({ length: 24 }, () => h('i'))); this.tiles = new Map(); this.next = 0;
+    this.blacks = h('div.rb-blacks', { 'aria-hidden': 'true' }); this.stones = h('div.rb-stones', { 'aria-hidden': 'true' }); this.pools = h('div.rb-pools', { 'aria-hidden': 'true' });
     this.lights = h('div.rb-lights', { role: 'listbox', 'aria-label': 'Lights on this road', 'aria-orientation': 'horizontal' });
-    this.probe = h('div.rb-probe', { hidden: true }); this.flag = h('div.rb-flag', { hidden: true, 'aria-hidden': 'true' }); this.tip = h('div.rb-tip', { hidden: true, role: 'status' });
-    this.sheet = h('div.rb-sheet', this.svg, this.lights, this.blacks, this.canvas, this.stones, this.probe, this.flag, this.tip); root.append(this.sheet);
-    this.ctx = this.canvas.getContext('2d');
-    this.sheet.addEventListener('pointermove', (e) => this.hover(e)); this.sheet.addEventListener('pointerleave', () => { this.tip.hidden = true; });
-    this.sheet.addEventListener('click', (e) => { if (e.target.closest('.light')) return; const k = this.kmAt(e); if (k != null) this.onPick(k); });
+    this.probe = h('div.rb-probe', { hidden: true }); this.flagText = h('b'); this.flagArt = h('canvas'); this.flagLamp = h('canvas.rb-flag-lamp'); this.flag = h('div.rb-flag', { hidden: true, 'aria-hidden': 'true' }, this.flagArt, this.flagLamp, this.flagText); this.tip = h('div.rb-tip', { hidden: true, role: 'status' });
+    this.world = h('div.rb-world', Object.values(this.seasons), this.bare, this.pools, this.chalk, this.hits, this.blacks, this.lights, this.stones, this.probe, this.flag); root.append(this.world, this.tip);
+    this.world.addEventListener('pointermove', (e) => this.hover(e)); this.world.addEventListener('pointerleave', () => { this.tip.hidden = true; });
+    this.world.addEventListener('click', (e) => { if (e.target.closest('.light')) return; const k = this.kmAt(e); if (k != null) this.onPick(k); });
     this.lights.addEventListener('keydown', (e) => this.keys(e));
-    new ResizeObserver(() => { const w = root.clientWidth, hh = root.clientHeight; if (w && (w !== this.w || (!this.tall && Math.abs(hh - this.h) > 2))) this.layout(); }).observe(root);
+    let wait = 0; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (innerWidth !== this.seenW || (!this.tall && innerHeight !== this.seenH)) this.layout(); }, 160); });
+    this.stats = { frames: 0, ms: 0, worst: 0 };
   }
 
-  /** `keep` holds the row heights still, so a shuffled copy of the same road can be compared with the real one. */
+  /** `keep` holds the road still, so a shuffled copy of the same crashes can be compared with the real one. */
   set(road, { keep = false } = {}) {
-    this.road = road; this.exposed = road.list.map(isExposed); this.plan = !Number.isFinite(road.list[0]?.km); this.keep = keep;
-    if (!keep) this.born = null;
-    const old = keep && this.pos ? this.pos : null; this.layout(old);
+    const old = keep && this.pos ? this.pos : null; this.road = road; this.exposed = road.list.map(isExposed); this.plan = !Number.isFinite(road.list[0]?.km); if (!keep) this.path = null; this.layout(old, keep);
   }
 
-  layout(old = null) {
-    const { root, road } = this; if (!road || !root.clientWidth) return;
-    const W = (this.w = root.clientWidth), phone = innerWidth < 760; this.tall = phone; this.h = root.clientHeight;
-    const avail = phone ? Infinity : Math.max(420, this.h);
-    if (this.plan) this.layoutPlan(W, phone ? 520 : avail); else this.layoutRows(W, avail, phone);
-    this.sheet.style.height = `${this.height}px`;
-    const dpr = Math.min(2, devicePixelRatio || 1); this.canvas.width = Math.round(W * dpr); this.canvas.height = Math.round(this.height * dpr); this.canvas.style.width = `${W}px`; this.canvas.style.height = `${this.height}px`; this.dpr = dpr;
-    if (old && old.length === this.pos.length && !calm.matches) { this.from = old; this.moveAt = performance.now(); } else this.from = null;
-    this.buildLights(); this.show(this.t, { force: true });
+  /** Measure the space the page leaves us, fold the road into it, then place everything that belongs to it. */
+  layout(old = null, keep = false) {
+    const { road } = this; if (!road) return; const phone = innerWidth < 1000; this.tall = phone; this.seenW = innerWidth; this.seenH = innerHeight;
+    const vw = document.documentElement.clientWidth, vh = innerHeight, u = (this.u = phone ? clamp(vw / 460, 0.8, 1.1) : Math.min(vw / 1440, vh / 900)), W = (this.w = vw);
+    if (!(keep && this.path)) {
+      const stone = document.querySelector('#stone'), foot = phone ? 0 : document.querySelector('#timeline').offsetHeight - 28 * u, right = phone ? W - 30 : W - (stone.offsetWidth + 96 * u), lights = this.plan ? [] : road.spots.map((p) => [p.at.km, 1 + road.spots.filter((q) => Math.abs(q.at.km - p.at.km) < 3).length]);
+      const len = this.plan ? 0 : road.km[1] - road.km[0]; let H = vh, box;
+      if (phone) { const rows = clamp(Math.round((len * 31) / (W * 1.02)), 3, 26); H = this.plan ? vh : 300 + rows * 122 * u + 300; box = { x0: 32, x1: right, y0: 322, y1: H - 340, rowsFrom: rows, rowsTo: rows, startFrom: W * 0.58, startTo: W * 0.68, wide: 6 }; }
+      else { const most = clamp(Math.ceil((len * 56) / 1000), 1, 8); box = { x0: 46 * u, x1: right, y0: 172 * u, y1: H - foot - 104 * u, rowsFrom: Math.max(1, Math.min(4, most)), rowsTo: clamp(most, 1, 5), startFrom: 645 * u, startTo: 770 * u, wide: 21 }; if (box.rowsTo < 3) box.y1 = box.y0 + (box.rowsTo - 1) * 270 * u; if (len > 230) box.rowsTo = clamp(Math.round(len / 40), 5, 7); }
+      this.h = H; this.path = this.plan ? null : fold({ W, H, u, km: road.km, busy: lights, ...box });
+      if (this.path) { const s = this.path.pitch ? clamp(this.path.pitch / (u * 128), 0.62, 1) : 1; Object.assign(this.path, { half: 13 * u * s, shoulder: 11 * u * s, k: s, dash: { len: 0.25 * this.path.ppk, off: (road.km[0] % 0.5) * this.path.ppk } }); }
+      this.calmAt = phone ? { x: W * 0.4, y: 90, rx: W * 0.95, ry: 238 } : { x: 150 * u, y: 84 * u, rx: 575 * u, ry: 262 * u };
+      this.world.style.cssText = `width:${W}px;height:${H}px`; this.root.style.height = phone ? `${H}px` : ''; this.root.style.setProperty('--u', px(u * (this.path?.k ?? 1)));
+      this.k = devicePixelRatio || 1; this.wipe();
+      this.paintLand(); this.drawStones();
+    }
+    this.place(); if (old && old.length === this.pos.length && !calm.matches) { this.from = old; this.moveAt = performance.now(); } else this.from = null;
+    this.buildLights(); this.show(this.t, { force: true }); this.view(true);
   }
 
-  layoutRows(W, avail, phone) {
-    const { road } = this, [lo, hi] = road.km, len = Math.max(0.5, hi - lo), bend = phone ? 15 : 38, pad = phone ? 4 : 10, inner = W - 2 * (bend + pad), rw = phone ? 20 : 24;
-    let rows = this.keep && this.rows ? this.rows.length : clamp(Math.round(len / (phone ? 9 : 25)) || 1, 1, 60);
-    const per = len / rows, ppk = inner / per, x0 = bend + pad;
-    this.lo = lo; this.per = per; this.ppk = ppk; this.x0 = x0; this.inner = inner; this.rw = rw;
-    const rowOf = (km) => clamp(Math.floor((km - lo) / per), 0, rows - 1), xOf = (km, r) => { const f = (km - lo - r * per) * ppk; return x0 + (r % 2 ? inner - f : f); };
-    this.rowOf = rowOf; this.xOf = xOf;
-    // Stack marks away from the road in the order they happened, each at its exact kilometre.
-    const dodge = (d) => { const lanes = new Map(), lane = new Uint16Array(road.list.length), top = Array.from({ length: rows }, () => [0, 0]); road.list.forEach((r, i) => { const row = rowOf(r.km), x = xOf(r.km, row), e = this.exposed[i] ? 0 : 1, key = row * 2 + e; if (!lanes.has(key)) lanes.set(key, []); const L = lanes.get(key); let k = 0; for (; ; k++) { const q = (L[k] ||= new Map()), c = Math.round(x / d); let hit = false; for (let b = c - 1; b <= c + 1; b++) if ((q.get(b) || []).some((v) => Math.abs(v - x) < d)) { hit = true; break; } if (!hit) { if (!q.has(c)) q.set(c, []); q.get(c).push(x); break; } } lane[i] = k; top[row][e] = Math.max(top[row][e], k + 1); }); return { lane, top }; };
-    // Rows sit as close as they can: a tall stack may rise between two stones of the row above it, never through one.
-    const BIN = 5, bins = Math.ceil(W / BIN) + 1, step = ppk > 14 ? 5 : ppk > 5 ? 10 : 50, LOW = 0.72, STAND = STONE - 5;
-    const pack = (p, D) => {
-      const up = Array.from({ length: rows }, () => new Float32Array(bins)), down = Array.from({ length: rows }, () => new Float32Array(bins)), put = (arr, x, v, r) => { for (let b = Math.max(0, Math.floor((x - r) / BIN)); b <= Math.min(bins - 1, Math.floor((x + r) / BIN)); b++) arr[b] = Math.max(arr[b], v); };
-      road.list.forEach((r, i) => { const row = rowOf(r.km), x = xOf(r.km, row); if (this.exposed[i]) put(up[row], x, 5 + (D.lane[i] + 1) * p, p); else put(down[row], x, 5 + (D.lane[i] + 1) * p * LOW, p); });
-      const ms = []; let mid = 0; for (let i = 0; i < rows; i++) {
-        if (i === 0) mid = Math.max(34, 8 + Math.max(...up[0])) + rw / 2; else { let need = 0; for (let b = 0; b < bins; b++) need = Math.max(need, down[i - 1][b] + (up[i][b] || 6) + 8); mid = ms[i - 1].mid + rw + need; }
-        const stone = mid + rw / 2 + Math.max(...down[i]) + 5; ms.push({ mid, stone }); for (let k = Math.ceil((lo + i * per) / step) * step; k <= lo + (i + 1) * per; k += step) put(down[i], xOf(k, i), stone - mid - rw / 2 + STAND, 22); for (let b = 0; b < bins; b++) down[i][b] = Math.max(down[i][b], 8);
-      }
-      return { ms, total: ms.at(-1).stone + STAND + 6 };
-    };
-    let pitch, D, R;
-    if (this.keep && this.pitch) { pitch = this.pitch; D = dodge(pitch * 1.04); R = { ms: this.rows, total: this.height }; }
-    else for (pitch = phone ? 5 : 6.4; ; pitch -= 0.2) { D = dodge(pitch * 1.04); R = pack(pitch, D); if (phone || R.total <= avail || pitch <= 3) break; }
-    if (!this.keep) this.top = D.top; this.pitch = pitch; this.low = pitch * LOW;
-    const slack = !this.keep && Number.isFinite(avail) ? clamp((avail - R.total) / rows, 0, 34) : 0; this.rows = R.ms.map((r, i) => ({ mid: r.mid + slack * (i + 0.5), stone: r.stone + slack * (i + 0.5) + (this.keep ? 0 : Math.min(slack * 0.25, 6)) })); this.height = R.total + slack * rows;
-    this.pos = new Float32Array(road.list.length * 2);
-    road.list.forEach((r, i) => { const row = rowOf(r.km), e = this.exposed[i], m = this.rows[row].mid; this.pos[i * 2] = xOf(r.km, row); this.pos[i * 2 + 1] = e ? m - rw / 2 - 5 - (D.lane[i] + 0.5) * pitch : m + rw / 2 + 5 + (D.lane[i] + 0.5) * pitch * LOW; });
-    this.drawRoad(W, rows, per, bend, phone); this.drawStones(rows, per, phone);
+  // ---- the land
+  paintLand() {
+    const { w: W, h: H, u, path: R } = this, dpr = devicePixelRatio || 1, k = Math.min(this.tall ? dpr : dpr * 1.3, 2.2, Math.sqrt(5.4e6 / (W * H))), id = (this.job = (this.job || 0) + 1), first = !this.have.size;
+    this.worker?.terminate(); this.have.clear(); const now = season(this.want ?? (Number.isFinite(this.t) ? this.t : this.road.end)), need = [...new Set([SEASONS[now.mix > 0.5 ? now.to : now.from], ...(now.mix > 0.02 && now.mix < 0.98 ? [SEASONS[now.from], SEASONS[now.to]] : [])])], names = [...new Set([...need, ...SEASONS])], opens = first && !calm.matches && !this.opened && R;
+    let seen = false; try { seen = sessionStorage.getItem('amber-spot-opened') === '1'; } catch { /* private window */ } const bare = opens && !seen ? names[0] : null; if (!bare) this.opened = true;
+    const opts = { W, H, u, k, seed: 11, calm: this.calmAt, road: R && { X: R.X, Y: R.Y, n: R.n, step: R.step, total: R.total, s0: R.s0, half: R.half, shoulder: R.shoulder, dash: R.dash } };
+    this.ready = new Promise((ok) => {
+      const take = (m) => { if (id !== this.job || m.done) return; const cv = m.bare ? this.bare : this.seasons[m.name]; cv.width = m.bitmap.width; cv.height = m.bitmap.height; cv.getContext('2d').drawImage(m.bitmap, 0, 0); m.bitmap.close?.(); if (m.bare) { cv.hidden = false; return; } this.have.add(m.name); this.tint(); if (need.every((n) => this.have.has(n))) ok(); };
+      try { if (typeof OffscreenCanvas === 'undefined') throw 0; const w = (this.worker = new Worker(new URL('./land-worker.js', import.meta.url), { type: 'module' })); w.onmessage = ({ data }) => take(data); w.onerror = () => { w.terminate(); this.byHand(names, bare, opts, take); }; w.postMessage({ names, bare, ...opts }); } catch { this.byHand(names, bare, opts, take); }
+    });
+  }
+  /** Browsers without a canvas in workers paint on the page instead, one season per idle moment. */
+  byHand(names, bare, opts, take) { const make = (w, hh) => Object.assign(document.createElement('canvas'), { width: w, height: hh }), o = { ...opts, make }, todo = [...(bare ? [[bare, true]] : []), ...names.map((n) => [n, false])], id = this.job; const go = () => { const j = todo.shift(); if (!j || id !== this.job) return; const b = make(Math.round(o.W * o.k), Math.round(o.H * o.k)); paintLand(b.getContext('2d'), Object.assign(o, { name: j[0], bare: j[1] })); take({ name: j[0], bare: j[1], bitmap: b }); setTimeout(go, 30); }; go(); }
+  /** Two seasons over one another, as far between them as the day is. Only opacity moves, so playing costs nothing. */
+  tint() {
+    if (!this.have.size || !Number.isFinite(this.t)) return; const s = season(this.t); let a = SEASONS[s.from], b = SEASONS[s.to], m = s.mix; if (!this.have.has(a)) { a = this.have.has(b) ? b : [...this.have][0]; m = a === b ? 0 : m; } if (!this.have.has(b)) { b = a; m = 0; }
+    for (const n of SEASONS) { const st = this.seasons[n].style, v = n === a ? 1 : n === b ? m : 0, z = n === b && a !== b ? '1' : '0'; if (st.zIndex !== z) st.zIndex = z; const q = (Math.round(v * 28) / 28).toFixed(3); if (this.seasons[n].dataset.v !== q) { this.seasons[n].dataset.v = q; st.opacity = q; st.visibility = v > 0.002 ? 'visible' : 'hidden'; } } this.root.dataset.season = m > 0.5 ? b : a;
+  }
+  /** Once per visit the road is painted along its length, and the stones and lights come up behind the brush. */
+  async open() {
+    await this.ready; if (this.opened || this.bare.hidden || !this.path) { this.opened = true; this.bare.hidden = true; return; } this.opened = true; try { sessionStorage.setItem('amber-spot-opened', '1'); } catch { /* private window */ }
+    const { path: R, bare, world } = this, c = bare.getContext('2d'), k = bare.width / this.w, wide = (R.half * 2 + R.shoulder + 44 * this.u) * k; for (const el of world.querySelectorAll('[data-s]')) el.style.setProperty('--d', `${Math.round((el.dataset.s / R.total) * OPEN * 0.94)}ms`); world.classList.add('is-opening'); document.body.classList.add('is-opening');
+    c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = wide; let i = 0, over = false; const t0 = performance.now(), end = () => { if (over) return; over = true; bare.hidden = true; bare.width = bare.height = 1; world.classList.remove('is-opening'); document.body.classList.remove('is-opening'); removeEventListener('pointerdown', end, true); removeEventListener('keydown', end, true); };
+    addEventListener('pointerdown', end, true); addEventListener('keydown', end, true);
+    const step = (now) => { if (over) return; const p = clamp((now - t0) / OPEN, 0, 1), to = Math.min(R.n - 1, Math.round((p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2) * (R.n - 1))); if (to > i) { c.beginPath(); c.moveTo(R.X[Math.max(0, i - 2)] * k, R.Y[Math.max(0, i - 2)] * k); for (let j = i; j <= to; j += 3) c.lineTo(R.X[j] * k, R.Y[j] * k); c.lineTo(R.X[to] * k, R.Y[to] * k); c.stroke(); i = to; } if (p < 1) requestAnimationFrame(step); else { bare.style.opacity = '0'; setTimeout(end, 220); } }; requestAnimationFrame(step);
   }
 
-  drawRoad(W, rows, per, bend, phone) {
-    const { rw, x0, inner } = this, xr = x0 + inner; let d = `M${x0} ${this.rows[0].mid}`;
-    this.rows.forEach((r, i) => { const right = i % 2 === 0, next = this.rows[i + 1]; d += `H${right ? xr : x0}`; if (next) { const c = Math.min(bend - rw / 2 - 1 + (phone ? 6 : 0), (next.mid - r.mid) / 2), k = right ? 1 : -1, sweep = right ? 1 : 0, x = right ? xr : x0; d += `a${c} ${c} 0 0 ${sweep} ${k * c} ${c}V${next.mid - c}a${c} ${c} 0 0 ${sweep} ${-k * c} ${c}`; } });
-    const g = [s('path', { d, class: 'rd-tar', 'stroke-width': rw }), s('path', { d, class: 'rd-edge', 'stroke-width': rw - 4 }), s('path', { d, class: 'rd-tar', 'stroke-width': rw - 6.4 })];
-    const dash = 0.25 * this.ppk; // one dash and one gap make 500 m, the length both rules are written in
-    this.rows.forEach((r, i) => { const from = i * per, off = (from % 0.5) * this.ppk, a = i % 2 ? xr : x0, b = i % 2 ? x0 : xr; g.push(s('line', { x1: a, x2: b, y1: r.mid, y2: r.mid, class: 'rd-dash', 'stroke-dasharray': `${dash} ${dash}`, 'stroke-dashoffset': off })); });
-    this.svg.replaceChildren(...g); this.svg.setAttribute('viewBox', `0 0 ${W} ${this.height}`); this.svg.setAttribute('width', W); this.svg.setAttribute('height', this.height);
+  // ---- what stands on it
+  place() {
+    const { road, u } = this, L = road.list, pos = (this.pos = new Float32Array(L.length * 2)), ang = (this.ang = new Float32Array(L.length)); this.pitch = 4.3 * u;
+    if (this.plan) { const xs = L.map((r) => r.x), ys = L.map((r) => r.y), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), left = this.tall ? 30 : 90 * u, right = this.tall ? this.w - 30 : this.w - document.querySelector('#stone').offsetWidth - 110 * u, top = this.tall ? 260 : 270 * u, foot = this.h - (this.tall ? 260 : 170 * u), k = (this.scale = Math.min((right - left) / Math.max(500, b - a), (foot - top) / Math.max(500, d - c))), ox = (left + right - (b - a) * k) / 2, oy = (top + foot + (d - c) * k) / 2; this.spotXY = (r) => [ox + (r.x - a) * k, oy - (r.y - c) * k]; L.forEach((r, i) => { const p = this.spotXY(r); pos[i * 2] = p[0]; pos[i * 2 + 1] = p[1]; }); this.stones.replaceChildren(h('span.scalebar', { style: `width:${Math.max(24, 1000 * k)}px` }, '1 km')); return; }
+    // Chalk on the paved shoulder: each crash at its own kilometre, stacked away from the wheels when several share a place.
+    const R = this.path, d = 3.6 * u * R.k, lane = new Uint8Array(L.length), bins = new Map(), S = L.map((r) => R.sOf(r.km)), top = new Map();
+    L.forEach((r, i) => { if (!this.exposed[i]) return; const b = Math.floor(S[i] / d); let k = 0; for (; ; k++) { let hit = false; for (let q = b - 1; q <= b + 1 && !hit; q++) for (const s of bins.get(q * 64 + k) || []) if (Math.abs(s - S[i]) < d) { hit = true; break; } if (!hit) break; } const key = b * 64 + k; bins.has(key) ? bins.get(key).push(S[i]) : bins.set(key, [S[i]]); lane[i] = k; for (let q = b - 2; q <= b + 2; q++) top.set(q, Math.max(top.get(q) || 0, k + 1)); });
+    const band = R.shoulder + 14 * u * R.k; L.forEach((r, i) => { let off; if (this.exposed[i]) { const n = top.get(Math.floor(S[i] / d)) || 1, p = Math.min(4.4 * u * R.k, band / n); off = R.half + 2.4 * u * R.k + lane[i] * p; } else off = (rnd(i, 7) - 0.5) * 1.5 * R.half; const q = R.at(r.km, off); pos[i * 2] = q.x; pos[i * 2 + 1] = q.y; ang[i] = q.a; });
   }
 
-  drawStones(rows, per, phone) {
-    const { lo } = this, hi = lo + per * rows, step = this.ppk > 14 ? 5 : this.ppk > 5 ? 10 : 50, els = [];
-    for (let k = Math.ceil(lo); k <= hi; k++) { const row = this.rowOf(k), x = this.xOf(k, row), y = this.rows[row].stone; if (k % step === 0) els.push(h('div.kmstone', { style: `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)` }, h('b', String(k)))); else if (this.ppk > 9) els.push(h('i.kmtick', { style: `transform:translate(${x.toFixed(1)}px,${(y + STONE - 7).toFixed(1)}px)` })); }
-    const n = this.names, over = (row, x) => { let top = 0; this.road.list.forEach((r, i) => { if (this.exposed[i] && Math.abs(this.pos[i * 2] - x) < 60 && this.rowOf(r.km) === row) top = Math.max(top, this.rows[row].mid - this.pos[i * 2 + 1]); }); return Math.max(this.rw / 2 + 4, top + this.pitch) + 21; };
-    if (n?.from) { const last = rows - 1, zx = this.xOf(hi, last), right = rows % 2 === 1, edge = phone ? 8 : 12; els.push(h('span.town', { style: `transform:translate(${this.x0 - edge}px,${Math.max(0, this.rows[0].mid - over(0, this.x0 + 40))}px)` }, n.from), h(`span.town${right ? '.town--end' : ''}`, { style: `transform:translate(${zx + (right ? edge : -edge)}px,${this.rows[last].mid - over(last, zx + (right ? -40 : 40))}px)` }, n.to)); }
-    this.stones.replaceChildren(...els);
+  drawStones() {
+    if (this.plan) return; const { path: R, u } = this, step = R.ppk / u > 26 ? 5 : R.ppk / u > 9 ? 10 : 50, els = [], w = Math.round(29 * u * Math.max(0.86, R.k)), hh = Math.round(35 * u * Math.max(0.86, R.k)), art = document.createElement('canvas'), k = 3; art.width = (w + 18) * k; art.height = (hh + 14) * k; const c = art.getContext('2d'); c.scale(k, k); paintStone(c, 4, 4, w, hh, { side: w * 0.13, cap: hh * 0.4 }); const src = `url(${art.toDataURL()})`;
+    const marks = []; for (let q = Math.ceil(R.lo / step) * step; q <= R.hi; q += step) marks.push(q); const last = R.at(R.hi), placed = this.names?.from ? [[last.x, last.y - 30 * u], [last.x + (R.rows % 2 ? -60 : 60) * u, last.y - 30 * u]] : [], far = (x, y) => placed.every(([a, b]) => Math.abs(a - x) > w * 1.5 || Math.abs(b - y) > hh * 1.12);
+    for (const q of marks.sort((a, b) => (a % (step * 2) ? 1 : 0) - (b % (step * 2) ? 1 : 0) || a - b)) { const p = R.at(q), nx = -p.ty, ny = p.tx, reach = R.half + 15.5 * u * R.k + Math.abs(ny) * hh * 0.5 + Math.abs(nx) * w * 0.5, x = p.x + nx * reach, y = p.y + ny * reach + hh * 0.5; if (!far(x, y) || x < w * 0.7 || x > this.w - w * 0.7 || (!this.tall && (y > this.h - 142 * u || (x < 500 * u && y < 284 * u)))) continue; placed.push([x, y]); els.push(h('div.kmstone', { 'data-s': Math.round(R.sOf(q)), 'data-stone': q, style: `left:${px(x)};top:${px(y)};width:${w}px;height:${hh}px;font-size:${px(12.6 * u * Math.max(0.86, R.k))};--art:${src};--aw:${w + 18}px;--ah:${hh + 14}px` }, h('b', String(q)))); }
+    const n = this.names; if (n?.from) { const a = R.along(R.s0 + 8 * u), b = R.at(R.hi), last = R.rows % 2 === 1; els.push(h('span.town', { 'data-s': Math.round(R.s0), style: `left:${px(this.tall ? Math.min(a.x - 8 * u, this.w - (n.from.length * 11.5 + 26) * u) : a.x + 34 * u)};top:${px(a.y - (this.tall ? 64 : 58) * u)}` }, n.from), h('span.town.town--end', { 'data-s': Math.round(R.s1), style: `left:${px(b.x + (last ? 6 : 120) * u)};top:${px(b.y - 62 * u)}` }, n.to)); }
+    this.stones.replaceChildren(...els); for (const [f, lit] of [[this.flagArt, false], [this.flagLamp, true]]) { f.width = 86 * 4; f.height = 100 * 4; const g = f.getContext('2d'); g.scale(4, 4); paintStone(g, 6, 6, 66, 82, { side: 7, cap: 32, lit, shadow: !lit }); if (lit) g.clearRect(0, 38.5, 86, 70); }
   }
 
-  layoutPlan(W, avail) { // no kilometres in the file, only map positions: draw the road as seen from above
-    const L = this.road.list, xs = L.map((r) => r.x), ys = L.map((r) => r.y), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), pad = 34, k = Math.min((W - 2 * pad) / Math.max(500, b - a), (avail - 2 * pad) / Math.max(500, d - c));
-    this.height = avail; this.scale = k; this.pitch = 6; this.rw = 14; const ox = (W - (b - a) * k) / 2, oy = (avail - (d - c) * k) / 2;
-    this.spotXY = (r) => [ox + (r.x - a) * k, avail - oy - (r.y - c) * k]; this.pos = new Float32Array(L.length * 2); L.forEach((r, i) => { const p = this.spotXY(r); this.pos[i * 2] = p[0]; this.pos[i * 2 + 1] = p[1]; });
-    this.svg.replaceChildren(); this.stones.replaceChildren(h('span.scalebar', { style: `width:${Math.max(24, 1000 * k)}px` }, '1 km'));
-  }
-
-  /** Where the 500 m around a kilometre sits on the folded road. */
-  segment(km) { const row = this.rowOf(km), half = 0.25 * this.ppk, x = this.xOf(km, row), a = Math.max(this.x0, x - half), b = Math.min(this.x0 + this.inner, x + half); return { x: a, w: Math.max(9, b - a), y: this.rows[row].mid, row }; }
-  box(at) { if (this.plan) { const [x, y] = this.spotXY(at), r = Math.max(9, 250 * this.scale); return { left: x - r, top: y - r, width: r * 2, height: r * 2, round: true }; } const g = this.segment(at.km); return { left: g.x, top: g.y - this.rw / 2 - 1, width: g.w, height: this.rw + 2 }; }
-
+  box(at) { if (this.plan) { const [x, y] = this.spotXY(at), r = Math.max(9, 250 * this.scale); return { x, y, d: r * 2, a: 0 }; } const R = this.path, p = R.at(at.km), d = clamp(0.5 * R.ppk * 0.97, 11 * this.u, R.half * 2 + 6 * this.u); return { x: p.x, y: p.y, d, a: p.a, s: Math.round(R.sOf(at.km)) }; }
   buildLights() {
-    const { road } = this, place = (el, b) => { el.style.cssText = `left:${b.left.toFixed(1)}px;top:${b.top.toFixed(1)}px;width:${b.width.toFixed(1)}px;height:${b.height.toFixed(1)}px${b.round ? ';border-radius:50%' : ''}`; };
-    this.items = road.spots.map((p) => { const el = h('button.light', { type: 'button', role: 'option', tabindex: '-1', hidden: true, 'data-spot': p.id, 'data-km': this.plan ? null : kmSign(p.at.km), onclick: () => this.onLight(p) }, h('span')); place(el, this.box(p.at)); return { p, el }; });
-    this.lights.replaceChildren(...this.items.map((x) => x.el));
-    this.dots = road.black.map((b) => { const q = this.box(b.at), el = h('i.official', { hidden: true, style: `left:${(q.left + q.width / 2).toFixed(1)}px;top:${(q.top + q.height / 2).toFixed(1)}px` }); return { t: b.t, el }; });
-    this.blacks.replaceChildren(...this.dots.map((d) => d.el)); this.state = null;
+    const { road, u } = this; this.items = road.spots.map((p) => { const b = this.box(p.at), st = `left:${px(b.x)};top:${px(b.y)};width:${px(b.d)};height:${px(b.d)};--a:${b.a.toFixed(3)}rad;--w:${-(Math.round((b.s ?? p.id * 90) * 1.7) % 1200)}ms`, pool = h('i.pool', { hidden: true, style: st, 'data-s': b.s }), el = h('button.light', { type: 'button', role: 'option', tabindex: '-1', hidden: true, 'data-spot': p.id, 'data-km': this.plan ? null : kmSign(p.at.km), 'data-s': b.s, style: st, onclick: () => this.onLight(p) }, h('span')); return { p, el, pool, b }; });
+    this.lights.replaceChildren(...this.items.map((x) => x.el)); this.pools.replaceChildren(...this.items.map((x) => x.pool));
+    this.dots = road.black.map((b) => { let x, y, s; if (this.plan) [x, y] = this.spotXY(b.at); else { const R = this.path, p = R.at(b.at.km, -(R.half + 8.2 * u * R.k)); ({ x, y } = p); s = Math.round(R.sOf(b.at.km)); } return { t: b.t, el: h('i.official', { hidden: true, 'data-s': s, style: `left:${px(x)};top:${px(y)}` }) }; }); this.blacks.replaceChildren(...this.dots.map((d) => d.el));
   }
 
   /** Show the road as it stood on day t. Nothing dated later is drawn. */
   show(t, { force = false, land = false } = {}) {
-    if (!this.road || !this.pos) return; this.t = t;
-    const L = this.road.list; let a = 0, b = L.length; while (a < b) { const m = (a + b) >> 1; if (L[m].date <= t) a = m + 1; else b = m; }
-    if (!this.born || this.born.length !== L.length) this.born = new Float64Array(L.length);
-    if (land && !calm.matches && a > this.shown) { const now = performance.now(); for (let i = this.shown; i < a; i++) this.born[i] = now + Math.random() * 70; }
-    this.shown = a;
-    for (const { p, el } of this.items) { const on = p.lit <= t, state = !on ? 'dark' : p.steady && p.steady.t <= t ? 'steady' : 'flashing'; if (el.dataset.state !== state) { el.dataset.state = state; el.hidden = !on; el.firstChild.style.animationDelay = `${-(performance.now() % 1200)}ms`; if (on) el.setAttribute('aria-label', `${this.plan ? `Place ${p.id + 1}` : `Kilometre ${kmSign(p.at.km)}`}, ${state} amber since ${date(state === 'steady' ? p.steady.t : p.lit)}`); } }
+    if (!this.road || !this.pos) return; const began = performance.now(); this.t = t; const L = this.road.list; let a = 0, b = L.length; while (a < b) { const m = (a + b) >> 1; if (L[m].date <= t) a = m + 1; else b = m; }
+    if (land && !calm.matches) for (let i = this.shown, n = 0; i < a && n < 8; i++) if (this.exposed[i]) { this.hit(this.pos[i * 2], this.pos[i * 2 + 1], L[i].severity); n++; }
+    if (force || a < this.shown) this.stale = true; this.shown = a; this.tint();
+    for (const { p, el, pool } of this.items) { const on = p.lit <= t, state = !on ? 'dark' : p.steady && p.steady.t <= t ? 'steady' : 'flashing'; if (el.dataset.state !== state) { pool.dataset.state = el.dataset.state = state; pool.hidden = el.hidden = !on; el.classList.toggle('is-fresh', land && on); pool.classList.toggle('is-fresh', land && on); if (on) el.setAttribute('aria-label', `${this.plan ? `Place ${p.id + 1}` : `Kilometre ${kmSign(p.at.km)}`}, ${state} amber since ${date(state === 'steady' ? p.steady.t : p.lit)}`); } }
     for (const d of this.dots) if (d.el.hidden === d.t <= t) d.el.hidden = d.t > t;
-    this.mark(); this.paint();
+    this.mark(); this.paint(); this.note(performance.now() - began);
+  }
+  note(ms) { const s = this.stats; s.frames++; s.ms += ms; s.worst = Math.max(s.worst, ms); }
+
+  mark() { // the chosen stretch: a ring of chalk round it, and its own stone grown up beside the road
+    const sel = this.sel; for (const { p, el, pool } of this.items) { const on = String(sel?.spot === p); if (el.getAttribute('aria-selected') !== on) { el.setAttribute('aria-selected', on); pool.dataset.on = on; } }
+    const live = this.items.filter((x) => !x.el.hidden), cur = live.find((x) => x.p === sel?.spot) || live.find((x) => x.el === document.activeElement) || live[0]; for (const x of this.items) { const i = x === cur ? 0 : -1; if (x.el.tabIndex !== i) x.el.tabIndex = i; }
+    const at = sel?.spot && (sel.spot.lit <= this.t || this.plan) ? sel.spot.at : sel && Number.isFinite(sel.km) && !this.plan ? { km: sel.km } : null; if (!at) { this.probe.hidden = this.flag.hidden = true; for (const s of this.stones.children) s.classList.remove('is-hidden'); return; }
+    const b = this.box(at), lit = !!(sel.spot && sel.spot.lit <= this.t), state = !lit ? 'dark' : sel.spot.steady && sel.spot.steady.t <= this.t ? 'steady' : 'flashing', key = `${b.x}|${b.y}|${lit}`; this.flag.dataset.state = state; if (this.marked === key && !this.probe.hidden) return; this.marked = key; this.probe.hidden = false; this.probe.dataset.lit = String(lit); this.probe.style.cssText = `left:${px(b.x)};top:${px(b.y)};width:${px(b.d + 13 * this.u)};height:${px(b.d + 13 * this.u)}`;
+    this.flag.hidden = this.plan; if (this.plan) return; const R = this.path, p = R.at(at.km), w = 66 * this.u, hh = 82 * this.u, out = p.x - p.ty * (R.half + 58 * this.u), side = out < w * 0.7 || out > this.w - w * 0.7 ? -1 : 1, nx = -p.ty * side, ny = p.tx * side, reach = R.half + 15 * this.u * R.k + Math.abs(ny) * hh * 0.5 + Math.abs(nx) * w * 0.5, x = p.x + nx * reach, y = p.y + ny * reach + hh * 0.5; this.flagText.textContent = kmSign(at.km); this.flag.style.cssText = `left:${px(x)};top:${px(y)};--fu:${px(this.u)}`; this.flag.classList.remove('is-up'); void this.flag.offsetWidth; this.flag.classList.add('is-up');
+    for (const s of this.stones.children) if (s.dataset.stone) s.classList.toggle('is-hidden', Math.abs(parseFloat(s.style.left) - x) < 50 * this.u && Math.abs(parseFloat(s.style.top) - y) < 84 * this.u);
+  }
+  select(sel) { this.sel = sel; this.mark(); this.view(); }
+  /** Walk closer to the chosen stretch, or step back until the whole road is in sight. On a phone the page scrolls instead. */
+  view(now = false) {
+    const { world, sel, tall } = this; let z = 1, x = 0, y = 0; const at = sel && (sel.spot ? sel.spot.at : { km: sel.km });
+    if (at && !tall && (this.plan ? sel.spot : true)) { const b = this.box(at), stone = document.querySelector('#stone'); z = NEAR; x = clamp((this.w - stone.offsetWidth) * 0.55 - b.x * z, this.w * (1 - z), 0); y = clamp(this.h * 0.6 - b.y * z, this.h * (1 - z) - 84 * this.u, 0); }
+    const sharp = Math.min(3, (devicePixelRatio || 1) * z); if (sharp !== this.k && this.pos) { this.k = sharp; this.wipe(); if (!this.from) for (; this.drawn < this.shown; this.drawn++) this.stamp(this.drawn, this.pos[this.drawn * 2], this.pos[this.drawn * 2 + 1]); }
+    for (const s of this.stones.children) if (s.dataset.stone) { const sx = x + parseFloat(s.style.left) * z, sy = y + parseFloat(s.style.top) * z, v = this.u; s.classList.toggle('is-cut', z > 1 && (sy > this.h - 122 * v || (sy < 130 * v && sx > 740 * v) || (sy < 316 * v && sx < 500 * v))); }
+    const next = z === 1 ? 'none' : `translate(${px(x)}, ${px(y)}) scale(${z})`; document.body.classList.toggle('is-near', z > 1); if (world.style.transform === next || (!world.style.transform && z === 1)) return; world.classList.toggle('is-still', now); world.style.transform = next; if (now) { void world.offsetWidth; world.classList.remove('is-still'); }
+  }
+  intoView() { if (!this.tall || !this.sel) return; const at = this.sel.spot?.at || this.sel; const y = this.box(at).y + this.root.getBoundingClientRect().top + scrollY; scrollTo({ top: y - innerHeight * 0.3, behavior: calm.matches ? 'auto' : 'smooth' }); }
+
+  // ---- chalk. The marks lie on small sheets, so a new one only ever touches the few inches of road it falls on.
+  wipe() { for (const { cv } of this.tiles.values()) cv.remove(); this.tiles.clear(); this.drawn = 0; }
+  stamp(i, x, y) {
+    const r = 6 * this.u, a = Math.floor((x - r) / TILE), b = Math.floor((x + r) / TILE), c = Math.floor((y - r) / TILE), d = Math.floor((y + r) / TILE);
+    for (let p = a; p <= b; p++) for (let q = c; q <= d; q++) { const key = p * 1000 + q; let t = this.tiles.get(key); if (!t) { const cv = h('canvas', { style: `left:${p * TILE}px;top:${q * TILE}px` }); cv.width = cv.height = Math.round(TILE * this.k); this.tiles.set(key, (t = { cv, c: cv.getContext('2d') })); this.chalk.append(cv); } this.glyph(t.c, i, x - p * TILE, y - q * TILE, this.ang[i]); }
+  }
+  /** A ring closes round a crash as it lands. */
+  hit(x, y, how) { const el = this.hits.children[(this.next = (this.next + 1) % 24)]; el.style.left = px(x); el.style.top = px(y); el.animate([{ opacity: 0, scale: how === 'fatal' ? 3.4 : 2.4 }, { opacity: 1, scale: 1.3, offset: 0.35 }, { opacity: 0, scale: 0.7 }], { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)' }); }
+  paint() {
+    if (this.from) { if (!this.raf) { const step = (now) => { this.raf = 0; const m = clamp((now - this.moveAt) / MOVE, 0, 1), e = inout(m), { from, pos } = this; if (!from || m >= 1) { this.from = null; this.stale = true; this.paint(); return; } this.clear(); for (let i = 0; i < this.shown; i++) this.stamp(i, from[i * 2] + (pos[i * 2] - from[i * 2]) * e, from[i * 2 + 1] + (pos[i * 2 + 1] - from[i * 2 + 1]) * e); this.stale = true; this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step); } return; }
+    if (this.stale) { this.clear(); this.stale = false; } for (; this.drawn < this.shown; this.drawn++) this.stamp(this.drawn, this.pos[this.drawn * 2], this.pos[this.drawn * 2 + 1]);
+  }
+  clear() { for (const { cv, c } of this.tiles.values()) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); } this.drawn = 0; }
+  glyph(c, i, x, y, a) { // a stroke for a crash someone survived, a cross for a death; everyone else is only a scuff on the tar
+    const r = this.road.list[i], u = this.u * (this.path?.k ?? 1), f = r.severity === 'fatal', g = r.severity === 'serious', cs = Math.cos(a), sn = Math.sin(a), q = this.k; c.setTransform(q * cs, q * sn, -q * sn, q * cs, q * x, q * y);
+    if (this.exposed[i]) { c.strokeStyle = CHALK; if (f) { const s = 2.5 * u; c.lineWidth = 1.5 * u; c.beginPath(); c.moveTo(-s, -s); c.lineTo(s, s); c.moveTo(s, -s); c.lineTo(-s, s); c.stroke(); } else { const s = (g ? 2 : 1.05) * u; c.lineWidth = (g ? 1.75 : 1.35) * u; c.beginPath(); c.moveTo(-0.3 * u, s); c.lineTo(0.3 * u, -s); c.stroke(); } }
+    else { c.fillStyle = f ? 'rgb(12 11 10 / .75)' : g ? 'rgb(12 11 10 / .5)' : 'rgb(170 168 156 / .32)'; const w = (f ? 5 : g ? 4 : 3) * u; c.fillRect(-w / 2, -0.55 * u, w, 1.1 * u); }
   }
 
-  mark() { // selection flag, or the bracket round an unlit stretch someone asked about
-    const sel = this.sel; for (const { p, el } of this.items) { const on = sel?.spot === p; el.setAttribute('aria-selected', String(on)); }
-    const live = this.items.filter((x) => !x.el.hidden), cur = live.find((x) => x.p === sel?.spot) || live.find((x) => x.el === document.activeElement) || live[0]; for (const x of this.items) x.el.tabIndex = x === cur ? 0 : -1;
-    const at = sel?.spot && (sel.spot.lit <= this.t || this.plan) ? sel.spot.at : sel && Number.isFinite(sel.km) && !this.plan ? { km: sel.km } : null;
-    if (!at) { this.probe.hidden = this.flag.hidden = true; return; }
-    const b = this.box(at), lit = sel.spot && sel.spot.lit <= this.t; this.probe.hidden = false; this.probe.dataset.lit = String(!!lit);
-    this.probe.style.cssText = `left:${b.left - 3}px;top:${b.top - 4}px;width:${b.width + 6}px;height:${b.height + 8}px${b.round ? ';border-radius:50%' : ''}`;
-    this.flag.hidden = this.plan; if (!this.plan) { this.flag.textContent = kmSign(at.km); const x = b.left + b.width / 2; this.flag.style.transform = `translate(${clamp(x, 34, this.w - 34)}px, ${b.top - 8 - this.stackAbove(at.km)}px)`; this.flag.style.setProperty('--stem', `${this.stackAbove(at.km)}px`); }
-  }
-  stackAbove(km) { const g = this.segment(km); let top = g.y - this.rw / 2; for (let i = 0; i < this.shown; i++) if (this.exposed[i]) { const x = this.pos[i * 2], y = this.pos[i * 2 + 1]; if (Math.abs(x - (g.x + g.w / 2)) < 26 && y < g.y && y > g.y - 260 && this.rowOf(this.road.list[i].km) === g.row) top = Math.min(top, y); } return g.y - this.rw / 2 - top + 7; }
-  select(sel) { this.sel = sel; this.mark(); }
-  intoView() { if (!this.tall || !this.sel) return; const at = this.sel.spot?.at || this.sel; const y = this.box(at).top + this.sheet.getBoundingClientRect().top + scrollY; scrollTo({ top: y - innerHeight * 0.32, behavior: calm.matches ? 'auto' : 'smooth' }); }
-
-  paint() { if (!this.raf) this.raf = requestAnimationFrame((now) => { this.raf = 0; if (this.frame(now)) this.paint(); }); }
-  frame(now) {
-    const { ctx, pos, from, road, pitch: p } = this, L = road.list; let busy = false; ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.w, this.height);
-    const m = from ? clamp((now - this.moveAt) / MOVE, 0, 1) : 1, e = inout(m); if (m < 1) busy = true; else this.from = null;
-    for (const pass of [0, 1]) for (let i = 0; i < this.shown; i++) {
-      const ex = this.exposed[i]; if (ex !== (pass === 1)) continue;
-      const r = L[i], age = now - this.born[i]; let x = pos[i * 2], y = pos[i * 2 + 1], alpha = 1;
-      if (from && m < 1) { x = from[i * 2] + (x - from[i * 2]) * e; y = from[i * 2 + 1] + (y - from[i * 2 + 1]) * e; }
-      if (age < LAND) { busy = true; const k = out(clamp(age / LAND, 0, 1)); y += (ex ? -1 : 1) * (1 - k) * 22; alpha = clamp(age / 120, 0, 1); }
-      ctx.globalAlpha = alpha; const f = r.severity === 'fatal', g = r.severity === 'serious';
-      if (ex) { ctx.fillStyle = '#1d1e1c'; if (f) { const q = p * 0.94; ctx.fillRect(x - q / 2, y - q / 2, q, q); } else { ctx.beginPath(); ctx.arc(x, y, g ? p * 0.42 : p * 0.24, 0, 7); ctx.fill(); } }
-      else { ctx.fillStyle = f ? '#4d514b' : '#8c918a'; const w = f ? p * 0.66 : g ? p * 0.4 : p * 0.27, hh = f ? p * 0.62 : g ? p * 0.6 : p * 0.34; ctx.fillRect(x - w / 2, y - hh / 2, w, hh); }
-    }
-    ctx.globalAlpha = 1; return busy;
-  }
-
+  // ---- asking it things
+  point(e) { const b = this.world.getBoundingClientRect(), z = b.width / this.w || 1; return [(e.clientX - b.left) / z, (e.clientY - b.top) / z, z, b]; }
   hover(e) {
-    if (e.pointerType === 'touch' || this.from) return; const b = this.sheet.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = 11 ** 2;
-    for (let i = 0; i < this.shown; i++) { const q = (this.pos[i * 2] - x) ** 2 + (this.pos[i * 2 + 1] - y) ** 2; if (q < d) { d = q; best = i; } }
-    if (best == null) { this.tip.hidden = true; return; }
-    const r = this.road.list[best]; this.tip.replaceChildren(h('b', `${cap(who(r))}, ${HARM[r.severity]}`), h('span', [dateShort(r.date), hour(r), Number.isFinite(r.km) && `km ${kmSign(r.km)}`, how(r), r.id != null && `record ${r.id}`].filter(Boolean).join(' · ')));
-    this.tip.hidden = false; const tx = clamp(this.pos[best * 2], 130, this.w - 130), ty = this.pos[best * 2 + 1]; this.tip.style.transform = `translate(${tx}px,${ty - 10}px) translate(-50%,-100%)`; if (ty < 70) this.tip.style.transform = `translate(${tx}px,${ty + 14}px) translate(-50%,0)`;
+    if (e.pointerType === 'touch' || this.from) return; const [x, y, z, box] = this.point(e); let best = null, d = (9 / z + 2) ** 2; for (let i = 0; i < this.shown; i++) { if (!this.exposed[i] && !this.plan) continue; const q = (this.pos[i * 2] - x) ** 2 + (this.pos[i * 2 + 1] - y) ** 2; if (q < d) { d = q; best = i; } } if (best == null) { this.tip.hidden = true; return; }
+    const r = this.road.list[best]; this.tip.replaceChildren(h('b', `${cap(who(r))}, ${HARM[r.severity]}`), h('span', [date(r.date), hour(r), Number.isFinite(r.km) && `km ${kmSign(r.km)}`, how(r), r.id != null && `record ${r.id}`].filter(Boolean).join(', ')));
+    this.tip.hidden = false; const root = this.root.getBoundingClientRect(), tx = clamp(box.left - root.left + this.pos[best * 2] * z, 150, this.w - 150), ty = box.top - root.top + this.pos[best * 2 + 1] * z; this.tip.style.transform = ty < 150 ? `translate(${tx}px,${ty + 16}px) translate(-50%,0)` : `translate(${tx}px,${ty - 14}px) translate(-50%,-100%)`;
   }
-  kmAt(e) { if (this.plan) return null; const b = this.sheet.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = 0, d = Infinity; this.rows.forEach((r, i) => { const q = Math.abs(r.mid - y); if (q < d) { d = q; best = i; } }); if (d > this.rw * 1.6 && !(y < this.rows[best].mid && d < this.top[best][0] * this.pitch + 16)) return null; const f = clamp((x - this.x0) / this.inner, 0, 1); return this.lo + (best + (best % 2 ? 1 - f : f)) * this.per; }
+  kmAt(e) { if (this.plan) return null; const [x, y] = this.point(e), R = this.path, n = R.near(x, y); return n.inside && n.d < R.half + R.shoulder + 20 * this.u ? n.km : null; }
   keys(e) {
     const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!dir && e.key !== 'Home' && e.key !== 'End') return;
     e.preventDefault(); e.stopPropagation(); const live = this.items.filter((x) => !x.el.hidden).sort((a, b) => (a.p.at.km ?? a.p.id) - (b.p.at.km ?? b.p.id)), i = live.findIndex((x) => x.el === document.activeElement), n = e.key === 'Home' ? 0 : e.key === 'End' ? live.length - 1 : (i + dir + live.length) % live.length;

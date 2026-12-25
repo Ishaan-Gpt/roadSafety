@@ -12,9 +12,10 @@
 // Example: app.html#road=nh2&date=2015-04-19&km=497.75
 import { h, num, date, dateShort, kmSign, plural, isoDay, parseDay, roadName, clamp, cap } from './util.js';
 import { icon } from './icons.js';
+import { sheet as canvasSheet, stone as paintStone } from './paint.js';
 import { Ribbon } from './ribbon.js';
 import { Timeline } from './timeline.js';
-import { placePanel, workPanel, sheetText } from './place.js';
+import { placePanel, workPanel, sheetText, sheetView } from './place.js';
 import { luckPanel } from './luck.js';
 import { checkPanel } from './check.js';
 import { registerPanel, readSample, readFile } from './register.js';
@@ -56,24 +57,27 @@ function apply(next) {
   if ('workDone' in next) app.workDone = next.workDone;
   if (next.panel) app.panel = next.panel; if (['place', 'sheet', 'work'].includes(app.panel) && !app.spot && app.km == null) app.panel = 'road'; if ((app.panel === 'sheet' || app.panel === 'work') && !(app.spot && app.spot.lit <= app.t)) app.panel = 'place';
   const placed = ['place', 'sheet', 'work'].includes(app.panel); ribbon.select(placed ? { spot: app.spot, km: app.km } : null); if (placed && next.panel !== 'sheet') ribbon.intoView();
-  render(true, !!next.panel); address(); dialog();
+  render(true, !!next.panel); address(); dialog(); if (next.panel) { raise(['register', 'luck', 'check', 'work'].includes(app.panel)); menu(false); }
 }
 
 function counters(road = app.road) {
   const t = app.t; let n = 0, e = 0; for (const r of road.list) { if (r.date > t) break; n++; if (isExposed(r)) e++; }
-  const set = (id, v) => { const el = $(`#count-${id} b`); if (el.dataset.value !== String(v)) { el.dataset.value = v; el.textContent = num(v); } };
+  const set = (id, v) => { const el = $(`#count-${id} b`); if (el.dataset.value === String(v)) return; el.dataset.value = v; el.textContent = num(v); const w = el.nextElementSibling; if (w) w.textContent = v === 1 ? w.dataset.one : w.dataset.many; };
   set('crashes', n); set('exposed', e); set('flashed', road.spots.filter((p) => p.lit <= t).length); set('steady', road.strict.filter((p) => p.t <= t).length); set('official', road.black.filter((p) => p.t <= t).length);
 }
 
 function roadPanel() {
   const { road, t } = app, n = roadName(road.road), events = [...road.spots.filter((p) => p.lit <= t).map((p) => ({ p, t: p.lit, what: 'began flashing' })), ...road.spots.filter((p) => p.steady && p.steady.t <= t).map((p) => ({ p, t: p.steady.t, what: 'went steady', steady: true }))].sort((a, b) => b.t - a.t || (b.steady ? 1 : -1));
-  return { key: `road|${road.road}|${events.length}`, state: 'dark', sign: n.short, title: n.from ? `${n.from} to ${n.to}` : road.road, body: [
-    h('p.lede#road-note', app.own ? `${plural(road.list.length, 'crash', 'crashes')} from ${date(road.start)} to ${date(road.end)}. The average is worked out from this road alone, so a short register gives a careful answer.` : NOTE[app.roadKey]),
-    h('section', h('h3', events.length ? 'Latest lights' : 'No lights yet'), events.length ? h('ul.feed#feed', events.slice(0, 40).map((e) => h('li', h('button', { type: 'button', 'data-spot': e.p.id, onclick: () => app.pick(e.p) }, h(`i.sw.sw--${e.steady ? 'steady' : 'amber'}`), h('b', Number.isFinite(e.p.at.km) ? kmSign(e.p.at.km) : `No. ${e.p.id + 1}`), h('span', e.what), h('time', { datetime: isoDay(e.t) }, dateShort(e.t)))))) : h('p.small', 'The first one comes when two crashes on different days have involved people on foot or two wheels, one of them serious, and that is more than this road’s average.')),
-    h('section', h('h3', 'Reading the road'), h('div.key.key--in', [...$('#key').children].map((x) => x.cloneNode(true)))),
+  const long = road.km ? `${Math.round(road.km[1] - road.km[0])} km` : n.short;
+  return { key: `road|${road.road}|${events.length}`, state: 'dark', sign: long, title: n.from ? `${n.from} to ${n.to}` : road.road, body: [
+    h('ul.key#key', KEY.map(([cls, lead, rest]) => h('li', h(`i.${cls}`), h('p', h('b', lead), ` ${rest}`)))),
+    h('p#road-note', app.own ? `${plural(road.list.length, 'crash', 'crashes')} from ${date(road.start)} to ${date(road.end)}. The average is worked out from this road alone, so a short register gives a careful answer.` : NOTE[app.roadKey]),
+    h('section', h('h3', events.length ? 'Latest lights' : 'No lights yet'), events.length ? h('ul.feed#feed', events.slice(0, 40).map((e) => h('li', h('button', { type: 'button', 'data-spot': e.p.id, onclick: () => app.pick(e.p) }, h(`i.lamp.lamp--${e.steady ? 'steady' : 'flashing'}`), h('b', Number.isFinite(e.p.at.km) ? kmSign(e.p.at.km) : `No. ${e.p.id + 1}`), h('span', e.what), h('time', { datetime: isoDay(e.t) }, dateShort(e.t)))))) : h('p.small', 'The first one comes when two crashes on different days have involved people on foot or two wheels, one of them serious, and that is more than this road’s average.')),
     h('p.small.keys', 'Space plays and pauses, the arrow keys move a day at a time (a month with Shift), and the square brackets step from light to light.'),
+    h('p.small', road.km ? 'The land is only a painting. Distances along the road are to scale, and one dash with its gap makes 500 m.' : 'The land is only a painting. The places are where the register’s map positions put them.'),
   ] };
 }
+const KEY = [['lamp.lamp--flashing', 'Flashing', 'means go and look.'], ['lamp.lamp--steady', 'Steady', 'means spend money here.'], ['roundel', 'Black', 'is an official black spot.'], ['chalks', 'Chalk', 'is a crash that involved someone on foot or two wheels, and a cross is a death.']];
 
 const PANELS = { road: roadPanel, place: () => placePanel(app), sheet: () => placePanel(app), work: () => workPanel(app), register: () => registerPanel(app), luck: () => luckPanel(app), check: () => checkPanel(app) };
 let view = null, last = 0, wait = 0;
@@ -82,16 +86,28 @@ function render(force = false, moved = false) {
   if (!moved && ['luck', 'check', 'register', 'work'].includes(app.panel) && view?.panel === app.panel && !(force && app.panel === 'register') && !(app.panel === 'work' && force && !line.playing)) return;
   const v = PANELS[app.panel](); if (!force && view?.key === v.key && app.panel !== 'place') return; if (view && view.panel !== app.panel) view.leave?.();
   const body = $('#stone-body'), same = view?.panel === app.panel && !moved, y = same ? body.scrollTop : 0, open = same ? [...body.querySelectorAll('details')].map((d) => d.open) : [];
-  view = { ...v, panel: app.panel }; const st = $('#stone'); st.dataset.state = v.state; st.dataset.panel = app.panel; $('#stone-sign').textContent = v.sign; $('#stone-sign').classList.toggle('is-word', !!v.word || !/^[\d.]+$/.test(v.sign)); $('#stone-title').textContent = v.title; $('#stone-road').textContent = roadName(app.road.road).short;
+  view = { ...v, panel: app.panel }; const st = $('#stone'); st.dataset.state = v.state; st.dataset.panel = app.panel; $('#stone-sign').textContent = v.sign; $('#stone-sign').classList.toggle('is-word', !!v.word || !/^[\d.]+$/.test(v.sign)); st.classList.toggle('is-said', ['luck', 'check'].includes(app.panel)); st.classList.toggle('has-km', !v.word && /^[\d.]+$/.test(v.sign)); $('#stone-title').textContent = v.title; $('#stone-road').textContent = roadName(app.road.road).short;
   $('#stone-close').hidden = app.panel === 'road'; body.replaceChildren(...v.body.flat().filter(Boolean)); body.scrollTop = y; body.querySelectorAll('details').forEach((d, i) => { if (open[i]) d.open = true; });
   for (const b of document.querySelectorAll('#tools [data-panel]')) b.setAttribute('aria-pressed', String(b.dataset.panel === app.panel)); document.body.dataset.panel = app.panel;
-  if (moved) { st.classList.remove('is-new'); void st.offsetWidth; st.classList.add('is-new'); $('#say').textContent = `${v.word || !/^[\d.]+$/.test(v.sign) ? '' : `Kilometre ${v.sign}. `}${v.title}`; }
+  if (moved) { st.classList.remove('is-new'); void st.offsetWidth; st.classList.add('is-new'); clearTimeout(render.settle); render.settle = setTimeout(() => st.classList.remove('is-new'), 760); $('#say').textContent = `${v.word || !/^[\d.]+$/.test(v.sign) ? '' : `Kilometre ${v.sign}. `}${v.title}`; }
 }
+
+/** The stone on the right is painted once for its size, enamel and lamp; showing the light is only a fade between them. */
+function paintPanel() {
+  const st = $('#stone'), w = st.offsetWidth, hh = st.offsetHeight, m = 60; if (!w || !hh || paintPanel.done === `${w}|${hh}`) return; paintPanel.done = `${w}|${hh}`; const cap = $('.stone-cap').offsetHeight, opt = { side: Math.round(w * 0.045), cap, ry: Math.min(cap * 1.02, w * 0.36), seed: 3 };
+  for (const [id, lit] of [['#stone-art', false], ['#stone-lamp', true]]) { const c = canvasSheet($(id), w + m * 2, hh + m * 2, 2); paintStone(c, m, m, w, hh + 24, { ...opt, lit, shadow: !lit }); if (lit) c.clearRect(0, m + cap + 5, w + m * 2, hh + m); }
+}
+new ResizeObserver(paintPanel).observe($('#stone'));
+/** On a phone the stone lies low at the foot of the map and can be raised. */
+const small = matchMedia('(max-width: 999px)'), low = () => { $('#stone-body').inert = small.matches && !document.body.classList.contains('is-raised'); }; small.addEventListener('change', low);
+const menu = (on) => { document.body.classList.toggle('is-menu', on); $('#menu').setAttribute('aria-expanded', String(on)); }; $('#menu').addEventListener('click', () => menu(!document.body.classList.contains('is-menu')));
+const raise = (up) => { document.body.classList.toggle('is-raised', up); low(); $('#stone-grip').setAttribute('aria-expanded', String(up)); $('#stone-grip').setAttribute('aria-label', up ? 'Lower the stone' : 'Raise the stone'); };
+{ const st = $('#stone'); let y0 = null, moved = 0; const from = (e) => { if (innerWidth >= 1000 || e.target.closest('#stone-body, #stone-close')) return; y0 = e.clientY; moved = 0; }; st.addEventListener('pointerdown', from); addEventListener('pointermove', (e) => { if (y0 != null) moved = e.clientY - y0; }); addEventListener('pointerup', () => { if (y0 == null) return; y0 = null; if (Math.abs(moved) < 8) raise(!document.body.classList.contains('is-raised')); else raise(moved < 0); }); addEventListener('pointercancel', () => { y0 = null; }); $('#stone-grip').addEventListener('click', (e) => { if (!e.detail) raise(!document.body.classList.contains('is-raised')); }); addEventListener('pointerdown', (e) => { if (!e.target.closest('.bar')) menu(false); }); }
 
 const dlg = $('#sheet');
 function dialog() {
   if (app.panel === 'sheet') {
-    const text = sheetText(app), heads = new Set(['Why this stretch', 'Evidence on the day it lit', 'Recommended work', 'Approval']); $('#sheet-text').replaceChildren(...text.split('\n').map((l, i) => (i === 0 ? h('h2', cap(l.toLowerCase())) : heads.has(l) ? h('h3', l) : h('p', l || '\u00a0'))));
+    const text = sheetText(app); $('#sheet-text').replaceChildren(...sheetView(app));
     dlg.dataset.text = text; $('#sheet-said').textContent = ''; if (!dlg.open) dlg.showModal(); $('#sheet-text').focus({ preventScroll: true }); dlg.scrollTop = 0;
   } else if (dlg.open) dlg.close();
 }
@@ -109,9 +125,9 @@ function address(playing = false) {
 async function open() {
   const q = new URLSearchParams(location.hash.slice(1)); let key = q.get('road') || 'nh2';
   if (key === 'sample') { if (!app.register?.sample) try { await readSample(app); } catch (e) { app.registerError = e.message; } key = app.roads['own:0'] ? 'own:0' : 'nh2'; } else if (key === 'yours') key = app.roads['own:0'] ? 'own:0' : 'nh2'; else if (!BUILTIN[key]) key = 'nh2';
-  setRoad(key); const speed = SPEED.indexOf(q.get('speed')); if (speed >= 0) line.setSpeed(speed); app.autorun = q.get('run') === '1'; const km = parseFloat(q.get('km')), d = parseDay(q.get('date')), panel = PANELS[q.get('panel')] ? q.get('panel') : null, play = q.get('play') === '1';
+  ribbon.want = Number.isFinite(parseDay(q.get('date'))) ? parseDay(q.get('date')) : undefined; setRoad(key); ribbon.want = undefined; const speed = SPEED.indexOf(q.get('speed')); if (speed >= 0) line.setSpeed(speed); app.autorun = q.get('run') === '1'; const km = parseFloat(q.get('km')), d = parseDay(q.get('date')), panel = PANELS[q.get('panel')] ? q.get('panel') : null, play = q.get('play') === '1';
   if (!Number.isFinite(km)) { app.spot = null; app.km = null; }
-  apply({ date: Number.isFinite(d) ? d : line.to, ...(Number.isFinite(km) ? { km } : {}), panel: panel || (Number.isFinite(km) ? 'place' : 'road'), workDone: Number.isFinite(parseDay(q.get('workdone'))) ? parseDay(q.get('workdone')) : null }); if (play) line.play(); document.body.dataset.ready = 'true';
+  apply({ date: Number.isFinite(d) ? d : line.to, ...(Number.isFinite(km) ? { km } : {}), panel: panel || (Number.isFinite(km) ? 'place' : 'road'), workDone: Number.isFinite(parseDay(q.get('workdone'))) ? parseDay(q.get('workdone')) : null }); await ribbon.ready; document.body.dataset.ready = 'true'; ribbon.open(); if (play) line.play();
 }
 addEventListener('hashchange', () => { if (location.hash !== mine) open(); });
 
@@ -127,6 +143,8 @@ addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files'
 addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('is-dropping'); });
 addEventListener('drop', async (e) => { const f = e.dataTransfer?.files[0]; if (!f) return; e.preventDefault(); document.body.classList.remove('is-dropping'); app.registerError = null; try { await readFile(app, f); } catch (x) { app.registerError = x.message; } apply({ panel: 'register' }); });
 
+/** For scripts/check-site.mjs: how long each frame of drawing took, painting the land left out. */
+globalThis.amberSpot = { draw: () => ({ map: { ...ribbon.stats }, timeline: { ...line.stats } }), reset: () => { for (const s of [ribbon.stats, line.stats]) Object.assign(s, { frames: 0, ms: 0, worst: 0 }); } };
 $('#stone-close').append(icon('close', 22)); for (const el of document.querySelectorAll('[data-icon]')) el.prepend(icon(el.dataset.icon, 20));
 try { const { roads } = await run('builtin'); app.roads.nh2 = roads.find((r) => r.road.startsWith('NH-2')); app.roads.nh9 = roads.find((r) => r.road.startsWith('NH-9')); roadButtons(); await document.fonts?.ready; await open(); }
 catch (e) { document.body.dataset.ready = 'failed'; $('#stone-sign').textContent = 'Sorry'; $('#stone-title').textContent = 'The records did not load'; $('#stone-body').replaceChildren(h('p.lede', e.message), h('p', 'This page needs to be opened from a web address. Run npm start in the project folder and open the link it prints.'), h('div.acts', h('button.btn.btn--main', { type: 'button', onclick: () => location.reload() }, 'Try again'))); }
