@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amber Spot, the one-year clock</title>
+<meta name="description" content="When someone on foot or two wheels is badly hurt, a one-year clock starts at that place. Fixed is not accepted until the proof matches how people were hurt there.">
+<meta name="theme-color" content="#14201c">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/css/base.css">
+<link rel="stylesheet" href="site/clock/clock.css">
+</head>
+<body>
+<a class="skip" href="#place">Skip to the place</a>
+<div class="scene" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
+<header class="top on-tar">
+  <a class="logo" href="index.html"><img src="site/favicon.svg" alt="" width="26" height="26"><span>Amber Spot</span></a>
+  <div class="roads" id="roads" role="group" aria-label="Road"></div>
+  <nav class="links" aria-label="More">
+    <button type="button" id="own">Use your own list</button>
+    <button type="button" id="compare">Compare two lists</button>
+    <a href="app.html">The map</a><a href="index.html">The story</a>
+  </nav>
+  <button type="button" id="demo" class="btn btn--main">Show me how it works</button>
+</header>
+<main>
+  <section class="queue board" aria-labelledby="queue-h">
+    <h2 id="queue-h">Check first</h2><p class="small" id="queue-n"></p>
+    <ol id="queue"></ol>
+  </section>
+  <section class="post" id="place" tabindex="-1" aria-live="polite"></section>
+  <section class="side board" id="contractor" aria-labelledby="con-h"></section>
+  <section class="side board" id="engineer" aria-labelledby="eng-h"></section>
+</main>
+<section class="file on-tar" aria-label="Case file">
+  <div class="when"><button type="button" id="prev" aria-label="Previous crash at this place">‹</button><div><b id="today"></b><label class="small">Day shown <input type="date" id="date"></label></div><button type="button" id="next">Next crash here <span aria-hidden="true">›</span></button></div>
+  <ol id="log"></ol>
+  <div class="chain"><p id="chain"></p><button type="button" id="save">Save case file</button><label class="as-btn">Check a case file<input type="file" id="open" accept=".json" class="sr"></label><button type="button" id="clear">Clear entries</button></div>
+</section>
+<p class="label on-tar">Crashes are real records from 2015 to 2018. The contractor, the engineer and the demo photos are made up.</p>
+<div class="guide" id="guide" hidden><p id="guide-n"></p><p id="guide-say" aria-live="polite"></p><div><button type="button" id="guide-x">Stop</button><button type="button" class="btn btn--main" id="guide-go">Next</button></div></div>
+<dialog id="verdict" aria-labelledby="verdict-h"></dialog>
+<dialog id="lists" aria-labelledby="lists-h"></dialog>
+<script type="module" src="site/clock/main.js"></script>
+</body>
+</html>

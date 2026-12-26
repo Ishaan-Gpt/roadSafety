@@ -1,0 +1,85 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { clocks, order, opens, repeats } from '../engine/clock.js';
+import { answersTo, check, fingerprint, readPhoto } from '../engine/proof.js';
+import { accepted, append, broken, missing } from '../engine/file.js';
+import { index } from '../engine/records.js';
+import { parseCsv, guessColumns, toRecords } from '../engine/import.js';
+
+const D = (s) => Date.parse(s), day = 864e5;
+const nh2 = JSON.parse(fs.readFileSync(new URL('../data/nhai.json', import.meta.url))).records.filter((r) => r.road.startsWith('NH-2') && r.km >= 398.24 && r.km <= 521.12);
+const [road] = index(nh2, 250); road.km = [398.24, 521.12];
+const at = (t, ok = []) => clocks(road, D(t), ok).filter((c) => Math.abs(c.at.km - 497.75) <= 0.25 && c.open)[0];
+const photo = (f) => { const b = fs.readFileSync(new URL(`../site/clock/demo-${f}.jpg`, import.meta.url)); return { ...readPhoto(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), print: f }; };
+const rec = (o) => ({ road: 'R', km: 10, date: D('2020-01-01'), hour: 12, severity: 'serious', deaths: 0, users: ['pedestrian'], how: 'hit pedestrian', cause: 'other', ...o });
+const one = (list) => { const [r] = index(list, 250); r.km = [0, 100]; return r; };
+
+test('the clock on kilometre 497.75 follows the records', () => {
+  assert.equal(at('2015-04-18'), undefined);
+  assert.deepEqual([at('2015-04-19').strikes, at('2015-04-19').left], [1, 365]);
+  assert.deepEqual([at('2015-07-19').strikes, at('2015-07-19').left, at('2015-07-19').deaths], [2, 365, 1]);
+  assert.equal(order(clocks(road, D('2015-07-19')).filter((c) => c.open))[0].at.km, 497.75);
+  assert.equal(at('2016-03-13').strikes, 3);
+});
+test('a record that may be one crash typed twice is shown and not counted', () => {
+  const c = at('2016-03-14'); assert.equal(c.strikes, 3); assert.deepEqual(c.doubts.map((r) => r.id), [639]);
+});
+test('nothing dated later is read', () => {
+  const t = D('2016-01-01'), [past] = index(nh2.filter((r) => r.date <= t), 250); past.km = road.km;
+  assert.deepEqual(clocks(past, t).map((c) => [c.id, c.strikes, c.left, c.light]), clocks(road, t).map((c) => [c.id, c.strikes, c.left, c.light]));
+});
+test('a clock runs out after a quiet year, and only someone unprotected and badly hurt opens one', () => {
+  const r = one([rec({ id: 1 })]); assert.equal(clocks(r, D('2020-12-31'))[0].open, true); assert.equal(clocks(r, D('2021-01-01'))[0].open, false);
+  assert.equal(clocks(one([rec({ users: ['car'] }), rec({ severity: 'minor' })]), D('2020-02-01')).length, 0);
+});
+test('accepted work restarts the clock, and the next crash overrides it', () => {
+  const ok = [{ km: 497.75, done: D('2015-08-14') }];
+  assert.equal(at('2015-08-17', ok).left, 362); assert.equal(at('2016-03-13', ok).work, null); assert.equal(at('2016-03-13', ok).strikes, 3);
+  assert.equal(at('2015-08-17', [{ km: 498.4, done: D('2015-08-14') }]).left, 336);
+});
+test('the demo photos carry their own time, and the afternoon one is refused for the right reason only', () => {
+  const c = at('2015-08-14'), claim = { km: 497.75, work: ['light', 'speed'], done: D('2015-08-14') }, today = { today: D('2015-08-14') };
+  const no = check({ ...claim, photo: photo('day') }, c, today); assert.equal(no.pass, false);
+  assert.deepEqual(no.checks.filter((x) => !x.ok).map((x) => x.text), ['Someone was killed here at about 9\u00a0pm. This photo was taken at 2:10\u00a0pm.']);
+  assert.equal(check({ ...claim, photo: photo('night') }, c, today).pass, true);
+});
+test('every other way to cheat the proof is caught', () => {
+  const c = at('2015-08-14'), good = { km: 497.75, work: ['light', 'speed'], done: 0, photo: photo('night') }, today = D('2015-08-14');
+  const fails = (claim, o = {}) => check(claim, c, { today, ...o }).checks.filter((x) => !x.ok).map((x) => x.id);
+  assert.deepEqual(fails({ ...good, photo: null }), ['photo']);
+  assert.deepEqual(fails({ ...good, photo: { ...good.photo, taken: null } }), ['time', 'dark']);
+  assert.deepEqual(fails({ ...good, photo: { ...good.photo, taken: D('2015-06-01') + 20 * 36e5 } }), ['time']);
+  assert.deepEqual(fails({ ...good, photo: { ...good.photo, taken: D('2015-09-01') + 20 * 36e5 } }), ['time']);
+  assert.deepEqual(fails({ ...good, km: 499 }), ['place']);
+  assert.deepEqual(fails({ ...good, work: ['light'] }), ['work']);
+  assert.deepEqual(fails({ ...good, work: [] }), ['work']);
+  assert.deepEqual(fails(good, { seen: ['night'] }), ['reused']);
+  assert.deepEqual(fails(good, { site: { lat: 23.7, lon: 87.2 } }), ['position']);
+});
+test('a photo after dark is asked for exactly where somebody was hurt after dark', () => {
+  for (const c of clocks(road, D('2017-12-31'))) {
+    const out = check({ km: c.at.km, work: ['crossing', 'light', 'surface', 'speed', 'conflict'], photo: { taken: D('2017-12-31') + 14 * 36e5 } }, c, { today: D('2017-12-31') });
+    assert.equal(out.checks.some((x) => x.id === 'dark' && !x.ok), c.crashes.some((r) => r.hour >= 18 || r.hour < 6));
+  }
+});
+test('a file that is not a photo is read as having no time, never as an error', () => {
+  for (const b of [new ArrayBuffer(0), new ArrayBuffer(3), new Uint8Array([255, 216, 255, 225, 255, 255, 69, 120, 105, 102]).buffer]) assert.equal(readPhoto(b).taken, null);
+});
+test('the case file shows any change, removal or cut', async () => {
+  let log = []; for (const kind of ['rider', 'refused', 'accepted']) log = await append(log, { place: '1', by: 'x', kind, date: 1, data: { km: 1, done: 2 } });
+  const last = log.at(-1).print; assert.equal(await broken(log, last), null); assert.deepEqual(accepted(log), [{ km: 1, done: 2 }]);
+  assert.equal(await broken(log.map((e, i) => (i ? e : { ...e, kind: 'finding' })), last), 1);
+  assert.equal(await broken([log[0], log[2]], last), 2); assert.equal(await broken(log.slice(0, 2), last), 3);
+});
+test('crashes left off the contractor’s list are found, and no others', () => {
+  const t = parseCsv(fs.readFileSync(new URL('../data/demo-contractor-list.csv', import.meta.url), 'utf8')), l = toRecords(t, guessColumns(t.columns)).records, police = nh2.filter((r) => r.date <= D('2015-08-14'));
+  const gone = missing(police, l); assert.equal(gone.length, police.length - l.length); assert.ok(gone.some((r) => r.id === 291)); assert.equal(missing(police, police).length, 0);
+});
+test('the benchmark file matches the code', () => {
+  const b = JSON.parse(fs.readFileSync(new URL('../bench/results-clocks.json', import.meta.url))).nh2, r = repeats(nh2);
+  assert.deepEqual([b.serious, b.again, b.deaths], [r.serious, r.again, r.deaths]); assert.equal(b.clocks.started, clocks(road, D('2017-12-31')).length);
+});
+test('each kind of harm has work that answers it', () => {
+  assert.deepEqual(answersTo(rec({ hour: 21 })), ['crossing', 'light']); assert.deepEqual(answersTo(rec({ users: ['two-wheeler'], how: 'skidding' })), ['surface']); assert.equal(opens(rec({})), true);
+});

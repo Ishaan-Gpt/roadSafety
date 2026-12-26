@@ -1,0 +1,76 @@
+{
+ "nh2": {
+  "road": "NH-2 Barwa-Adda–Panagarh",
+  "serious": 584,
+  "again": 394,
+  "deaths": 60,
+  "without_possible_double_entries": {
+   "serious": 580,
+   "again": 390,
+   "deaths": 59
+  },
+  "scattered": {
+   "rounds": 200,
+   "mean": 283.2,
+   "highest": 309
+  },
+  "hurt_again_within_a_year_by_light_that_day": {
+   "steady": {
+    "crashes": 69,
+    "again": 68
+   },
+   "flashing": {
+    "crashes": 92,
+    "again": 81
+   },
+   "none": {
+    "crashes": 186,
+    "again": 115
+   }
+  },
+  "clocks": {
+   "started": 209,
+   "restarted_at_least_once": 107,
+   "open_at_the_end": 126,
+   "needing_a_photo_after_dark": 148,
+   "repeat_places_needing_a_photo_after_dark": 94
+  }
+ },
+ "nh9": {
+  "road": "NH-9 Pune–Solapur",
+  "serious": 185,
+  "again": 40,
+  "deaths": 6,
+  "without_possible_double_entries": {
+   "serious": 185,
+   "again": 40,
+   "deaths": 6
+  },
+  "scattered": {
+   "rounds": 200,
+   "mean": 28.7,
+   "highest": 42
+  },
+  "hurt_again_within_a_year_by_light_that_day": {
+   "steady": {
+    "crashes": 1,
+    "again": 1
+   },
+   "flashing": {
+    "crashes": 29,
+    "again": 7
+   },
+   "none": {
+    "crashes": 116,
+    "again": 29
+   }
+  },
+  "clocks": {
+   "started": 145,
+   "restarted_at_least_once": 36,
+   "open_at_the_end": 35,
+   "needing_a_photo_after_dark": 70,
+   "repeat_places_needing_a_photo_after_dark": 27
+  }
+ }
+}
