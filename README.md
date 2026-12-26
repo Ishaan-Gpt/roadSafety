@@ -173,7 +173,7 @@ node scripts/prepare_uk.mjs collision.csv casualty.csv && node bench/run.mjs uk 
 
 ## Demo and pitch
 
-- Demo video, 2 minutes: link added at submission
+- Demo film, 1 minute 51 seconds: [watch it here](https://ishaan-gpt.github.io/roadSafety/video/final/amber-spot-demo-720p.mp4). How it was made: `video/final/`
 - Pitch deck: [deck/amber-spot-deck.pdf](deck/amber-spot-deck.pdf) · [PowerPoint](deck/amber-spot-deck.pptx)
 - Idea note: [docs/idea-note.md](docs/idea-note.md)
 

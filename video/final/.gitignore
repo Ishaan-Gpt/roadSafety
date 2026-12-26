@@ -1,0 +1,7 @@
+rec/
+build/
+out/
+vo/
+node_modules/
+safety.mp4
+v2/three/
