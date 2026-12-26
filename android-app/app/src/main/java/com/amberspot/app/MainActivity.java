@@ -78,6 +78,15 @@ public class MainActivity extends Activity implements SensorEventListener, Locat
         if ("https".equals(kind) || "http".equals(kind)) try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception e) { /* no browser on this phone */ }
         return true;
       }
+      @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { // the page's own process stopped, often for lack of memory: open the app again instead of closing it
+        ((android.view.ViewGroup) v.getParent()).removeView(v);
+        v.destroy();
+        android.widget.Button again = new android.widget.Button(MainActivity.this);
+        again.setText("The page stopped. Open it again");
+        again.setOnClickListener((x) -> recreate());
+        setContentView(again);
+        return true;
+      }
       @Override public void onPageFinished(WebView v, String url) { v.evaluateJavascript(SAVE, null); }
     });
     ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() { @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest r) { return packed(r.getUrl()); } });

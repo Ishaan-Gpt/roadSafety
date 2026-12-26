@@ -12,7 +12,7 @@ The road and the crashes, with their dates and hours, are real. The company, the
 
 ## Try it now
 
-- [**The proof camera**](https://ishaan-gpt.github.io/roadSafety/camera.html): takes the repair photo itself, notes the time, the place and the light, and seals it. Change one dot and the check shows it. [Try it with a demo picture](https://ishaan-gpt.github.io/roadSafety/camera.html?demo). There is [an Android app](https://ishaan-gpt.github.io/roadSafety/AmberSpot.apk) too, which signs with a key kept inside the phone ([android-app](android-app/README.md)).
+- [**The proof camera**](https://ishaan-gpt.github.io/roadSafety/camera.html): takes the repair photo itself, notes the time, the place and the light, and seals it. Change one dot and the check shows it. [Try it with a demo picture](https://ishaan-gpt.github.io/roadSafety/camera.html?demo). There is [an Android app](https://ishaan-gpt.github.io/roadSafety/AmberSpot.apk) too, which signs with a key kept inside the phone ([android-app](android-app/README.md)). The app is new and has not been tried on a real phone yet.
 - [**The dashboard**](https://ishaan-gpt.github.io/roadSafety/dashboard.html): every crash, every case and the eight agents at work. Press Start.
 - [**The agent pipeline**](https://ishaan-gpt.github.io/roadSafety/dashboard.html#agents): boxes and wires, with each case moving from one agent to the next. Click a box to see what came in and what went out, or add a made-up crash and watch it go through.
 
@@ -178,11 +178,7 @@ node scripts/prepare_uk.mjs collision.csv casualty.csv && node bench/run.mjs uk 
 - Pitch deck: [deck/amber-spot-deck.pdf](deck/amber-spot-deck.pdf) · [PowerPoint](deck/amber-spot-deck.pptx)
 - Idea note: [docs/idea-note.md](docs/idea-note.md)
 
-## Team
-
-| Name | Built |
-|---|---|
-| TEAM MEMBER 1 | FILL IN BEFORE SUBMITTING |
+## How it was made
 
 AI coding tools were used to write and test this project. The idea of checking every alarm came from our earlier project Telltale, about vehicle recalls, but none of its code or data is used here.
 
