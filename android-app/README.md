@@ -1,4 +1,13 @@
-# Amber Spot Android
-Roles: Customer detection/reporting, Government/Admin hotspot map, Contractor verification.
-Govt integration proposed API/export only (no live integration): RajmargYatra photo+geo complaint routing/tracking, eDAR/iRAD accident/blackspot data, CPGRAMS grievance escalation, NHAI One contractor workflow.
-Build: manual aapt2/javac/d8/apksigner, JDK17, android-34. Debug APK installable.
+# Amber Spot for Android
+
+The app opens on the proof camera. All pages are packed inside, so it opens with no signal, and the photo reader runs on the phone.
+
+What the phone adds to the website:
+- a signing key made in the phone's own key store, which cannot be copied out
+- the light sensor, GPS and GPS time
+- a note when the phone reports a made-up position, or when its clock does not match GPS time
+- sealed photos are sent as files, because chat apps often squeeze pictures and that would break the seal
+
+Android 10 or newer. It asks for the camera and the position, and nothing else. It sends nothing anywhere by itself.
+
+Build it with `build.sh` (Google's command-line tools, no Gradle). The signing key is made outside this repository and is never committed.

@@ -32,6 +32,17 @@ In the replay some made-up photos are wrong on purpose: taken in daylight, far f
 
 Seven of the eight follow fixed rules on purpose. When a repair is refused, the contractor must be told exactly why, and a rule can always say why. If the photo agent fails, the engineer is told to read the board, and the rest carry on.
 
+## The proof camera
+
+An ordinary photo can be edited, so the phone app takes the repair photo itself ([camera.html](https://ishaan-gpt.github.io/roadSafety/camera.html), [engine/seal.js](../engine/seal.js)).
+
+1. The camera takes the picture. An old photo cannot be chosen.
+2. It notes the time, the place, the light and the code for that place, and works out the photo's fingerprint (SHA-256).
+3. The phone signs all of it (ECDSA P-256). In the Android app the key is made inside the phone's own key store and cannot be copied out. The app also uses the light sensor, and notes when the phone reports a made-up position or its clock does not match GPS time.
+4. The signed note travels inside the JPEG. On the other side one check says: nothing was changed, the photo was changed, the note was changed, or there is no seal.
+
+What it does not do: it cannot tell a real road from a printed picture of one, and it does not yet prove that a key belongs to a real Amber Spot phone. The engineer compares the short phone number shown with the one from the first visit. It has not been tried at a real roadside.
+
 The agents are in [agents/team.js](../agents/team.js), the rules they use are in [engine/](../engine/), and the photo reader is in [agents/read.js](../agents/read.js).
 
 ## Where it runs
