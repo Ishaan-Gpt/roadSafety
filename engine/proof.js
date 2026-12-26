@@ -17,7 +17,7 @@ const ANSWERS = {
   speed: FIXES.find((f) => f.id === 'speed').test,
   conflict: FIXES.find((f) => f.id === 'conflict').test,
 };
-export const WORKS = { crossing: 'Lit crossing', light: 'Street lights', surface: 'Road surface', speed: 'Slower approach', conflict: 'Median gap closed', audit: 'Safety audit done' };
+export const WORKS = { crossing: 'Crossing with lights', light: 'Street lights', surface: 'Road surface repaired', speed: 'Vehicles made to slow down', conflict: 'Gap in the divider closed', audit: 'Safety expert checked the place' };
 export const answersTo = (r) => { const a = Object.keys(ANSWERS).filter((k) => ANSWERS[k](r)); return a.length ? a : ['audit']; };
 
 /** Street lights answer a night crash only when the record names nothing more exact: they do not dry a skidding surface. */
@@ -33,27 +33,27 @@ export const uncalled = (work, crashes) => work.filter((k) => !crashes.some((r) 
 export function check(claim, c, { today, seen = [], site = null, found = null } = {}) {
   const out = [], add = (id, ok, text) => out.push({ id, ok, text });
   const last = c.crashes.at(-1), dark = c.crashes.filter(isDark), p = claim.photo;
-  if (!p) return { pass: false, checks: [{ id: 'photo', ok: false, text: 'There is no photo. A place is not fixed because somebody says so.' }], unanswered: c.crashes };
-  if (p.taken == null) add('time', false, 'This photo does not carry the time it was taken. Send the original from the camera.');
-  else if (p.taken > today + DAY) add('time', false, 'This photo is dated in the future.');
+  if (!p) return { pass: false, checks: [{ id: 'photo', ok: false, text: 'There is no photo, and a place is not fixed just because somebody says so.' }], unanswered: c.crashes };
+  if (p.taken == null) add('time', false, 'This photo does not say when it was taken. Send the original, straight from the camera.');
+  else if (p.taken > today + DAY) add('time', false, 'The date on this photo has not come yet.');
   else if (p.taken < last.date + DAY) add('time', false, 'This photo was taken before the last crash here.');
-  else if (found != null && p.taken < found) add('time', false, 'This photo was taken before the site visit, so it cannot show the code given out there.');
+  else if (found != null && p.taken < found) add('time', false, 'This photo was taken before the first visit, so it cannot show the code given out after it.');
   else add('time', true, 'Taken after the last crash here.');
   if (p.flat) add('blank', false, 'There is nothing to see in this picture.');
   const off = Math.abs(claim.km - c.at.km) * 1000, reach = c.reach ?? CLOCK.reach, near = ROADS[c.at.road], gps = p.lat != null && p.lon != null;
-  if (off > reach + 0.01) add('place', false, `Reported at km ${claim.km.toFixed(2)}, ${Math.round(off)} m from the crashes.`);
+  if (off > reach + 0.01) add('place', false, `This repair is at km ${claim.km.toFixed(2)}, which is ${Math.round(off)} m away from the crashes.`);
   if (gps && near && (p.lat < near.box[0] || p.lat > near.box[1] || p.lon < near.box[2] || p.lon > near.box[3])) add('position', false, `The camera was about ${Math.round(metres(near, p) / 1000).toLocaleString('en-IN')} km from this road.`);
-  else if (gps && site) { const d = Math.round(metres(site, p)); add('position', d <= reach, `The camera was ${d < 2000 ? `${d} m` : `${Math.round(d / 1000)} km`} from the site visit.`); }
-  else add('position', null, gps ? 'Place not checked: the site visit left no position to compare with. The engineer has to confirm it.' : 'Place not checked: this photo carries no position. The engineer has to confirm it.');
+  else if (gps && site) { const d = Math.round(metres(site, p)); add('position', d <= reach, `The camera was ${d < 2000 ? `${d} m` : `${Math.round(d / 1000)} km`} from the spot of the first visit.`); }
+  else add('position', null, gps ? 'No place was saved at the first visit, so we could not check where this was taken. The engineer has to confirm it.' : 'This photo does not say where it was taken. The engineer has to confirm it.');
   if (dark.length) {
     const ok = p.taken != null && darkAt(p.taken, c.at.road);
     const killed = dark.filter((r) => r.deaths > 0), who = killed.length ? killed : dark, n = who.reduce((k, r) => k + (killed.length ? r.deaths : 1), 0);
     const lead = killed.length ? (n === 1 ? `Someone was killed here at about ${clock(who[0].hour)}.` : `${n} people were killed here after dark.`) : `${n === 1 ? `Someone was badly hurt here at about ${clock(who[0].hour)}` : `${n} serious crashes here came after dark`}.`;
-    add('dark', ok, ok ? `Taken at ${says.taken(p.taken)}, in the dark, when people were hurt here.` : p.taken == null ? `${lead} The photo has to be taken after dark.` : `${lead} This photo was taken at ${says.taken(p.taken)}.`);
+    add('dark', ok, ok ? `Taken at ${says.taken(p.taken)}, after dark, which is when people were hurt here.` : p.taken == null ? `${lead} The photo has to be taken after dark.` : `${lead} This photo was taken at ${says.taken(p.taken)}.`);
   }
   const unanswered = c.crashes.filter((r) => !answered(r, claim.work)), unsaid = unanswered.filter((r) => answersTo(r)[0] === 'audit').length;
-  if (!claim.work.length) add('work', false, 'No work is named.');
-  else add('work', !unanswered.length, unanswered.length ? `${unanswered.length} of the ${c.crashes.length} serious crashes here ${unanswered.length === 1 ? 'is' : 'are'} not answered by this work.${unsaid ? ` The record does not say why ${unsaid === 1 ? 'one' : unsaid} of them happened, so a safety audit is needed.` : ''}` : `The work answers how all ${c.crashes.length} were hurt.`);
+  if (!claim.work.length) add('work', false, 'You have not said what was repaired.');
+  else add('work', !unanswered.length, unanswered.length ? `This work does not fit ${unanswered.length} of the ${c.crashes.length} serious crashes here.${unsaid ? ` The record does not say why ${unsaid === 1 ? 'one' : unsaid} of them happened, so a safety audit is needed, which is a full check by an expert.` : ''}` : 'The work fits how people were hurt here.');
   if (p.print && seen.includes(p.print)) add('reused', false, 'This exact photo has already been used as proof.');
   return { pass: out.every((x) => x.ok !== false), checks: out, unanswered };
 }

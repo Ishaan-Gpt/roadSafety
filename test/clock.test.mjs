@@ -5,6 +5,7 @@ import { clocks, isDark, order, opens, repeats } from '../engine/clock.js';
 import { darkAt, sun } from '../engine/sun.js';
 import { answersTo, check, codeFor, fingerprint, readPhoto } from '../engine/proof.js';
 import { accepted, append, broken, missing, receive, recheck } from '../engine/file.js';
+import { boardSays, skySays } from '../engine/look.js';
 import { index } from '../engine/records.js';
 import { parseCsv, guessColumns, toRecords } from '../engine/import.js';
 
@@ -138,4 +139,14 @@ test('a file that only says a claim passed is judged again, and the entry that d
   assert.equal(recheck(await file({ ...base, lat: null, lon: null, unplaced: true }), road), null);
   assert.equal(recheck((await file(base)).slice(1), road), 2);                                       // no site finding before it
   const twice = await append(await file(base), { place: '1', by: 'c', kind: 'claimed', date: t, data: base }); assert.equal(recheck(twice, road), 3); // one photo, used again
+});
+test('the photo reader can warn but its word is never a decision', () => {
+  const w = (text, sure = 0.95) => ({ text, sure });
+  assert.equal(boardSays([w('49775'), w('VPJL')], 'VPJL').state, 'read');
+  assert.equal(boardSays([w('VPJ1')], 'VPJL').state, 'read');        // L and 1 look alike on a board
+  assert.equal(boardSays([w('VPKL')], 'VPJL').state, 'close');
+  assert.equal(boardSays([w('H7RT')], 'VPJL').state, 'other');
+  assert.equal(boardSays([w('H7RT', 0.4)], 'VPJL').state, 'none');   // not sure enough to accuse anybody
+  assert.equal(boardSays([], 'VPJL').state, 'none');
+  assert.equal(skySays(0.73, true), 'bright'); assert.equal(skySays(0.16, true), 'fits'); assert.equal(skySays(0.05, false), 'dark'); assert.equal(skySays(0.4, true), 'fits');
 });

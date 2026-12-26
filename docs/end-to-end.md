@@ -1,26 +1,16 @@
-# Later: detect, warn, rescue, verify
+# Later: find, warn, rescue, check
 
-**This is a plan, and the entry does not claim it.** Two scoring formulas are written (`engine/hotspot.js`). Nothing collects data for them yet and the app does not use them. What works today is the clock and the proof check in the README. The one piece that would strengthen it first is the last: phone passes before and after a repair, as a second proof.
+**This is a plan, and our entry does not claim it.** Only two small formulas are written (`engine/hotspot.js`), nothing collects data for them, and the app does not use them. What works today is the clock and the photo check in the README.
 
-Aim: roads report themselves. Citizens do not file complaints; phones detect danger, government assigns fixer, fixer proof is verified, repeat sensor passes confirm smoothness improved.
+The aim is a road that reports itself, so nobody has to file a complaint, although people still could.
 
-## Three bodies
-1. Citizen app: accelerometer+gyroscope+GPS detects pothole/bump, road smoothness, traffic slowdown, suspected crash. Repeated passes cluster hazard, confidence rises.
-2. Government: validates cluster, prioritises, assigns fixer, engineer sign-off.
-3. Fixer/contractor: repairs, submits time/place/photo proof. Cannot approve own work.
+1. **Phones find the danger.** They feel potholes, bumps, slow traffic and what may be a crash, in any kind of vehicle. One phone is never enough, because a dropped phone or hard braking can feel the same, so the app waits until several agree.
+2. **The government picks who fixes it.** It checks the report and decides what is most urgent.
+3. **The contractor,** the company that does the repair, sends a photo with its time and place, but cannot approve its own work.
+4. **The repair is checked.** Phones passing later show whether the road became smoother, and the engineer decides. If it did not, the job opens again. We would build this part first, because it gives the clock a second kind of proof. A daylight photo still cannot close a danger that hurts people at night.
 
-Loop: detected -> corroborated -> assigned -> proof -> independent verification -> closed/reopened.
+**A warning on the way.** A driver would hear a short warning before a confirmed pothole or black spot, with no need to touch the screen.
 
-## Prevention
-Approaching driver gets audio warning before corroborated pothole/black spot. No screen interaction while driving.
+**Help without internet.** After what feels like a crash, the phone starts a countdown that the person can cancel. If nobody does and there is no internet, it sends a locked message by Bluetooth to a nearby phone that has agreed to help, and that phone passes it on. The first version would show this on a practice screen and would not call a real ambulance.
 
-## Crash + Bluetooth relay
-Suspected crash: abrupt acceleration/rotation/speed drop/inactivity, cancel countdown. No cancel + no internet: encrypted BLE alert to nearest participating phone, relay phone uploads, acknowledgement returns. One-hop first, mesh later. Prototype mock emergency dashboard, no claim live ambulance dispatch.
-
-## Verification
-Before/after roughness from citizen passes + contractor proof matching crash time/place/harm + engineer decision. Daylight proof cannot close night hazard.
-
-## Limits
-Phone placement, braking, drops cause false positives; corroboration required. Bluetooth needs nearby opted-in phone. Privacy: opt-in trip mode, local processing, minimal event upload, no full route retention.
-
-All vehicles covered, auto + manual reporting, contractor exact who/when/what/where proof, loop iterates until verified smooth.
+**Privacy.** People choose to switch it on for a trip, the work happens on their own phone, only small reports are sent, and their full route is never kept.

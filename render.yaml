@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: amber-spot
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: CONTRACTOR_KEY
+        generateValue: true
+      - key: ENGINEER_KEY
+        generateValue: true
+      - key: READER_KEY
+        generateValue: true

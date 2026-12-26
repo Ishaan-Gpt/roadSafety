@@ -76,3 +76,10 @@ body[data-as] #clear { display: none; }
 .due { margin-top: 12px; }
 /* from step 3 on, the walk through stands under the clock so it never covers what is being pressed */
 @media (min-width: 1181px) { body > .guide:not([data-step="1"], [data-step="2"]) { left: 26px; translate: none; width: 548px; bottom: 164px; } }
+
+/* what the photo reader saw */
+.reader { margin-top: 10px; background: var(--coat); border: 1px solid var(--rule-2); padding: 12px 14px 10px; } .reader ul { margin-top: 6px; } .reader li { display: grid; grid-template-columns: 20px 1fr; gap: 9px; padding: 4px 0 2px; align-items: start; } .reader li svg { width: 18px; height: 18px; margin-top: 2px; } .reader li[data-ok=false] { color: var(--brick); font-weight: 640; } .reader .small { margin-top: 6px; }
+.reader[data-state=busy] b { animation: flash 1.6s infinite; }
+
+/* signing in, only when the page comes from the server */
+#sign { width: min(420px, calc(100vw - 32px)); padding: 28px; } #sign form { display: grid; gap: 12px; } #sign input { font: 500 18px/1.3 var(--sans); padding: 11px 12px; border: 1px solid var(--rule-2); background: #fff; color: #22211d; } #sign label { font-weight: 640; } #sign-why { color: var(--brick); font-weight: 600; min-height: 1.3em; }

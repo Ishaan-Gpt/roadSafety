@@ -3,7 +3,7 @@ import { DATE } from './script.js';
 const $ = (s) => document.getElementById(s), root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !root.classList.contains('live');
 
 // ---- the scattered roads: three of the hundred rounds in bench/shuffle.mjs, drawn where they really fell
-const A = 398.24, B = 521.12, NAME = { lights: 'flashed', steadies: 'went steady', black: 'met the official rule' };
+const A = 398.24, B = 521.12, NAME = { lights: 'started flashing', steadies: 'went steady', black: 'became an official black spot' };
 export async function luck(data) {
   data ||= await (await fetch(new URL('./road.json', import.meta.url))).json();
   const lanes = Object.fromEntries([...document.querySelectorAll('.lane2')].map((e) => [e.dataset.k, e])), left = (km) => `${(((km - A) / (B - A)) * 98 + 1).toFixed(2)}%`;

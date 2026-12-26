@@ -44,6 +44,8 @@ The 68 of 69 counts the same few places more than once, and the light was design
 
 **The harder luck test (`bench/clocks.mjs`):** scattering only onto places where some other crash happened gives 347 on NH-2 (highest 372), so 394 still stands out but by less. On NH-9 it gives 39.5 against the real 40: plain luck. At 500 m on NH-2: 467 of 584, against 440 (highest 456). This test was added after the main one, when a reviewer asked for it, with the same pass mark: above every one of 200 rounds.
 
+**The size of the prize:** 394 repeats less the 347 or 283 that luck gives leaves 47 to 111 more than luck explains, on 123 km in three years. The 394 had 60 deaths, so in proportion that is about 7 to 17 deaths (60/394 × 47 and × 111). This is what better repairs at these places could go after. It is not a promise that our tool stops them, and the share of deaths is an estimate, not a count.
+
 **After dark** means the sun more than 6 degrees below the horizon that day on that road, at the middle of the recorded hour (`engine/sun.js`).
 
 ## What makes the proof hard to cheat
@@ -62,6 +64,13 @@ The 68 of 69 counts the same few places more than once, and the light was design
 | The contract's year runs again from the day the remedy is finished | clause 14.4(iv)(a), "whichever is later". Our clock uses the day on the accepted photo |
 Not confirmed, so never used: "transverse bar markings within 45 days"; the March 2026 request to check that repaired spots are accident-free.
 
+## The phone version, the cost and the trial
+| Claim | Where |
+|---|---|
+| The tool can be put on the home screen of an Android phone or iPhone from the browser, and it opens and checks photos with no signal. Tested in a phone-size browser with the network cut off, not yet at a real roadside | `phone.html`, `scripts/check-phone.mjs` |
+| Cost for 123 km: about 70 new clocks a year, each 4 visits at ₹3,000 (two people and a vehicle) and one engineer hour at ₹1,500, so about ₹9.5 lakh a year. If each of the 195 serious crashes a year needs its own round, about ₹26 lakh. Repairs are extra | our estimate; the rates are assumptions, not quotes |
+| Trial: one highway contract, 12 months. Stop if the engineer overrules the tool in more than 1 of 5 cases, or if fewer than 1 in 10 claims are ever refused | our own proposal, agreed with nobody yet |
+
 ## Closest entry
 Haz-Track refuses to close a citizen's hazard report without a photo and counts reopenings. Never say nobody else checks repairs. Say: among the entries we could read, none matches the proof to how people were hurt.
 
@@ -73,6 +82,8 @@ Haz-Track refuses to close a citizen's hazard report without a photo and counts 
 | The road ministry's model contract for building highways, revised in October 2026: when a second accident comes within a year and 500 m of a first and is traced to a defect in the project, the contractor is liable for ₹25 lakh per death and ₹10 lakh per grievous injury; for a third, ₹50 lakh and ₹25 lakh | [Model EPC agreement](https://morth.gov.in/backend/documents/uploaded/1792178645_LWQMT8sOuy.pdf), clause 14.4(iv), pages 73 and 74; also [Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613) |
 | The contractor appoints the safety auditor who investigates each crash, and has 15 days to give the Authority the analysis | the same agreement, clause 14.4(iii) |
 | The clause counts every road user. Our clocks count only people walking, cycling or on two-wheelers | the same clause; `engine/clock.js` |
+| Punjab: 326 of 480 black spots "had been eliminated by April 2024. But in evaluation, 354 such black spots had recurred, indicating temporary measures instead of engineering redesign or other permanent measures" | [The Tribune, 13 October 2025](https://www.tribuneindia.com/news/heart-of-punjab/rising-fatalities-undermine-govts-road-safety-claims/), citing NHAI data |
+| Always said with it: it is a newspaper's reading of NHAI data, 354 is more than 326 and the article does not explain why, and the same data shows 42.88% fewer deaths at repaired spots. The article calls that fall a discrepancy, because the police's own yearly report does not show it. It is the nearest count we found of places wrongly called fixed, and it is not a national one | same |
 | 16,542 black spots identified on National Highways, 6,649 with permanent repairs | [Business Standard](https://www.business-standard.com/india-news/highway-black-spots-new-penalties-for-contractors-but-repairs-lag-126102300940_1.html), citing a March 2026 reply in Parliament |
 
 ## What is made up in the demo
@@ -86,6 +97,7 @@ Same 500 m and same 3 years as the official rule. **Flashing amber:** at least 2
 |---|---|
 | Places that flashed | 48 (24 km of the 123) |
 | Crashes after the light, at those places, that killed or badly hurt someone on foot or two wheels | 242, with 43 deaths. That is 41% of all of them on the road |
+| Serious walker and rider crashes at steady places afterwards | 131. Flashing places are hit at 3.2 times the road's average rate |
 | Official black spots by the same records | 62, with 226 such crashes afterwards |
 | Serious crashes at flashing places afterwards, if the same crashes fell at random | 72 on average, against 242 real; 0 of 100 rounds matched |
 | Black spots where amber came first | 33 of 62, a median of 251 days ahead. **Never use as proof:** scattered at random it is about 31, a median of 404 days ahead |
@@ -125,6 +137,10 @@ For the lights, the scatter test has not been run on British roads. For the cloc
 - The rule was designed on the Indian files, so the Indian numbers are not an unseen test. The British ones are.
 - It needs crashes to be recorded with a place. It cannot see a danger nobody has been hurt by yet.
 - Nobody has repaired a road because of Amber Spot yet. It is a working tool tested on past records, not a proven saver of lives.
+
+## The photo reader and the server
+- On 80 boards drawn by computer, it read all 40 clear ones and 36 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road.
+- The server's rules are tested in `test/server.test.mjs`. It has run on our own computer, with two browsers signed in as the two sides. It is not online yet.
 
 ## Never say
 "would have saved", "prevents", "predicts deaths", "first in the world", "AI-powered", "AI detects", "two nights in a row", "contractors must pay" without "model contract". Do not name a private person. Do not invent a user, a quote, a pilot or a partner.

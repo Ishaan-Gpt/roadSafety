@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Amber Spot: warns about a dangerous stretch of road before it becomes an official black spot.",
+  "description": "Checks that a road repair fits how people were hurt before anyone calls the place fixed.",
   "license": "MIT",
   "scripts": {
-    "start": "node scripts/serve.mjs",
+    "start": "node server/index.mjs",
+    "site": "node scripts/serve.mjs",
     "test": "node --test test/*.test.mjs",
     "bench": "node bench/run.mjs",
     "shuffle": "node bench/shuffle.mjs",

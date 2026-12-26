@@ -25,7 +25,7 @@ import { isExposed } from '../../engine/amber.js';
 const $ = (q) => document.querySelector(q), SPEED = ['week', 'month', 'quarter'], BUILTIN = { nh2: 'NH-2', nh9: 'NH-9' };
 const NOTE = {
   nh2: 'From Barwa-Adda in Jharkhand to Panagarh in West Bengal, 1,846 crashes were written down in three years. Press play and they arrive in the order they happened.',
-  nh9: 'Crashes on this road hardly repeat in the same places. 41 places flashed here and then saw 30 of its 185 serious walker and rider crashes, and only 3 turned steady. So the honest advice is to treat the whole corridor instead of single spots. The file also has nothing for 2016.',
+  nh9: 'Crashes on this road hardly come back to the same places. 41 places flashed here and later saw 30 of its 185 serious walker and rider crashes, but only 3 turned steady. So the honest advice is to repair the whole road instead of single spots. The file also has nothing for 2016.',
 };
 const app = {
   road: null, roadKey: 'nh2', t: null, spot: null, km: null, panel: 'road', workDone: null, own: false, roads: {}, register: null,
@@ -71,13 +71,13 @@ function roadPanel() {
   const long = road.km ? `${Math.round(road.km[1] - road.km[0])} km` : n.short;
   return { key: `road|${road.road}|${events.length}`, state: 'dark', sign: long, title: n.from ? `${n.from} to ${n.to}` : road.road, body: [
     h('ul.key#key', KEY.map(([cls, lead, rest]) => h('li', h(`i.${cls}`), h('p', h('b', lead), ` ${rest}`)))),
-    h('p#road-note', app.own ? `${plural(road.list.length, 'crash', 'crashes')} from ${date(road.start)} to ${date(road.end)}. The average is worked out from this road alone, so a short register gives a careful answer.` : NOTE[app.roadKey]),
-    h('section', h('h3', events.length ? 'Latest lights' : 'No lights yet'), events.length ? h('ul.feed#feed', events.slice(0, 40).map((e) => h('li', h('button', { type: 'button', 'data-spot': e.p.id, onclick: () => app.pick(e.p) }, h(`i.lamp.lamp--${e.steady ? 'steady' : 'flashing'}`), h('b', Number.isFinite(e.p.at.km) ? kmSign(e.p.at.km) : `No. ${e.p.id + 1}`), h('span', e.what), h('time', { datetime: isoDay(e.t) }, dateShort(e.t)))))) : h('p.small', 'The first one comes when two crashes on different days have involved people on foot or two wheels, one of them serious, and that is more than this road’s average.')),
+    h('p#road-note', app.own ? `${plural(road.list.length, 'crash', 'crashes')} from ${date(road.start)} to ${date(road.end)}. The average comes from this road alone, so with a short list the answer stays careful.` : NOTE[app.roadKey]),
+    h('section', h('h3', events.length ? 'Latest lights' : 'No lights yet'), events.length ? h('ul.feed#feed', events.slice(0, 40).map((e) => h('li', h('button', { type: 'button', 'data-spot': e.p.id, onclick: () => app.pick(e.p) }, h(`i.lamp.lamp--${e.steady ? 'steady' : 'flashing'}`), h('b', Number.isFinite(e.p.at.km) ? kmSign(e.p.at.km) : `No. ${e.p.id + 1}`), h('span', e.what), h('time', { datetime: isoDay(e.t) }, dateShort(e.t)))))) : h('p.small', 'The first one comes on when people walking or on two wheels have been in two crashes at one place on different days, one of them serious, and that is more than normal for this road.')),
     h('p.small.keys', 'Space plays and pauses, the arrow keys move a day at a time (a month with Shift), and the square brackets step from light to light.'),
-    h('p.small', road.km ? 'The land is only a painting. Distances along the road are to scale, and one dash with its gap makes 500 m.' : 'The land is only a painting. The places are where the register’s map positions put them.'),
+    h('p.small', road.km ? 'The land is only a painting. Distances along the road are to scale, and one dash with its gap makes 500 m.' : 'The land is only a painting. The places come from the map positions in your list.'),
   ] };
 }
-const KEY = [['lamp.lamp--flashing', 'Flashing', 'means go and look.'], ['lamp.lamp--steady', 'Steady', 'means spend money here.'], ['roundel', 'Black', 'is an official black spot.'], ['chalks', 'Chalk', 'is a crash that involved someone on foot or two wheels, and a cross is a death.']];
+const KEY = [['lamp.lamp--flashing', 'Flashing', 'means it may be dangerous, so go and look.'], ['lamp.lamp--steady', 'Steady', 'means check here first.'], ['roundel', 'Black', 'is an official black spot, a 500\u00a0m stretch the government lists as dangerous because of past crashes.'], ['chalks', 'White marks', 'are crashes with someone walking or on two wheels, and a cross means someone was killed.']];
 
 const PANELS = { road: roadPanel, place: () => placePanel(app), sheet: () => placePanel(app), work: () => workPanel(app), register: () => registerPanel(app), luck: () => luckPanel(app), check: () => checkPanel(app) };
 let view = null, last = 0, wait = 0;

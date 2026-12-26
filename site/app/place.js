@@ -17,7 +17,7 @@ export function asOf(road, spot, t) {
   return { ...spot, fixes: recommend([...spot.hits, ...later]), steady, black, lead: black && black > spot.lit ? Math.round((black - spot.lit) / DAY) : null, later, laterSerious: later.filter(isSerious), laterDeaths: later.reduce((n, r) => n + (r.deaths || 0), 0), meaning };
 }
 const words = (text) => text.replace(/\d{4}-\d{2}-\d{2}/g, (d) => date(Date.parse(d)));
-const crashLine = (r) => h('li.crash', { 'data-record': r.id }, icon(whoIcon(r), 24), h('div', h('p', h('b', date(r.date)), hour(r) ? `, ${hour(r)}` : ''), h('p.sub', `${cap(who(r))}${how(r) ? `, ${how(r)}` : ''}. ${cap(HARM[r.severity])}${r.deaths > 1 ? `s, ${r.deaths} people` : ''}.`), h('p.ref', [Number.isFinite(r.km) && `km ${kmSign(r.km)}`, r.id != null && `record ${r.id}`].filter(Boolean).join(', '))));
+const crashLine = (r) => h('li.crash', { 'data-record': r.id }, icon(whoIcon(r), 24), h('div', h('p', h('b', date(r.date)), hour(r) ? `, ${hour(r)}` : ''), h('p.sub', `${cap(who(r))}${how(r) ? `, ${how(r)}` : ''}. ${cap(HARM[r.severity])}${r.deaths > 1 ? `, ${r.deaths} people` : ''}.`), h('p.ref', [Number.isFinite(r.km) && `km ${kmSign(r.km)}`, r.id != null && `record ${r.id}`].filter(Boolean).join(', '))));
 
 /** Every crash here that involved someone on foot or two wheels, brushed on the stone as a tally. */
 function strokes(v) {
@@ -50,11 +50,11 @@ export function placePanel(app) {
   return {
     key: `${road.road}|${spot.id}|${v.later.length}|${state}|${v.black}`, state, sign: Number.isFinite(spot.at.km) ? kmSign(spot.at.km) : `No. ${spot.id + 1}`, title: `${cap(state)} amber since ${date(v.steady ? v.steady.t : v.lit)}`,
     body: [
-      !v.lead && strokes(v), h(`p.ahead${v.lead ? '.has-lead' : ''}#ahead`, ...official(road, v, t)), v.lead && strokes(v), strip(road, spot, v, t), h('p#summary', v.summary), h('p#meaning', words(v.meaning)), v.steady && gap(v.steady.at, spot.at) > 1 && Number.isFinite(v.steady.at.km) && h('p.small', `The steady count is taken over the 500 m around km ${kmSign(v.steady.at.km)}, a few steps from where the light first came on.`),
+      !v.lead && strokes(v), h(`p.ahead${v.lead ? '.has-lead' : ''}#ahead`, ...official(road, v, t)), v.lead && strokes(v), strip(road, spot, v, t), h('p#summary', v.summary), h('p#meaning', words(v.meaning)), v.steady && gap(v.steady.at, spot.at) > 1 && Number.isFinite(v.steady.at.km) && h('p.small', `The steady light looks at the 500 m around km ${kmSign(v.steady.at.km)}, a few steps from where the light first came on.`),
       h('div.acts', h('button.btn.btn--main#open-sheet', { type: 'button', 'data-action': 'sheet', onclick: () => app.go({ panel: 'sheet' }) }, 'Open the work sheet'), h('button.btn#open-work', { type: 'button', 'data-action': 'work', onclick: () => app.go({ panel: 'work' }) }, 'Did the work help?')),
-      h('section', h('h3', 'What the light saw'), h('ul.crashes#evidence', v.hits.map(crashLine))),
+      h('section', h('h3', 'Crashes that switched the light on'), h('ul.crashes#evidence', v.hits.map(crashLine))),
       h('section', h('h3', 'What happened here afterwards'), h('p#after', after), v.later.length > 0 && h('ul.crashes', v.later.slice(0, 4).map(crashLine)), v.later.length > 4 && h('details', h('summary', `The other ${num(v.later.length - 4)}`), h('ul.crashes', v.later.slice(4).map(crashLine)))),
-      h('section', h('h3', 'Work the evidence asks for'), h('ol.fixes#fixes', v.fixes.map((f) => h('li', { 'data-fix': f.id }, h('h4', f.title), h('p', f.what), h('dl', h('dt', 'Because'), h('dd', `${f.why}.`), h('dt', 'Standard'), h('dd', f.standard), h('dt', 'Effect'), f.effect ? h('dd', `${f.effect}.`, h('span.src', f.source)) : h('dd', 'No reliable figure exists for this one, so measure it here.')))))),
+      h('section', h('h3', 'Repairs that fit these crashes'), h('ol.fixes#fixes', v.fixes.map((f) => h('li', { 'data-fix': f.id }, h('h4', f.title), h('p', f.what), h('dl', h('dt', 'Because'), h('dd', `${f.why}.`), h('dt', 'Standard'), h('dd', f.standard), h('dt', 'Effect'), f.effect ? h('dd', `${f.effect}.`, h('span.src', f.source)) : h('dd', 'Nobody has a number we trust for this one, so measure it here.')))))),
       h('section', h('h3', 'Who can approve it'), h('ul.approve#approval', APPROVAL.map((a) => h('li', h('b', `Up to ${a.upTo}`), h('span', `${a.who}. ${cap(a.when)}.`))))),
     ],
   };
@@ -63,7 +63,7 @@ export function placePanel(app) {
 function unlit(app) {
   const { road, t, km } = app, place = km; let text = `Up to ${date(t)} there is no crash on record within 250 m of here.`, hits = [], more = null;
   let best = -1, d = 250.001; for (let i = 0; i < road.list.length && road.list[i].date <= t; i++) { const q = Math.abs(road.list[i].km - place) * 1000; if (q < d) { d = q; best = i; } }
-  if (best >= 0) { const j = judge(road, best, t); hits = j.hits.map((i) => road.list[i]); const next = road.spots.filter((p) => p.lit <= t && Math.abs(p.at.km - road.list[best].km) <= AMBER.stretch / 1000).sort((a, b) => Math.abs(a.at.km - place) - Math.abs(b.at.km - place))[0]; if (j.lit || next) { text = `This stretch overlaps the light at km ${kmSign((next || road.list[best]).at?.km ?? place)}, and one bad place is only ever counted once.`; more = next; } else text = `Not lit on ${date(t)}: ${j.reason}.`; }
+  if (best >= 0) { const j = judge(road, best, t); hits = j.hits.map((i) => road.list[i]); const next = road.spots.filter((p) => p.lit <= t && Math.abs(p.at.km - road.list[best].km) <= AMBER.stretch / 1000).sort((a, b) => Math.abs(a.at.km - place) - Math.abs(b.at.km - place))[0]; if (j.lit || next) { text = `This place is part of the light at km ${kmSign((next || road.list[best]).at?.km ?? place)}, because we count one bad place only once.`; more = next; } else text = `Not lit on ${date(t)}: ${j.reason}.`; }
   return { key: `${road.road}|u${place}|${text}|${hits.length}`, state: 'dark', sign: kmSign(place), title: 'No light here', body: [h('p.lede#unlit', text), more && h('div.acts', h('button.btn.btn--main', { type: 'button', onclick: () => app.pick(more) }, `Go to km ${kmSign(more.at.km)}`)), hits.length > 0 && h('section', h('h3', 'On record here, on foot or two wheels'), h('ul.crashes', hits.map(crashLine)))] };
 }
 
@@ -101,5 +101,5 @@ export function workPanel(app) {
   };
   input.addEventListener('input', judgeIt); queueMicrotask(judgeIt);
   return { key: `work|${road.road}|${spot.id}|${t}`, state: spot.steady && spot.steady.t <= t ? 'steady' : 'flashing', sign: Number.isFinite(spot.at.km) ? kmSign(spot.at.km) : `No. ${spot.id + 1}`, title: 'Did the work help?', back: true,
-    body: [h('p.lede', own ? 'Enter the day the work was finished, and the records that came after it will be weighed against what this stretch was heading for.' : 'No repair is on record here, so this is a what-if on old records: suppose work had finished on this day, and see how the check would have read.'), h('label.field', { for: 'work-date' }, said, input), out, h('p.small', 'A bad stretch usually has a quieter year next whatever anyone does. So the expected number is first pulled towards the ordinary stretches of this road, and only then compared with what was recorded.')] };
+    body: [h('p.lede', own ? 'Enter the day the work was finished. We compare the crashes after it with how many we would expect here without the work.' : 'We know of no repair here, so this is only a try on old records. Pick a day as if work had finished then, and see what the check would have said.'), h('label.field', { for: 'work-date' }, said, input), out, h('p.small', 'A bad place often has a quieter year next, even if nobody repairs it. So we first move the expected number closer to what is normal on this road, and only then compare.')] };
 }

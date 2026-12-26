@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amber Spot, the one-year clock</title>
-<meta name="description" content="When someone on foot or two wheels is badly hurt, a one-year clock starts at that place. Fixed is not accepted until the proof matches how people were hurt there.">
+<meta name="description" content="When someone walking or on two wheels is badly hurt, a one-year clock starts at that place. “Fixed” is not accepted until the proof fits how people were hurt there.">
 <meta name="theme-color" content="#14201c">
 <link rel="icon" href="site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site/css/base.css">
@@ -25,7 +25,7 @@
 </header>
 <main>
   <section class="queue board" aria-labelledby="queue-h">
-    <h2 id="queue-h">Check first</h2><p class="small" id="queue-n"></p>
+    <h2 id="queue-h">Go here first</h2><p class="small" id="queue-n"></p>
     <div class="reach" id="reach" role="group" aria-label="How near counts as the same place"></div>
     <ol id="queue"></ol>
   </section>
@@ -36,10 +36,11 @@
 <section class="file on-tar" aria-label="Case file">
   <div class="when"><button type="button" id="prev" aria-label="Previous crash at this place">‹</button><div><b id="today"></b><label class="small">Day shown <input type="date" id="date"></label></div><button type="button" id="next">Next crash here <span aria-hidden="true">›</span></button></div>
   <ol id="log"></ol>
-  <div class="chain"><p id="chain"></p><button type="button" id="save">Send case file</button><label class="as-btn">Open a case file<input type="file" id="open" accept=".json" class="sr"></label><button type="button" id="clear">Start again</button></div>
+  <div class="chain"><p id="chain"></p><button type="button" id="save">Send case file</button><label class="as-btn">Open a case file<input type="file" id="open" accept=".json" class="sr"></label><button type="button" id="clear">Start again</button><button type="button" id="office" hidden>Sign in</button></div>
 </section>
 <p class="label on-tar">Crashes are real records from 2015 to 2018. The contractor, the engineer and the demo photos are made up.</p>
 <div class="guide" id="guide" hidden><p id="guide-n"></p><p id="guide-say" aria-live="polite"></p><div><button type="button" id="guide-x">Stop</button><button type="button" class="btn btn--main" id="guide-go">Next</button></div></div>
+<dialog id="sign" aria-labelledby="sign-h"><form><h2 id="sign-h">Sign in</h2><p>Your key says if you are the contractor or the engineer. You can only write as yourself.</p><label for="key">Your key</label><input id="key" type="password" autocomplete="off" required><p id="sign-why" role="alert"></p><button class="btn btn--main" type="submit">Sign in</button></form></dialog>
 <dialog id="verdict" aria-labelledby="verdict-h"></dialog>
 <dialog id="lists" aria-labelledby="lists-h"></dialog>
 <script type="module" src="site/clock/main.js"></script>
