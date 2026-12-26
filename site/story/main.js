@@ -65,7 +65,7 @@ async function live() {
       const here = upTo(data.here, day, 0);
       put('g-count', road ? many(crashesBy[day], 'crash on the road', 'crashes on the road') : here ? many(here, 'crash', 'crashes') + ' at km 497.75' : 'No crash yet at km 497.75');
       if (road) put('g-more', `<b class="lit">${many(upTo(data.lights, day, 1), 'place lit', 'places lit')}</b><b class="blk">${many(upTo(data.black, day, 1), 'official black spot', 'official black spots')}</b>`);
-      else if (c > 2) put('g-more', `<b>${many(day - D.light, 'day', 'days')}</b> since our rule lit it`);
+      else if (c > 2) put('g-more', `<b>${many(day - D.light, 'day', 'days')}</b> since the clock first started`);
       $('g-more').classList.toggle('on', c > 3.02 && !(c > 4.8 && c < 5.2));
     }
     if (said.i !== i) {

@@ -1,105 +1,98 @@
 {
-  "title": "Amber Spot",
-  "event": "Road Safety Hackathon 2027",
-  "maxSeconds": 120,
-  "voice": "en-IN-PrabhatNeural",
-  "rate": "+14%",
-  "pitch": "-6Hz",
-  "key": 0,
-  "take": "app2",
-  "lead": 0.75,
-  "lines": [
-    {
-      "k": "open",
-      "chapter": "The stone",
-      "mood": "dawn",
-      "gap": 0.5,
-      "text": "Nobody looks twice at a kilometre stone, so nobody asked me about the spring when three riders came down beside me in six weeks."
-    },
-    {
-      "k": "rule",
-      "chapter": "The stone",
-      "mood": "count",
-      "gap": 1.6,
-      "text": "India's rule waits for five serious crashes before it calls a place a black spot, and by the time I had my five, three people had been killed here."
-    },
-    {
-      "k": "hook",
-      "chapter": "Amber Spot",
-      "mood": "light",
-      "gap": 0.4,
-      "text": "Give the same records to Amber Spot, a day at a time and never a day ahead, and my light comes on four hundred and two days before that rule was met."
-    },
-    {
-      "k": "dossier",
-      "chapter": "The evidence",
-      "mood": "work",
-      "gap": 0.4,
-      "text": "Open me up and you'll find the three crashes that did it, the work they call for, and one printed sheet for the officer who can approve it."
-    },
-    {
-      "k": "lights",
-      "chapter": "Two lights",
-      "mood": "work",
-      "gap": 0.4,
-      "text": "At first it only flashes, which means come and look, since a few crashes can be bad luck. By July it was steady, after a far stricter test, and that's where the money should go."
-    },
-    {
-      "k": "luck",
-      "chapter": "The luck test",
-      "mood": "luck",
-      "gap": 0.4,
-      "text": "Scatter the same crashes at random, and luck gives about one steady light. The real road has seventeen."
-    },
-    {
-      "k": "own",
-      "chapter": "Your road",
-      "mood": "work",
-      "gap": 0.4,
-      "text": "Drop in your own police register, and it tells you why it turned any row away."
-    },
-    {
-      "k": "check",
-      "chapter": "Proof",
-      "mood": "proof",
-      "gap": 0.4,
-      "text": "One button works our numbers out again in front of you: after the lights, two hundred and forty-two more serious crashes came to those places, where luck would give seventy-two."
-    },
-    {
-      "k": "again",
-      "chapter": "Proof",
-      "mood": "proof",
-      "gap": 0.4,
-      "text": "And where it flashed with a full year still on record, thirty-seven places in forty-two saw another serious crash within that year."
-    },
-    {
-      "k": "uk",
-      "chapter": "Proof",
-      "mood": "proof",
-      "gap": 0.4,
-      "text": "Then, on two hundred and ninety thousand British crashes it had never seen, it was first at seventy-three per cent of the black spots."
-    },
-    {
-      "k": "after",
-      "chapter": "Why it matters",
-      "mood": "count",
-      "gap": 0.6,
-      "text": "Back on my road, forty-three people were killed at those places, after the day each light would have come on."
-    },
-    {
-      "k": "limit",
-      "chapter": "Why it matters",
-      "mood": "count",
-      "gap": 0.4,
-      "text": "It can't help every road: on NH-9 the crashes hardly repeat, so the whole corridor needs work."
-    },
-    {
-      "k": "close",
-      "chapter": "Stop and look",
-      "mood": "dusk",
-      "gap": 2.85,
-      "text": "No road has been mended because of it yet. Give us one district's register and a hundred and eighty days, and let somebody do what I've waited for all these years, which is to stop, and look."
-    }
-  ],
-  "cues": []
+ "title": "Amber Spot",
+ "voice": "en-IN-PrabhatNeural",
+ "rate": "+13%",
+ "pitch": "-4Hz",
+ "lines": [
+  {
+   "k": "april",
+   "at": "world",
+   "gap": 0.9,
+   "text": "On the nineteenth of April, 2015, a rider was badly hurt beside this stone."
+  },
+  {
+   "k": "july",
+   "at": "world",
+   "gap": 0.7,
+   "text": "Ninety-one days later, at about nine at night, another rider was killed here."
+  },
+  {
+   "k": "road",
+   "at": "world",
+   "gap": 0.8,
+   "text": "On this highway, 394 of 584 serious walker and rider crashes came within a year of another, in the same place. Chance would give about 283."
+  },
+  {
+   "k": "clock",
+   "at": "app",
+   "gap": 0.5,
+   "text": "So Amber Spot starts a one-year clock that day. The police record starts it, and the contractor can't delete it."
+  },
+  {
+   "k": "order",
+   "at": "app",
+   "gap": 0.3,
+   "text": "It shows which place needs a visit first, and why."
+  },
+  {
+   "k": "blame",
+   "at": "app",
+   "gap": 0.3,
+   "text": "The contractor may write, rider's fault. That stays on file."
+  },
+  {
+   "k": "fixed",
+   "at": "app",
+   "gap": 0.4,
+   "text": "Then they send a photo of the new lights, and say it's fixed."
+  },
+  {
+   "k": "why",
+   "at": "app",
+   "gap": 4.6,
+   "text": "The rider was killed in the dark. A photo from ten past two in the afternoon can't show if you can see here at night."
+  },
+  {
+   "k": "night",
+   "at": "app",
+   "gap": 0.4,
+   "text": "So someone has to come back after dark. Now the proof fits, and it opens for the engineer, who has the last word."
+  },
+  {
+   "k": "year",
+   "at": "app",
+   "gap": 0.4,
+   "text": "Accepted, and the clock starts again. The repair has to last a year."
+  },
+  {
+   "k": "again",
+   "at": "app",
+   "gap": 0.6,
+   "text": "And if nothing had been done? The next crash on record comes in March 2016. A person on foot, killed. And rider's fault is still there to read."
+  },
+  {
+   "k": "steady",
+   "at": "world",
+   "gap": 0.7,
+   "text": "Where our steady light was on, another serious crash followed within a year, 68 times out of 69."
+  },
+  {
+   "k": "price",
+   "at": "world",
+   "gap": 0.4,
+   "text": "New highway contracts reportedly put a price on a repeat crash, when the road is at fault."
+  },
+  {
+   "k": "limit",
+   "at": "world",
+   "gap": 0.4,
+   "text": "No road has used this yet. Police lists miss crashes, and a photo's time can be faked, so an engineer always decides."
+  },
+  {
+   "k": "ask",
+   "at": "world",
+   "gap": 0.6,
+   "text": "Give us one contract, and one year. Someone will walk past this stone again tonight."
+  }
+ ]
 }

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amber Spot, an early light for a dangerous stretch of road</title>
-<meta name="description" content="Amber Spot reads the crash records a highway already keeps and lights up a dangerous stretch for walkers, cyclists and two-wheeler riders, often months before it meets India's official black-spot rule.">
+<title>Amber Spot: “fixed” needs proof</title>
+<meta name="description" content="When someone on foot or on two wheels is badly hurt on a highway, Amber Spot starts a one-year clock at that place. A repair is not accepted until the proof matches how people were hurt.">
 <meta name="theme-color" content="#14201c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Amber Spot">
-<meta property="og:description" content="Three riders came down at one kilometre stone in six weeks. Played back over the records, our light comes on there 402 days before India's official rule is met.">
+<meta property="og:description" content="A rider was killed at about nine at night. The repair photo was taken at 2:10 pm. Not accepted.">
 <meta property="og:image" content="site/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,63 +29,144 @@
 <script type="importmap">{ "imports": { "three": "./site/vendor/three/three.module.min.js" } }</script>
 </head>
 <body>
-<a class="skip" href="app.html">Skip to the tool</a>
+<a class="skip" href="clock.html">Skip to the clock</a>
 <canvas id="world" aria-hidden="true"></canvas>
 
 <main id="story">
   <section class="ch" id="amber-spot" data-still="1">
     <div class="say">
       <h1>Amber Spot</h1>
-      <p class="line">An early light for people on foot and on two wheels</p>
-      <p class="body">It reads the crash records a highway already keeps, and shows which stretch needs a visit first.</p>
+      <p class="line">“Fixed” needs proof</p>
+      <p class="body">When someone on foot or on two wheels is badly hurt, a one-year clock starts at that place. Nobody gets to call it fixed until the proof matches how people were hurt.</p>
     </div>
   </section>
   <section class="ch" id="three-riders" data-still="2">
     <div class="say">
       <h2>Three riders</h2>
       <p class="line">Kilometre 497.75 on National Highway 2</p>
-      <p class="body">Three people came down on their two-wheelers here in six weeks, and each became a line in a register.</p>
+      <p class="body">Riders came down here on 7 and 8 March 2015. A third was badly hurt in April. Each became a line in a register.</p>
     </div>
   </section>
-  <section class="ch" id="the-light" data-still="3">
+  <section class="ch" id="the-clock" data-still="3">
     <div class="say">
-      <h2>The light</h2>
-      <p class="line">19 April 2015, the day of the third crash</p>
-      <p class="body">Played back over the old records, our rule lights the stone that same day and asks someone to come and look.</p>
+      <h2>The clock</h2>
+      <p class="line">19 April 2015, a rider is badly hurt</p>
+      <p class="body">Played back over the old records, our one-year clock starts here that day. A crash record opens it, and nobody can close it by hand.</p>
     </div>
   </section>
-  <section class="ch" id="the-wait" data-still="4">
+  <section class="ch" id="91-days" data-still="4">
     <div class="say">
-      <h2>The wait</h2>
-      <p class="line">India’s rule waits for five serious crashes in one place</p>
-      <p class="body">A rider was killed here in July. The next March two people on foot were killed, on two nights in a row.</p>
+      <h2>91 days</h2>
+      <p class="line">19 July 2015, about nine at night</p>
+      <p class="body">That is how long until a rider is killed in the same half kilometre. The clock starts again, and from now on a repair has to be shown after dark.</p>
     </div>
   </section>
-  <section class="ch" id="402-days" data-still="5">
+  <section class="ch" id="again" data-still="5">
     <div class="say">
-      <h2>402 days</h2>
-      <p class="line">25 May 2016, when the official rule is met</p>
-      <p class="body">Played over the same records, our light comes on 402 days before the fifth serious crash makes this a black spot.</p>
+      <h2>Again</h2>
+      <p class="line">25 May 2016, the fifth serious crash</p>
+      <p class="body">Only now does it meet India’s black-spot rule. After that first April, the records never show a whole year here without another walker or rider badly hurt or killed.</p>
     </div>
   </section>
   <section class="ch" id="the-road" data-still="6">
     <div class="say">
       <h2>The road</h2>
       <p class="line">All 123 km of the same highway, from 2015 to 2017</p>
-      <p class="body">Played back day by day, Amber Spot lights 48 places. Another 242 serious crashes came to them afterwards. Luck alone would give 72.</p>
+      <p class="body">584 crashes killed or badly hurt a walker or rider. In 394 of them, it had already happened at that place within the year. Luck gives about 283.</p>
     </div>
   </section>
 <div class="wall" id="wall">
+  <section class="pf" id="refused">
+    <div class="gauge">
+      <p class="big">2:10 pm</p>
+      <p class="small">is when this repair photo was taken. The rider was killed at about nine at night.</p>
+    </div>
+    <p class="where" aria-hidden="true"><span>7</span><i></i><span>Refused</span></p>
+    <div class="say">
+      <h2>Refused</h2>
+      <p class="line">The contractor sends a photo and says it is fixed</p>
+      <p class="body">A sunny road shows nothing about the dark one where somebody died. So the claim goes back, with the reason. A photo taken after dark, of work that fits the crashes, goes on to the engineer.</p>
+    </div>
+    <div class="art claim">
+      <figure class="no">
+        <img src="site/clock/demo-day.jpg" alt="Demo picture of the road at kilometre 497.75 in bright daylight." loading="lazy">
+        <figcaption><b>Not accepted</b> Someone was killed here at about 9 pm. This photo was taken at 2:10 pm.</figcaption>
+      </figure>
+      <figure class="yes">
+        <img src="site/clock/demo-night.jpg" alt="Demo picture of the same road after dark, under new street lights." loading="lazy">
+        <figcaption><b>Sent to the engineer</b> Taken after dark, and the work fits the crashes.</figcaption>
+      </figure>
+      <p class="made">The crashes are real. The contractor and both photos are made up for this demo.</p>
+    </div>
+  </section>
+
+  <section class="pf steps" id="how-it-works">
+    <div class="stage">
+      <p class="where" aria-hidden="true"><span>8</span><i></i><span>Six steps</span></p>
+      <h2>Six steps</h2>
+      <ol>
+        <li class="on">
+          <p class="gauge big" aria-hidden="true">1 <small>of 6</small></p>
+          <div class="txt"><h3 class="line">A crash record starts the clock</h3><p class="body">It comes from the police list. The contractor cannot open a clock, change it or delete it.</p></div>
+          <picture><source media="(max-width: 900px)" srcset="site/story/app/clock-1-close.webp" width="760" height="1298"><img src="site/story/app/clock-1.webp" width="1296" height="1260" loading="lazy" alt="The clock at kilometre 497.75, started by a rider’s crash on 19 April 2015."></picture>
+        </li>
+        <li>
+          <p class="gauge big" aria-hidden="true">2 <small>of 6</small></p>
+          <div class="txt"><h3 class="line">The worst places come first</h3><p class="body">Every place with a running clock is put in order. Those whose crashes are hardest to blame on luck go to the top.</p></div>
+          <picture><source media="(max-width: 900px)" srcset="site/story/app/clock-2-close.webp" width="760" height="1298"><img src="site/story/app/clock-2.webp" width="1296" height="1260" loading="lazy" alt="The list of running clocks on NH-2, with steady places first."></picture>
+        </li>
+        <li>
+          <p class="gauge big" aria-hidden="true">3 <small>of 6</small></p>
+          <div class="txt"><h3 class="line">The contractor says what was wrong</h3><p class="body">“Rider’s fault” is allowed. It stays on file, with a date, and comes back if somebody is hurt there again.</p></div>
+          <picture><source media="(max-width: 900px)" srcset="site/story/app/clock-3-close.webp" width="760" height="1298"><img src="site/story/app/clock-3.webp" width="1296" height="1260" loading="lazy" alt="The contractor has written “rider’s fault”. The engineer sees it, and the clock keeps running."></picture>
+        </li>
+        <li>
+          <p class="gauge big" aria-hidden="true">4 <small>of 6</small></p>
+          <div class="txt"><h3 class="line">“Fixed” has to be shown</h3><p class="body">The tool reads the time inside the photo, the place, and whether the work answers how people were hurt.</p></div>
+          <picture><source media="(max-width: 900px)" srcset="site/story/app/clock-4-close.webp" width="760" height="1298"><img src="site/story/app/clock-4.webp" width="1296" height="1260" loading="lazy" alt="A claim refused because the photo was taken at 2:10 pm and the rider was killed after dark."></picture>
+        </li>
+        <li>
+          <p class="gauge big" aria-hidden="true">5 <small>of 6</small></p>
+          <div class="txt"><h3 class="line">An engineer decides</h3><p class="body">The tool can refuse a claim. It never accepts one by itself. The authority’s engineer does that, by name and date.</p></div>
+          <picture><source media="(max-width: 900px)" srcset="site/story/app/clock-5-close.webp" width="760" height="1298"><img src="site/story/app/clock-5.webp" width="1296" height="1260" loading="lazy" alt="The engineer has accepted the work. The place now has to go a year without a serious crash."></picture>
+        </li>
+        <li>
+          <p class="gauge big" aria-hidden="true">6 <small>of 6</small></p>
+          <div class="txt"><h3 class="line">Then a year has to pass</h3><p class="body">The clock restarts from the day the work was done. If somebody is badly hurt there again, both sides see the whole history.</p></div>
+          <picture><source media="(max-width: 900px)" srcset="site/story/app/clock-6-close.webp" width="760" height="1298"><img src="site/story/app/clock-6.webp" width="1296" height="1260" loading="lazy" alt="Someone was hurt here again. Both sides see that the contractor had written “rider’s fault” 233 days earlier."></picture>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pf" id="it-repeats">
+    <div class="gauge">
+      <p class="big">394 of 584</p>
+      <p class="small">serious crashes came to a place where somebody had been badly hurt within the year</p>
+    </div>
+    <p class="where" aria-hidden="true"><span>9</span><i></i><span>Proof</span></p>
+    <div class="say">
+      <h2>Proof</h2>
+      <p class="line">Is a year the right thing to watch? On NH-2 it is</p>
+      <p class="body">We scattered the same crashes at random two hundred times. Luck gave about 283, and never more than 309.</p>
+    </div>
+    <dl class="art rows">
+      <div><dt>68 of 69</dt><dd>times, a serious crash at a steady amber place was followed by another within the year. Where no light was on, it was 115 of 186.</dd></div>
+      <div><dt>94 of 107</dt><dd>places where the clock had to restart had somebody hurt after dark. A daylight photo could not show those were fixed.</dd></div>
+      <div><dt>242, not 72</dt><dd>serious crashes came to the lit places afterwards. Scatter the crashes and it is 72.</dd></div>
+    </dl>
+  </section>
+
   <section class="pf" id="is-it-luck">
     <div class="gauge">
       <p class="big">0.9</p>
       <p class="small">steady lights when it is only luck. The real road has 17.</p>
     </div>
-    <p class="where" aria-hidden="true"><span>7</span><i></i><span>Luck?</span></p>
+    <p class="where" aria-hidden="true"><span>10</span><i></i><span>Luck?</span></p>
     <div class="say">
       <h2>Luck?</h2>
-      <p class="line">We scattered the same crashes at random, a hundred times</p>
-      <p class="body">About 47 places still flashed, nearly as many as the 48 on the real road, which is why a flashing light only asks for a visit. The official rule would have named about 95. A steady light came on about once, so steady is where the money should go.</p>
+      <p class="line">Which clock first? The one luck cannot explain</p>
+      <p class="body">We scattered the same crashes a hundred times. About 47 places still flashed, so a flashing light only asks for a visit. A steady light came on about once, so those places go to the top of the list.</p>
     </div>
     <div class="art luck" id="luck">
       <div class="pair">
@@ -107,79 +188,45 @@
     </div>
   </section>
 
-  <section class="pf" id="it-holds">
-    <div class="gauge">
-      <p class="big">73%</p>
-      <p class="small">of black spots on British roads had our light first</p>
-    </div>
-    <p class="where" aria-hidden="true"><span>8</span><i></i><span>Proof</span></p>
-    <div class="say">
-      <h2>Proof</h2>
-      <p class="line">On roads the rule had never seen, it was first at 1,016 of 1,394</p>
-      <p class="body">Those are 2,90,255 crashes in Great Britain from 2021 to 2025, and we wrote down the pass marks before each run. The Indian highways helped us design the rule, so their numbers are no blind test.</p>
-    </div>
-    <dl class="art rows">
-      <div><dt>242, not 72</dt><dd>serious crashes came to the lit places on NH-2 afterwards. Scatter the same crashes at random and it is 72.</dd></div>
-      <div><dt>6 times</dt><dd>the road’s average is how often our 17 steady places on NH-2 were hit, against 3.8 times for official black spots.</dd></div>
-      <div><dt>37 of 42</dt><dd>flashing places on NH-2 with a full year on record saw another serious crash within that year.</dd></div>
-    </dl>
-  </section>
-
   <section class="pf" id="it-fails">
     <div class="gauge">
-      <p class="big">42.5%</p>
-      <p class="small">on rural British A roads, under the half we had asked for</p>
+      <p class="big">40 of 185</p>
+      <p class="small">on NH-9, Pune to Solapur. Luck alone reached 42.</p>
     </div>
-    <p class="where" aria-hidden="true"><span>9</span><i></i><span>Limits</span></p>
+    <p class="where" aria-hidden="true"><span>11</span><i></i><span>Limits</span></p>
     <div class="say">
       <h2>Limits</h2>
-      <p class="line">On NH-9, Pune to Solapur, it was hardly any use</p>
-      <p class="body">Crashes there hardly repeat in the same places. The 41 places that flashed went on to see 30 of the road’s 185 serious crashes, so a road like that needs care along its whole length.</p>
+      <p class="line">So on that road we have not shown that it works</p>
+      <p class="body">Crashes on NH-9 hardly come back to the same places. A road like that needs care along its whole length, and a clock at one spot says little.</p>
     </div>
     <dl class="art rows">
-      <div><dt>33 of 62</dt><dd>black spots on NH-2 had our light first, but luck gives about 31. That head start proves nothing.</dd></div>
-      <div><dt>No better</dt><dd>than a plain count of walker and rider crashes at finding the next crashes, and sometimes worse. The gain comes from counting the right people early, minor crashes included.</dd></div>
-      <div><dt>None yet</dt><dd>of these roads has been repaired because of Amber Spot. It is a working tool tested on past records.</dd></div>
+      <div><dt>It can be fooled</dt><dd>A police list can miss a crash, and the time in a photo can be forged. The case file shows if an entry was changed, but it lives in one browser. There is no server or login yet.</dd></div>
+      <div><dt>It can be luck</dt><dd>Many second crashes on a busy road are chance. The clock asks for a check and never says whose fault it was.</dd></div>
+      <div><dt>None yet</dt><dd>of these roads has used it. It is a working tool tested on past records.</dd></div>
     </dl>
   </section>
 
-  <section class="pf steps" id="tomorrow">
-    <div class="stage">
-      <p class="where" aria-hidden="true"><span>10</span><i></i><span>Tomorrow</span></p>
-      <h2>Tomorrow</h2>
-      <ol>
-        <li class="on">
-          <p class="gauge big" aria-hidden="true">1 <small>of 5</small></p>
-          <div class="txt"><h3 class="line">A district brings in its own register</h3><p class="body">The tool finds the columns by itself, reads what it can, and gives a reason for every row it had to leave out.</p></div>
-          <picture><source media="(max-width: 900px)" srcset="site/story/app/register-close.webp" width="760" height="1298"><img src="site/story/app/register.webp" width="1296" height="1260" loading="lazy" alt="Amber Spot after reading the sample register: 960 rows read, 954 usable, and the reasons six were left out."></picture>
-        </li>
-        <li>
-          <p class="gauge big" aria-hidden="true">2 <small>of 5</small></p>
-          <div class="txt"><h3 class="line">Somebody goes to look at the flashing places</h3><p class="body">They carry the date, hour and kilometre of every crash behind the light.</p></div>
-          <picture><source media="(max-width: 900px)" srcset="site/story/app/visit-close.webp" width="760" height="1298"><img src="site/story/app/visit.webp" width="1296" height="1260" loading="lazy" alt="Amber Spot showing kilometre 497.75 on 19 April 2015, flashing amber after three crashes, not yet an official black spot."></picture>
-        </li>
-        <li>
-          <p class="gauge big" aria-hidden="true">3 <small>of 5</small></p>
-          <div class="txt"><h3 class="line">The work sheet goes to the committee</h3><p class="body">It is drawn up for the District Road Safety Committee, with the evidence and the work that would suit the place.</p></div>
-          <picture><source media="(max-width: 900px)" srcset="site/story/app/sheet-close.webp" width="760" height="872"><img src="site/story/app/sheet.webp" width="1296" height="1260" loading="lazy" alt="The printed work sheet for kilometre 497.50 to 498.00: why this stretch, a table of three crashes, and the recommended work."></picture>
-        </li>
-        <li>
-          <p class="gauge big" aria-hidden="true">4 <small>of 5</small></p>
-          <div class="txt"><h3 class="line">The money can be approved nearby</h3><p class="body">An NHAI Project Director can already approve up to ₹10 lakh at an accident-prone spot the committee or the police chief recommends.</p></div>
-          <picture><source media="(max-width: 900px)" srcset="site/story/app/approve-close.webp" width="760" height="1298"><img src="site/story/app/approve.webp" width="1296" height="1260" loading="lazy" alt="Amber Spot listing who can approve the work: up to 10 lakh rupees by the NHAI Project Director, up to 25 lakh by the Regional Officer."></picture>
-        </li>
-        <li>
-          <p class="gauge big" aria-hidden="true">5 <small>of 5</small></p>
-          <div class="txt"><h3 class="line">Later, the register says if it helped</h3><p class="body">Give the tool the day the work was finished and it compares what followed with what was expected. When it cannot tell, it says so.</p></div>
-          <picture><source media="(max-width: 900px)" srcset="site/story/app/work-close.webp" width="760" height="1298"><img src="site/story/app/work.webp" width="1296" height="1260" loading="lazy" alt="Amber Spot asked whether work helped at kilometre 497.75, as a what-if on old records. Its answer is: cannot tell yet."></picture>
-        </li>
-      </ol>
+  <section class="pf" id="tomorrow">
+    <div class="gauge">
+      <p class="big">₹25 lakh</p>
+      <p class="small">for each death, reported as a contractor’s bill for a second crash caused by a fault in the road</p>
     </div>
+    <p class="where" aria-hidden="true"><span>12</span><i></i><span>Who pays</span></p>
+    <div class="say">
+      <h2>Who pays</h2>
+      <p class="line">The reason to open it on a Monday morning</p>
+      <p class="body">The road ministry’s new building contract is <a href="https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html">reported</a> to charge for a second crash within a year and 500 m. We have not read the contract. It was not in force on these old roads.</p>
+    </div>
+    <dl class="art rows">
+      <div><dt>One contract</dt><dd>with a contractor’s safety manager and the authority’s engineer, each on their own side of the clock.</dd></div>
+      <div><dt>One police list</dt><dd>for that road, brought in once a month. The tool runs in a browser, so the records stay on the computer.</dd></div>
+      <div><dt>One year</dt><dd>to count how many claims were refused, how many places were made good, and whether the clocks ran out.</dd></div>
+    </dl>
   </section>
 </div>
 
 <section class="film" id="film">
-  <p class="where" aria-hidden="true"><span>11</span><i></i><span>The film</span></p>
+  <p class="where" aria-hidden="true"><span>13</span><i></i><span>The film</span></p>
   <video id="reel" controls playsinline preload="none" poster="video/out/poster.jpg" aria-label="The Amber Spot film"><source src="video/out/amber-spot-demo.mp4" type="video/mp4"></video>
   <div class="say">
     <h2>The film</h2>
@@ -191,9 +238,9 @@
 <section class="ch end" id="go-and-look" data-still="7">
   <div class="say">
     <h2>Go and look</h2>
-    <p class="line">That is all a flashing light asks of anybody</p>
-    <p class="body">Three years of NH-2 are waiting in the tool. Pick a stretch, or bring a register of your own.</p>
-    <p class="body"><a class="main" href="app.html">Open the tool</a></p>
+    <p class="line">After dark, if that is when it happened</p>
+    <p class="body">Try to pass off the sunny photo yourself, or bring one of your own.</p>
+    <p class="body"><a class="main" href="clock.html">Open the clock</a> &nbsp; <a href="app.html">The map</a></p>
   </div>
 </section>
 </main>
@@ -202,6 +249,7 @@
   <div>
     <h2>Records</h2>
     <p>Indian highway crashes: Khanum, Garg and Faheem, <a href="https://doi.org/10.5281/zenodo.7773156">Data for Accident Severity Prediction Modelling for Indian Highways</a>, from the records of NHAI and IL&amp;FS Engineering, CC BY 4.0. Category codes from their paper, F1000Research 12:494.</p>
+    <p>Contract terms are as reported by <a href="https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html">Business Standard</a> and <a href="https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613">Rising Kashmir</a>. We have not read the contract.</p>
     <p>British crashes: Road Safety Data, Department for Transport, Great Britain, Open Government Licence v3.0.</p>
   </div>
   <div>
@@ -219,7 +267,7 @@
       <li><a href="site/vendor/three/LICENSE">three.js</a>, MIT licence</li>
     </ul>
   </div>
-  <p class="last">The bends of the road and the fields on this page are drawn by hand. The kilometres, the dates and the crashes are real. Made for the Road Safety Hackathon 2027, Theme 02, Protecting Two-Wheeler Riders and Pedestrians.</p>
+  <p class="last">The bends of the road and the fields on this page are drawn by hand. The kilometres, the dates and the crashes are real. The contractor, the engineer and the repair photos in the clock are made up for the demo. Made for the Road Safety Hackathon 2027, Theme 02, Protecting Two-Wheeler Riders and Pedestrians.</p>
 </footer>
 
 <div class="frame" id="frame" aria-hidden="true">
@@ -235,8 +283,8 @@
   </div>
   <p class="prompt" id="prompt">Scroll along the road<i></i></p>
 </div>
-<a class="quiet" id="quiet" href="app.html">Open the tool</a>
-<p class="acts" id="acts"><a class="main" href="app.html">Open the tool</a><a href="#film" id="to-film">Watch the film</a></p>
+<a class="quiet" id="quiet" href="clock.html">Open the clock</a>
+<p class="acts" id="acts"><a class="main" href="clock.html">Open the clock</a><a href="app.html">The map</a><a href="#film" id="to-film">Watch the film</a></p>
 
 <div class="load" id="load" aria-hidden="true">
   <p class="mark"><span>Amber</span> <span>Spot</span></p>

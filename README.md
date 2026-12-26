@@ -1,65 +1,77 @@
 # Amber Spot
 
-**India calls a stretch of highway a black spot after five serious crashes. Amber Spot can light it up after as few as two, when they involve people walking, cycling or on a two-wheeler and one was serious.**
+**"Fixed" needs proof. When someone walking, cycling or on a two-wheeler is badly hurt on a highway, Amber Spot starts a one-year clock at that place. It does not pass a claim of "fixed" until the proof matches how people were hurt there.**
 
 Road Safety Hackathon 2027, CoERS, IIT Madras · Theme 02, Protecting Two-Wheeler Riders and Pedestrians
 
-![Amber Spot running on NH-2](site/readme-app.png)
+![The clock refusing a daylight photo at a place where a rider was killed after dark](site/clock/shot.png)
+
+> A rider was killed near kilometre 497.75 of NH-2 at about 9 pm. The contractor sends a repair photo. **Not accepted: this photo was taken at 2:10 pm.**
+
+The road, the crashes, their dates and their hours are real. The contractor, the engineer, the site findings and the two repair photos are made up for the demo, and the tool says so on screen.
 
 ## For the jury
 
 | You want to see | Do this | Takes |
 |---|---|---|
-| The tool on a real highway | `npm start`, open http://localhost:4173/app.html and press play | 1 minute |
-| The place this is about | http://localhost:4173/app.html#road=nh2&date=2016-05-25&km=497.75 | 30 seconds |
-| Our numbers, recomputed in front of you | "Check our numbers" in the app, or `npm run bench` | 1 second |
-| What luck looks like | "Could this be luck?" in the app, or `npm run shuffle` | 20 seconds |
-| How it copes with a messy register | "Use your own register", then the sample file | 30 seconds |
+| The refusal, step by step | `npm start`, then open http://localhost:4173/clock.html?demo | 1 minute |
+| Every rule it checks a claim against | [engine/proof.js](engine/proof.js), about 100 lines | 2 minutes |
+| Our numbers, counted again | `node bench/clocks.mjs` | 5 seconds |
+| The map of the whole highway | http://localhost:4173/app.html, press play | 1 minute |
+| What luck looks like | "Could this be luck?" on the map, or `npm run shuffle` | 20 seconds |
 | Every test | `npm test` | 5 seconds |
-| What we promised before each unseen test, and what failed | [docs/protocol.md](docs/protocol.md) and its git history | 3 minutes |
+| Where it fails | [below](#where-it-fails) | 1 minute |
 
 ## Theme and problem
 
-A stretch of about 500 m of National Highway becomes an official black spot after five crashes with a death or grievous injury, or ten deaths, within three years. The wait is paid for by the people with nothing around them. In 2024 two-wheeler riders were 46.2% and pedestrians 20.6% of the 1,77,175 people killed on Indian roads.
+Two-wheeler riders were 46.2% and pedestrians 20.6% of the 1,77,175 people killed on Indian roads in 2024. Finding the dangerous places is not the main thing missing. By a March 2026 reply in Parliament, 16,542 black spots had been identified on National Highways and 6,649 had a permanent repair ([Business Standard](https://www.business-standard.com/india-news/highway-black-spots-new-penalties-for-contractors-but-repairs-lag-126102300940_1.html)).
 
-Kilometre 497.75 of NH-2 shows what the wait costs. Riders came down there on 7 March, 8 March and 19 April 2015. The official rule was met on 25 May 2016. In between, three people were killed on that same half kilometre.
-
-The rule also has a blind side. We took every crash on that highway, kept its date, and scattered the places at random. The official rule still named about 95 black spots, more than the 62 on the real road, because real crashes gather in fewer places. On a road this busy the rule can be met by chance, so meeting it does not by itself show that a place is unusual.
+After a crash, somebody says the place has been dealt with. We found no public tool that checks whether what was done has anything to do with how people were hurt. On NH-2 the same place keeps coming back: **394 of 584** crashes that killed or badly hurt a walker, cyclist or rider came within a year of an earlier one at the same place. Scatter those crashes at random and it is about 283, and never above 309 in 200 rounds.
 
 ## Solution overview
 
-Amber Spot reads the crash register an office already keeps and gives each stretch a light.
+A clock that only a crash record can start, and a check that can say no.
 
-- **Flashing amber: go and look.** At least two crashes on different days involved someone on foot or two wheels, one was serious, and it is more than this road's average. The bar rises as the road's own record grows: 15 of the 48 lights on NH-2 came on after two crashes, the rest after three to seven, and by the end of 2017 it took eight.
-- **Steady amber: spend money here.** The pattern still holds after allowing for every stretch on the road that could have looked bad by luck.
-- **Black: the official rule is met.** Shown for comparison.
+**Who uses it.** Two people who do not fully trust each other: the safety manager of the company that builds or runs the road, and the authority's engineer who has to sign.
 
-For each light it shows the crashes behind it, the repair those crashes call for with the Indian Roads Congress standard, and a sheet the District Road Safety Committee can sign. After the work, it checks whether the repair helped.
+**Why they would.** The road ministry's model building contract, revised in October 2026, is reported to charge the contractor when a second accident comes within a year and 500 m of a first and is traced to a fault in the project: ₹25 lakh per death and ₹10 lakh per grievous injury, then ₹50 lakh and ₹25 lakh for a third ([Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613)). **This is reported. We have not read the contract text.** It was not in force on the old roads we replay, and the workflow does not depend on it.
 
-**Who uses it:** the NHAI Project Director's office, a state road division or a District Road Safety Committee, about once a month.
+**Who pays.** The software runs in a browser and needs no server. The repair is paid for by whoever the contract already says.
 
 ## How it works
 
+1. **A crash record starts the clock.** It comes from the police list. The contractor cannot open, edit or delete a clock.
+2. **The worst places come first.** Places whose crashes are hardest to blame on luck go to the top of the list.
+3. **The contractor writes down what was wrong.** "Rider's fault" is allowed. It stays on file.
+4. **"Fixed" has to be shown.** The tool reads the time inside the photo and checks it, the place and the work against the crashes there.
+5. **An engineer decides.** The tool can refuse a claim. It never accepts one by itself.
+6. **A year has to pass.** The clock restarts from the day the work was finished. If somebody is badly hurt there again, both sides see the whole history.
+
+| A claim comes back when | Because |
+|---|---|
+| there is no photo, or its time is missing | saying so is not proof |
+| the photo is older than the last crash | it cannot show the repair |
+| the place is more than 250 m away | it is another place |
+| people were hurt after dark and the photo was taken in daylight | daylight cannot show what they could not see |
+| the work leaves a serious crash unanswered | the danger that hurt that person is still there |
+| the same photo was used before | one photo cannot prove two repairs |
+
 ```
-crash register (CSV) ─> engine/import.js ─> clean records, with a reason for every refused row
-                                │
-                                v
-        engine/amber.js   flashing: repeats + serious + above this road's average (Poisson, p < 0.05)
-                          steady:   p × number of stretches on the road < 0.05 (Bonferroni)
-        engine/blackspot.js  India's official rule, on the same records
-                                │
-                                v
-        engine/analyse.js  lights, days ahead, evidence ─> engine/fixes.js  repair, standard, known effect
-                                │                          engine/followup.js  did it work? (empirical Bayes)
-                                v
-              app.html, index.html, bench/ and test/ all call this same code
+police crash list (CSV) ─> engine/import.js ─> engine/clock.js   one-year clocks, strikes, possible double entries
+                                                    │   order from engine/amber.js (lights tested against luck)
+                                                    v
+contractor's claim: photo + place + work ─> engine/proof.js   reads the photo's own time (EXIF), says no and why
+                                                    │
+                                                    v
+                          the engineer accepts or rejects ─> engine/file.js   each entry carries the last one's fingerprint
+                                                    │
+                                                    v
+                                      a year without a serious crash, or the clock starts again
 ```
 
-- Same 500 m and same three years as the official rule, so the comparison is fair.
-- When it judges a day, it reads only records dated up to that day.
-- Minor crashes count. The official rule ignores them, and they come first.
-- "Did it help?" expects a bad stretch to have a quieter year anyway, and only says *fewer than expected* when the quiet is surprising. It cannot tell whether the work was the reason.
-- Plain JavaScript with no dependencies in the engine. It runs in the browser, so no crash record leaves the computer.
+**Which clock first** comes from the two lights we had already built and tested. *Flashing*: walker and rider crashes repeat, one was serious, and it is more than this road's average. *Steady*: it still holds after allowing for every stretch on the road that could have looked bad by luck. After a serious crash at a steady place, another followed within the year 68 of 69 times. Where there was no light it was 115 of 186.
+
+Plain JavaScript, no dependencies in the engine, and no crash record or photo leaves the computer.
 
 ## Setup and run
 
@@ -72,16 +84,16 @@ npm start
 npm test
 ```
 ```bash
-npm run bench
+node bench/clocks.mjs
 ```
 
-To repeat the British runs, download the two "last 5 years" files from [data.gov.uk Road Safety Data](https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-accidents-safety-data) and run:
+The story page is at http://localhost:4173, the clock at `/clock.html` and the map at `/app.html`. Open `/clock.html?as=contractor` and `/clock.html?as=engineer` in two tabs of one browser to see both sides at once.
+
+To repeat the British runs of the lights, download the two "last 5 years" files from [data.gov.uk Road Safety Data](https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-accidents-safety-data) and run:
 
 ```bash
 node scripts/prepare_uk.mjs collision.csv casualty.csv && node bench/run.mjs uk
 ```
-
-Add `urban` or `b` to the first command and use `uk-urban` or `uk-b` in the second for the other two sets.
 
 ## Data
 
@@ -94,46 +106,49 @@ The raw Indian file is in `data/raw`, the cleaned one in `data/nhai.json`, and `
 
 ## Results
 
-**NH-2, Barwa-Adda to Panagarh, 123 km, 2015 to 2017, 1,846 crashes**
+**Does a one-year clock make sense?** (`bench/clocks.mjs`)
+
+| | NH-2, 123 km, 2015 to 2017 | NH-9, 105 km |
+|---|---|---|
+| Crashes that killed or badly hurt a walker, cyclist or rider | 584 | 185 |
+| Within a year and 250 m of an earlier one | **394** | 40 |
+| The same, places scattered at random (200 rounds) | 283, highest 309 | 28.7, highest 42 |
+| Leaving out possible double entries | 390 of 580 | 40 of 185 |
+| Places where the clock had to restart | 107 | 36 |
+| Of those, somebody was hurt after dark | 94 | 27 |
+
+So on NH-2, a daylight photo would have been the wrong proof at 94 of the 107 places that mattered most.
+
+**Do the lights point at the right places?** NH-2, against the official rule on the same records:
 
 | | Flashing amber | Steady amber | Official rule |
 |---|---|---|---|
 | Places | 48 | 17 | 62 |
 | Places if the same crashes fell at random | 47 | 0.9 | 95 |
-| Serious crashes to walkers, cyclists and riders *after* the light | 242 | 131 | 226 |
+| Serious walker and rider crashes afterwards | 242 | 131 | 226 |
 | The same, against the road's average rate | 3.2 times | 6 times | 3.8 times |
 
-The number that luck cannot explain is **242**. Scatter the same crashes at random and the places that flash see 72 serious crashes afterwards, and none of 100 rounds came near 242. Those crashes included 43 deaths.
+Scatter the crashes and the flashing places see 72 serious crashes afterwards, not 242. None of 100 rounds came near.
 
-**Being first proves less than it seems.** Amber came first on 33 of the 62 black spots, a median of 251 days ahead. On roads scattered at random it still came first on about 31, a median of 404 days ahead, so on NH-2 the head start is no evidence that the light works. Kilometre 497.75 is a true story, and one place.
-
-**Roads the rule had never seen: Great Britain, 2,90,255 crashes.** The bar was written down and committed before each run.
-
-| Roads | Places that met India's rule | Amber first | Median days ahead |
-|---|---|---|---|
-| Rural A roads | 73 | 31 (42.5%) | 371 |
-| Urban A roads | 1,171 | 881 (75.2%) | 467 |
-| B roads | 150 | 104 (69.3%) | 527 |
-
-We have not run the scatter test on the British roads, so read "amber first" there with the same care.
+**Roads the lights had never seen:** 2,90,255 British crashes, with pass marks written down first. Our light came before India's rule at 1,016 of 1,394 places. We have not run the scatter test there, and on NH-2 being first turned out to be no better than luck, so we do not lean on it. Every pass and fail is in [docs/protocol.md](docs/protocol.md).
 
 ### Where it fails
 
-- **Pune to Solapur (NH-9).** Crashes there hardly come back to the same place. 41 stretches flashed and later saw only 30 of 185 serious crashes; 3 turned steady. A road like that needs work along its whole length. The file also has no 2016.
-- **British rural A roads.** Amber was first on 42.5% of black spots. We had asked for half.
-- **Steady lights in Britain.** 2.2 to 3.4 times the road's average, and on B roads no worse a place than an official black spot. We had asked for more, and published the miss.
-- **A flashing light can be luck.** That is what the 47 in the table says, and why it only asks for a visit.
-- **A steady light can be luck too, but rarely more than one.** The test allows for every stretch on the road, not for looking again after every crash. At least one steady light came on in 59 of 100 scattered roads, 0.9 on average, against 17 on the real one.
-- **22 of the 62 official black spots never got a light.** The bar rises with the road's average, and some of those spots hold few crashes with people on foot or two wheels.
-- **Simply waiting for two serious crashes of any kind** comes first at all 62 black spots, but it marks 136 places instead of 48.
-- **A plain count of walker and rider crashes** picks next year's places about as well as our list and sometimes better. Counting the right people early is what helps. The statistics say which lights to trust.
-- **Night, rain and rural roads.** Both Indian highways are rural National Highways. On NH-2 the lights covered 44% of the serious crashes after dark and 38% of those in daylight. In rain it was 12 of 30, too few to lean on, and the weather column is shaky anyway: these files tick "mist or fog" in May (`npm run conditions`).
-- The rule was designed on the Indian highways, so those numbers are not an unseen test. The British ones are.
-- It only knows crashes that were written down with a place. No road has been repaired because of it yet.
+- **NH-9 is not proven.** 40 repeats sit inside what luck gave there. Crashes hardly come back to the same place, and a road like that needs work along its whole length. Its file also has no 2016.
+- **A photo's time can be forged,** and a police list can miss a crash. The tool can compare the contractor's list with the police list and show what is missing. It cannot see a crash nobody wrote down.
+- **The case file lives in one browser.** If an entry is changed, removed or cut off, the tool shows it. There is no server and no login yet, so two offices cannot share one file, and the two sides of the demo are two views of the same browser.
+- **It checks proof, not workmanship.** Passing means the claim is worth an engineer's visit.
+- **Many second crashes on a busy road are luck.** Scatter them and about 283 still come. A clock asks for a check. It does not say whose fault it was.
+- **68 of 69 counts the same few places more than once,** and the lights were designed on this road.
+- **The records have oddities.** Two pedestrian deaths near km 497.75 (records 636 and 639) have the same hour, a day apart, and may be one crash typed twice. The clock shows such pairs and does not count the second as a strike.
+- **A flashing light can be luck,** as the 47 says. At least one steady light also came on in 59 of 100 scattered roads.
+- **A plain count of walker and rider crashes** picks next year's places about as well as our list, sometimes better. The statistics say which lights to trust.
+- **British runs we failed:** rural A roads (first at 42.5% where we had asked for half) and the steady light on B roads.
+- **Nobody has used it on a road yet,** and we have no repair records for these highways.
 
 ## Demo and pitch
 
-- Film, 2 minutes: [video/out/amber-spot-demo.mp4](video/out/amber-spot-demo.mp4)
+- Demo video, 2 minutes: [video/out/amber-spot-demo.mp4](video/out/amber-spot-demo.mp4)
 - Pitch deck: [deck/amber-spot-deck.pdf](deck/amber-spot-deck.pdf) · [PowerPoint](deck/amber-spot-deck.pptx)
 - Idea note: [docs/idea-note.md](docs/idea-note.md)
 - Every claim and its source: [docs/facts.md](docs/facts.md)
@@ -144,6 +159,6 @@ We have not run the scatter test on the British roads, so read "amber first" the
 |---|---|
 | TEAM MEMBER 1 | FILL IN BEFORE SUBMITTING |
 
-AI coding tools were used to write and test this project. The warn-early-and-prove-it idea grew out of our earlier project Telltale, which watches vehicle recalls. None of its code or data is used here.
+AI coding tools were used to write and test this project. The habit of checking every alarm against its evidence grew out of our earlier project Telltale, which watches vehicle recalls. None of its code or data is used here.
 
 MIT licence for the code. Data keeps its own licence, listed above.

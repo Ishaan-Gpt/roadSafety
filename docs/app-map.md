@@ -2,6 +2,19 @@ RECORDABLE: v2
 
 # App map: addresses and handles for recording `app.html`
 
+## clock.html
+The main tool. The crashes are real, the contractor, the engineer and the photos are made up.
+
+| Address | What opens |
+|---|---|
+| `clock.html` | the clock |
+| `clock.html?demo` | the walk through, from its first step |
+| `clock.html?as=contractor`, `clock.html?as=engineer` | one side each, live between two tabs of one browser |
+
+The eight steps of the walk through: 1 the clock starts, 2 it restarts and goes to the top of the list, 3 the contractor's finding, 4 the daylight photo is refused, 5 the photo taken after dark passes the checks, 6 the engineer accepts, 7 the contractor writes "rider's fault" elsewhere, 8 the next crash, with everything said before.
+
+Demo photos: `site/clock/demo-day.jpg` and `demo-night.jpg`. Picture for the deck and README: `site/clock/shot.png`.
+
 Start it with `npm start` (http://localhost:4173). Wait for `body[data-ready="true"]` before doing anything. It is composed for 1440x900 and 1920x1080; the phone layout begins below 1000 px.
 
 ## What is on screen

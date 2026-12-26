@@ -62,3 +62,14 @@ A strict reading of our own entry asked how often amber would come first if plac
 | NH-9, median days ahead | 196 | 605 |
 
 On NH-2 the head start is no evidence that the light works, so we stopped using it as a headline. What luck does not explain is what came next: 242 serious crashes at the flashing places against 72 when scattered. The rule itself has not changed.
+
+## Added on 26 December 2026: the one-year clock
+The product now rests on a different question: after a walker or rider is killed or badly hurt, how often does it happen again within a year and 250 m? This was counted after the records had been seen, so it is a description of these two roads and not an unseen test. `bench/clocks.mjs` scatters the same crashes at random 200 times for comparison.
+
+| | NH-2 | NH-9 |
+|---|---|---|
+| Serious walker and rider crashes | 584 | 185 |
+| Came within a year of an earlier one | 394 | 40 |
+| Scattered at random, mean and highest | 283, 309 | 28.7, 42 |
+
+**NH-2:** more than any scattered round. **NH-9: not shown.** 40 is inside the range luck gave. The rule for the lights is unchanged; they now decide which clock comes first.

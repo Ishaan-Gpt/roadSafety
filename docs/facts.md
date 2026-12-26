@@ -3,7 +3,9 @@
 Every sentence on the site, in the film, the deck, the README and the form comes from this page. If it is not here, it is not said.
 
 ## The product in one line
-Amber Spot reads the crash records a highway already keeps and lights up a dangerous stretch for walkers, cyclists and two-wheeler riders months before it meets India's official black-spot rule, with the evidence and a work sheet an engineer can act on.
+**"Fixed" needs proof.** When someone walking, cycling or on a two-wheeler is killed or badly hurt on a highway, Amber Spot starts a one-year clock at that place, and it does not pass a claim of "fixed" until the proof matches how people were hurt there. An engineer decides.
+
+What it says no to: a photo taken before the last crash, a photo taken in daylight when people were hurt after dark, work that does not answer how they were hurt, a place more than 250 m away, a photo already used, or no photo at all (`engine/proof.js`).
 
 **Theme 02, Protecting Two-Wheeler Riders and Pedestrians.** Road users: people walking, cycling or riding a two-wheeler along rural National Highways, above all where the highway runs through settlements.
 
@@ -17,7 +19,39 @@ Amber Spot reads the crash records a highway already keeps and lights up a dange
 | NHAI Project Directors can approve up to ₹10 lakh at an accident-prone spot recommended by the police chief or the District Road Safety Committee; the Regional Office ₹10 to 25 lakh | NHAI guidelines, 2023, as reported by The Statesman and PSU Connect |
 | So the permission and the money exist. What is missing is a list saying which places | our inference |
 
-## The rule
+## The one-year clock (`engine/clock.js`, `bench/clocks.mjs`, `bench/results-clocks.json`)
+A clock starts when a crash kills or badly hurts someone on foot, cycling or on a two-wheeler. Another within 250 m restarts it. A year without one lets it run out. Work the engineer accepts restarts it from the day the work was finished. Only crash records open a clock.
+
+| Claim | NH-2 | NH-9 |
+|---|---|---|
+| Crashes that killed or badly hurt a walker, cyclist or rider | 584 | 185 |
+| Came within a year and 250 m of an earlier one, on a later day | **394**, with 60 deaths | 40, with 6 deaths |
+| The same if places are scattered at random, 200 rounds | 283 on average, highest 309 | 28.7 on average, highest 42 |
+| Leaving out possible double entries | 390 of 580 | 40 of 185 |
+| After such a crash at a **steady** place, another within a year | 68 of 69 | 1 of 1 |
+| At a flashing place | 81 of 92 | 7 of 29 |
+| Where no light was on | 115 of 186 | 29 of 116 |
+| Clocks started | 209 | 145 |
+| Places where someone was badly hurt after dark, so an afternoon photo is refused | 148 | 70 |
+| Still open at the end | 126 | 35 |
+| Restarted at least once | 107 | 36 |
+| Of those, places where someone was hurt after dark, so a daylight photo is not enough | 94 | 27 |
+
+**Not proven on NH-9:** 40 sits inside what luck gave (up to 42). Say so wherever 394 is said at length.
+The 68 of 69 counts the same few places more than once, and the light was designed on this road. It is a reason to visit steady places first, not a forecast.
+
+## Why somebody would use it: the reported contract terms
+**Reported, contract text not read by us.** Always say "reported". Never say anybody on NH-2 or NH-9 owed this: those roads were built before it.
+
+| Claim | Source |
+|---|---|
+| The road ministry's model contract for building highways, revised in October 2026: when a second accident comes within a year and 500 m of a first and is traced to a defect in the project, the contractor is reported to be liable for ₹25 lakh per death and ₹10 lakh per grievous injury; for a third, ₹50 lakh and ₹25 lakh | [Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613) |
+| 16,542 black spots identified on National Highways, 6,649 with permanent repairs | [Business Standard](https://www.business-standard.com/india-news/highway-black-spots-new-penalties-for-contractors-but-repairs-lag-126102300940_1.html), citing a March 2026 reply in Parliament |
+
+## What is made up in the demo
+The contractor's demo list leaves out 6 of 314 crashes, and the comparison with the police list finds all 6. The contractor, the authority's engineer, the site findings, the contractor's crash list and both repair photos. The photos are drawings that carry real camera time stamps (2:10 pm, and after dark). **The road, the crashes, their dates and hours are real.** We have no repair records for these roads, so never suggest that nobody acted.
+
+## The rule for the lights
 Same 500 m and same 3 years as the official rule. **Flashing amber:** at least 2 crashes on different days that involved someone on foot, cycling or on a two-wheeler, at least 1 serious, and more than this road's own average (under 5% chance). The bar rises as the road's record grows: 15 of the 48 NH-2 lights came on after two crashes, and by the end of 2017 it took eight. Say "as few as two". It means go and look. **Steady amber:** still holds after multiplying the chance by every stretch on the road. It means spend money here. Only records dated up to that day are ever read. Minor crashes count; the official rule ignores them.
 
 ## Results on NH-2, Barwa-Adda to Panagarh, 123 km, 2015 to 2017, 1,846 crashes (`bench/results-india.json`)
@@ -35,7 +69,9 @@ Same 500 m and same 3 years as the official rule. **Flashing amber:** at least 2
 | Scatter the same crashes at random: official black spots | about 95, against 62 real. On a road this busy the rule can be met by chance. The real spots are still worse than average (3.8 times), so never say the rule cannot tell |
 
 ## The story of kilometre 497.75
-Three riders came down there in six weeks: 7 March, 8 March and 19 April 2015. Amber flashed on 19 April 2015. It went steady on 19 July 2015, the day a rider was killed. Two pedestrians were killed there on consecutive nights, 13 and 14 March 2016. The official rule was met on 25 May 2016, 402 days after the light. Three people died in between, and five by the end of 2017. (Records 86, 88, 151, 291, 636, 639, 735, 1783, 1850.)
+Three riders came down there in six weeks: 7 March, 8 March and 19 April 2015. Amber flashed on 19 April 2015. The April rider was badly hurt, so that is the day the clock starts. It went steady on 19 July 2015, the day a rider was killed there at about 9 pm, 91 days later. The records then hold a pedestrian's death on 13 March 2016 and another on 14 March (records 636 and 639). The official rule was met on 25 May 2016. From April 2015 to the end of 2017 the place never went a year without another walker or rider being killed or badly hurt.
+**Do not say "two nights in a row" or count both March deaths:** records 636 and 639 have the same hour, a day apart, 200 m from each other, and records 637 and 640 repeat the same way that night. They may be one crash typed twice. The clock flags them and counts one strike.
+402 days between light and official rule is true, but it is one place and must not lead. (Records 86, 88, 151, 291, 636, 639, 735, 1783, 1850.)
 Kilometre 492.05: flashed 8 March 2015; in 2016 and 2017 pedestrian after pedestrian was hit in the same 500 m; 24 more crashes, 19 serious, 2 deaths.
 
 ## Results on roads the rule had never seen: Great Britain 2021 to 2025, 2,90,255 crashes
@@ -49,6 +85,10 @@ Kilometre 492.05: flashed 8 March 2015; in 2016 and 2017 pedestrian after pedest
 The scatter test has not been run on British roads. Marks were written down and committed before each run (`docs/protocol.md`). Every pass and every fail is on that page.
 
 ## Where it fails, said plainly
+- **A police list can miss a crash, and a photo's time can be forged.** The clock compares a contractor's list with the police list and shows what is missing, and it keeps a file that cannot be quietly changed. It cannot see a crash nobody wrote down.
+- **The case file is a hash chain in one browser.** A change, a removal or a cut is detected. There is no server and no login yet.
+- **It checks proof, not workmanship.** Passing means the claim is worth an engineer's visit. The engineer decides.
+- **On a busy road many second crashes come by luck.** Scattered, 283 of 584 still would. A clock asks for a check. It does not say whose fault it was.
 - **NH-9 Pune to Solapur:** crashes there hardly repeat in the same places. 41 places flashed, then saw 30 of 185 serious crashes. Only 3 turned steady. On such a road, treat the whole corridor, not spots. 2016 is also missing from that file.
 - **British rural A roads:** first on 42.5% of black spots, under the half we asked for.
 - **British steady lights:** 2.2 to 3.4 times the road's average, and on B roads no better per place than an official black spot.
@@ -60,7 +100,7 @@ The scatter test has not been run on British roads. Marks were written down and 
 - Nobody has repaired a road because of Amber Spot yet. It is a working tool tested on past records, not a proven saver of lives.
 
 ## Never say
-"would have saved", "prevents", "predicts deaths", "first in the world", "AI-powered", "AI detects". Do not name a private person. Do not invent a user, a quote, a pilot or a partner.
+"would have saved", "prevents", "predicts deaths", "first in the world", "AI-powered", "AI detects", "two nights in a row", "contractors must pay" without "reported". Do not name a private person. Do not invent a user, a quote, a pilot or a partner.
 
 ## Credits
 - NHAI and IL&FS Engineering crash records: Khanum, Garg, Faheem, "Data for Accident Severity Prediction Modelling for Indian Highways", Zenodo 7773156, CC BY 4.0. Category codes from the paper F1000Research 12:494.

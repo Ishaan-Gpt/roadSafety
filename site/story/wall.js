@@ -76,9 +76,9 @@ export function arrive() {
   for (const box of document.querySelectorAll('.pf:not(.steps)')) [...box.querySelectorAll('.gauge, h2, .line, .body, .pair, .rows > div')].forEach((e, i) => { e.classList.add('soon'); e.style.setProperty('--w', `${Math.min(0.5, (i % 5) * 0.08)}s`); see.observe(e); });
 }
 
-// ---- tomorrow: one step at a time while the wall stands still, and the colour of the link in the corner
+// ---- six steps: one step at a time while the wall stands still, and the colour of the link in the corner
 export function steps() {
-  const box = $('tomorrow'), li = [...box.querySelectorAll('li')], q = $('quiet');
+  const box = $('how-it-works'), li = [...box.querySelectorAll('li')], q = $('quiet');
   let was = -1;
   const look = () => {
     const r = box.getBoundingClientRect(), n = Math.min(li.length - 1, Math.max(0, Math.floor((-r.top / (r.height - innerHeight)) * li.length)));
