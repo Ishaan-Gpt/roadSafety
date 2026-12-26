@@ -1,14 +1,17 @@
 #!/bin/bash
+# Builds AmberSpot.apk with Google's command-line tools, no Gradle. Needs a JDK (17 or newer), build-tools 35 and platform 35.
+# ANDROID_BT=.../build-tools/35.0.0 ANDROID_JAR=.../platforms/android-35/android.jar ./build.sh
+# The signing key is made on first use outside the repository (KEYSTORE). Keep it: an update must be signed with the same key.
 set -e
-export JAVA_HOME=$HOME/workspace/tools/jdk ANDROID_HOME=$HOME/workspace/tools/android-sdk PATH=$HOME/workspace/tools/jdk/bin:$PATH
-BT=$ANDROID_HOME/build-tools/34.0.0; JAR=$ANDROID_HOME/platforms/android-34/android.jar
-cd "$(dirname "$0")"; rm -rf build; mkdir -p build/classes build/dex
-$BT/aapt2 link -o build/unsigned.apk -I $JAR --manifest app/src/main/AndroidManifest.xml --java build/gen app/src/main/res/values/*.xml 2>/dev/null || $BT/aapt2 link -o build/unsigned.apk -I $JAR --manifest app/src/main/AndroidManifest.xml
-$JAVA_HOME/bin/javac -source 17 -target 17 -cp $JAR -d build/classes app/src/main/java/com/amberspot/app/MainActivity.java
-$BT/d8 --lib $JAR --output build/dex build/classes/com/amberspot/app/*.class
-cd build/dex && zip -q ../unsigned.apk classes.dex && cd ../..
-$BT/zipalign -f 4 build/unsigned.apk build/aligned.apk
-[ -f build/debug.keystore ] || $JAVA_HOME/bin/keytool -genkeypair -keystore build/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Amber Spot,O=CodeKrafters,C=IN"
-$BT/apksigner sign --ks build/debug.keystore --ks-pass pass:android --key-pass pass:android --out AmberSpot.apk build/aligned.apk
-$BT/apksigner verify --verbose AmberSpot.apk
-cp AmberSpot.apk ../AmberSpot.apk; ls -lh AmberSpot.apk ../AmberSpot.apk
+cd "$(dirname "$0")"; ROOT=$(cd .. && pwd); BT=${ANDROID_BT:?}; JAR=${ANDROID_JAR:?}; KEYSTORE=${KEYSTORE:-$HOME/.amber-spot/app.keystore}; OUT=${OUT:-$(mktemp -d)}
+rm -rf "$OUT/work"; mkdir -p "$OUT/work/assets/site" "$OUT/work/classes" "$OUT/work/dex"; A=$OUT/work/assets/site
+for f in camera.html dashboard.html clock.html pipeline.html index.html app.html phone.html manifest.webmanifest sw.js engine agents data site; do cp -r "$ROOT/$f" "$A/"; done; rm -f "$A/site/readme-app.png" "$A/site/og.jpg" "$A/site/clock/shot.png"; rm -rf "$A/data/local"
+"$BT/aapt2" compile --dir app/src/main/res -o "$OUT/work/res.zip"
+"$BT/aapt2" link -o "$OUT/work/unsigned.apk" -I "$JAR" --manifest app/src/main/AndroidManifest.xml -A "$OUT/work/assets" "$OUT/work/res.zip"
+javac -nowarn --release 17 -cp "$JAR" -d "$OUT/work/classes" app/src/main/java/com/amberspot/app/MainActivity.java
+"$BT/d8" --release --min-api 29 --lib "$JAR" --output "$OUT/work/dex" "$OUT"/work/classes/com/amberspot/app/*.class
+(cd "$OUT/work/dex" && zip -q ../unsigned.apk classes.dex)
+"$BT/zipalign" -f 4 "$OUT/work/unsigned.apk" "$OUT/work/aligned.apk"
+if [ ! -f "$KEYSTORE" ]; then mkdir -p "$(dirname "$KEYSTORE")"; keytool -genkeypair -keystore "$KEYSTORE" -storepass amberspot -keypass amberspot -alias app -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Amber Spot"; fi
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:amberspot --ks-key-alias app --out "$OUT/AmberSpot.apk" "$OUT/work/aligned.apk"
+"$BT/apksigner" verify --verbose "$OUT/AmberSpot.apk" | head -5; ls -lh "$OUT/AmberSpot.apk"
