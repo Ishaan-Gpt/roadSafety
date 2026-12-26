@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proof camera, Amber Spot</title>
+<meta name="description" content="A camera that notes the time, the place and the light, and seals the photo. If anybody changes one dot, it shows.">
+<meta name="theme-color" content="#121815">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/camera/camera.css">
+</head>
+<body>
+<header id="top"><a class="brand" href="index.html"><img src="site/favicon.svg" alt="" width="24" height="24">Amber Spot</a><nav aria-label="Main"><a href="dashboard.html">Dashboard</a><a href="clock.html">The clock</a></nav></header>
+<main>
+  <section id="phone" aria-label="The proof camera">
+    <canvas id="view" width="960" height="1280" aria-label="What the camera sees"></canvas>
+    <video id="video" playsinline muted hidden></video>
+    <div id="gate"><h2>Proof camera</h2><p>You cannot pick an old photo here. The camera takes it, notes the time and the place, and seals it.</p><button type="button" class="main" id="real">Use my camera</button><button type="button" id="demo">Try it with a demo picture</button></div>
+    <div id="live" hidden><label id="code">Code for this place<input id="want" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></label><dl id="facts"></dl><button type="button" id="shoot" aria-label="Take the photo"></button></div>
+    <div id="done" hidden><h2 id="done-title" aria-live="polite">Sealing</h2><ul id="seen"></ul><div class="row"><button type="button" class="main" id="send">Send to the engineer</button><button type="button" id="again">Take again</button></div></div>
+    <p id="sorry" role="alert" hidden></p>
+  </section>
+  <section id="desk" aria-label="Check a photo">
+    <h1>A changed photo shows</h1>
+    <p class="sub">The app takes the repair photo itself and seals it with the time, the place and the light. On this side, the engineer can check that nobody touched it.</p>
+    <div id="check"></div>
+    <p class="row"><label class="file"><input type="file" id="file" accept="image/jpeg">Open a photo</label></p>
+    <p class="small">A seal makes a fake much harder, but not impossible: somebody could still point the camera at a printed picture. That is why a person decides. It has not been tried on a real road yet.</p>
+  </section>
+</main>
+<script type="module" src="site/camera/main.js"></script>
+</body>
+</html>
