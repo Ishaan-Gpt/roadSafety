@@ -256,4 +256,95 @@ Nobody can promise a win. A strict AI judge gave the old version 64/90 (video no
 - **NH-9 failure.** Pattern not proven there. Mitigation: state it first; investigate corridor differences.
 - **EXIF faking.** Time/GPS editable. Mitigation: in-app camera only, server timestamp, random in-frame code.
 - **No photo-content check.** Metadata only. Mitigation: AI vision present/absent/uncertain, human decides.
-- **No login/server.** One browser, entries editable
+- **No login/server.** One browser, entries editable in principle. Mitigation: accounts, locked entries, hash chain already present.
+- **Police data gaps.** Missed crashes, no clock. Mitigation: list comparison, multiple sources (iRAD/eDAR).
+- **Arbitrary thresholds.** Why 250 m / 365 days? Answer: 365 mirrors reported contract window; 250 m is stricter than its 500 m.
+- **No real user.** Projected impact only. Mitigation: engineer quote now, pilot letter before finals.
+- **Attribution.** Rider fault vs road fault undecided by app. Answer: app records and resurfaces; humans/contract decide fault.
+- **Old data (2015–17).** Mitigation: one recent corridor dataset, even small.
+
+## 19. Roadmap to 100/100
+
+### Tonight — before 11:59 pm IST
+
+- Verify the contract clause. Download the ministry's model contract, find the repeat-crash clause, quote exact words with page reference. Converts the biggest loophole into the strongest proof.
+- One engineer quote. Ask a highway/toll safety engineer: "Would you want repair claims checked this way before you sign?" One real reply is ground validation.
+- Anti-fake answer ready: in-app camera only, no gallery uploads, server timestamp, random code in frame.
+- Threshold justification on one slide: 365 days = reported contract window; 250 m stricter than 500 m.
+- Demo polish: eight-step walkthrough, one story (km 497.75), afternoon-photo rejection as the climax, rehearsed to time.
+- Break-test the app and fix the first confusing thing a teammate finds.
+
+### Before finals — if shortlisted
+
+- Blind test the warning rule on corridors not used in design; publish results including failures.
+- Login + server with contractor/engineer accounts and locked entries.
+- AI vision layer: present/absent/uncertain check of lights/markings in the photo; uncertain goes to a person; AI never approves.
+- Recent data: one 2024–26 corridor, even small.
+- Pilot letter: one toll operator/contractor agrees to a one-year trial (Section 16).
+- Public clock map + counters: every amber place visible with days waiting; penalties avoided and repeat crashes prevented, updated per verified repair.
+- iRAD/eDAR integration + API so states and authorities plug in — platform, not project.
+
+Realistic scoring path: 81 now → 88–90 with tonight's fixes → 93–100 only with pilot commitment and blind-test evidence. Full marks are earned by proof, not promised by pitch.
+
+## 20. Demo script outline (2 minutes)
+
+| Time | Show | Say |
+|---|---|---|
+| 0:00–0:20 | Clock page, km 497.75 case | "A rider was killed here at 9 pm. A one-year clock started. Nobody can say 'fixed' until the proof matches how he was hurt." |
+| 0:20–0:45 | Problem numbers | "1,77,175 deaths in 2024; riders and pedestrians are two in three. On NH-2, 394 of 584 serious crashes repeated at the same places — far above chance." |
+| 0:45–1:20 | Afternoon photo submitted → rejected | "The contractor sends an afternoon photo of new lights. Amber Spot refuses it: people here were hurt after dark. Proof must match the crash." |
+| 1:20–1:45 | After-dark proof → engineer sign-off; clock restarts | "Correct proof passes to the engineer — software never signs. The repair must now hold for a year. A repeat crash reopens the case by itself." |
+| 1:45–2:00 | Waiting places + honest limits | "Reported contract penalties give the contractor money at risk. Our limits are stated openly — NH-9 is not proven. Black spots tell you where people died. Amber Spot makes sure they don't die there again." |
+
+## 21. Q&A — ready answers
+
+**"Officials already know black spots. What's new?"**
+Knowing where is solved in aggregate — 16,542 listed, 6,649 permanently repaired per Parliament, March 2026. Amber Spot verifies the fix, against the crash pattern, inside a one-year accountable clock. None of the ~130 related projects we reviewed asks whether claimed repair matches how people were hurt.
+
+**"Who will actually use this?"**
+The contractor, whose money is reportedly at risk on repeat crashes, and the engineer who must sign. No public behaviour change required.
+
+**"Are the penalties real?"**
+They are reported in press coverage of the October 2026 model contract; we say "reported" because we have not read the contract. They apply only where a crash is traced to road-project fault. (Update this answer the moment the clause is verified.)
+
+**"Your rule was tested on its own road."**
+Correct — NH-2 results are not a blind test, and NH-9 did not prove the pattern. We state both openly; blind corridor testing is the first finals task.
+
+**"Photos can be faked."**
+EXIF can be edited; current checks raise cheating cost and catch reuse/wrong-place/wrong-time. Roadmap: in-app camera, server time, random in-frame code, AI vision assist, human decision.
+
+**"Why 250 m and 365 days?"**
+365 days mirrors the reported contract penalty window. 250 m is stricter than the reported 500 m window, so proof must be closer than the trigger.
+
+**"What if the crash was the rider's fault?"**
+Recorded, dated, and resurfaced at any repeat. Amber Spot does not decide fault; it prevents the claim from disappearing.
+
+**"Data is old / police data is incomplete."**
+NH-2 data is 2015–17 and police lists miss crashes — stated weaknesses. Trial design starts clocks from the live police list and compares contractor vs police lists; recent-corridor data is on the roadmap.
+
+**"How does it scale?"**
+Per-contract deployment, same clock/proof rules; iRAD/eDAR integration and API for authorities; public clock map for accountability.
+
+**"Commitment beyond the hackathon?"**
+One-contract one-year trial measuring wait time, refused claims and repeat serious crashes — with pilot outreach already the top post-submission task.
+
+## 22. Tonight's checklist
+
+- [ ] Verify model-contract repeat-crash clause; quote exact words or keep "reported" everywhere.
+- [ ] Get one highway/toll safety engineer reply to: "Would you want repair claims checked this way before you sign?"
+- [ ] Break-test the app; fix first confusion.
+- [ ] Rehearse 2-minute demo to time; keep working prototype open as backup.
+- [ ] Confirm submission set: idea doc, deck, demo video, repo/app link; confirm who submits before 11:59 pm IST.
+
+## Appendix: sources and honesty notes
+
+- Road deaths and shares: road ministry figures for 2024 (1,77,175 deaths; two-wheeler 46.2%; pedestrians 20.6%).
+- Black spots: Parliament, March 2026 (16,542 on National Highways; permanent repairs 6,649).
+- Contract penalties: press coverage of the ministry's October 2026 model highway contract (Business Standard, Rising Kashmir) — **reported**, contract not read.
+- Crash analysis: published NH-2 records (1,846; Barwa-Adda–Panagarh, 2015–2017) and NH-9 records; 2,90,255 British crashes used for the earlier warning rule.
+- Demo crash (NH-2 km 497.75, 19 July 2015, ~9 pm) is real; contractor/photo entries are illustrative.
+- Score estimate is the team's own; a strict AI judge scored the earlier version 64/90 excluding video.
+
+---
+
+*"Black spots tell you where people died. Amber Spot makes sure they don't die there again."*
