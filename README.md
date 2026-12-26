@@ -16,7 +16,7 @@ The road, the crashes, their dates and their hours are real. The contractor, the
 - **The crash starts the clock.** Police crash record opens it; contractor cannot open, edit or delete it.
 - **Built on repeat-crash evidence.** On NH-2, 394 of 584 serious walker/cyclist/rider crashes came within a year of an earlier crash at same place, vs about 283 if scattered evenly along the road, and about 347 if scattered only where other crashes happened.
 - **The engineer decides.** Tool only refuses inadequate proof; it never certifies safety by itself.
-- **An old photo cannot pass.** The proof photo must show a four-letter code drawn from a random number when the site visit is written down. The engineer reads it off the board.
+- **An old photo is caught.** Its own time has to be later than the site visit, and it must show a four-letter code drawn from a random number when the site visit is written down. The engineer reads it off the board.
 - **Two offices, one file.** The case file travels between computers. If an entry differs from the copy the other side already holds, or a photo was swapped, it is turned away.
 - **No server, less exposure.** Runs in browser; crash records and photos leave the computer only when you send the case file.
 
@@ -47,9 +47,9 @@ A clock that only a crash record can start, and a check that can say no.
 
 **Who uses it.** Two people who do not fully trust each other: the safety manager of the company that builds or runs the road, and the authority's engineer who has to sign.
 
-**Why they would.** The road ministry's model building contract of October 2026 puts a price on a second crash. Under [clause 14.4](docs/contract-clause.md) ([ministry PDF](https://morth.gov.in/backend/documents/uploaded/1792178645_LWQMT8sOuy.pdf), pages 73 and 74), the contractor pays when another accident comes within one year and 500 m of an earlier one, someone is killed or badly hurt, and the crash investigation finds a defect in the project: ₹25 lakh for each death and ₹10 lakh for each grievous injury, then ₹50 lakh and ₹25 lakh for a third. The year runs from the crash or from the day the remedy was finished, whichever is later. That is how our clock works.
+**Why they would.** The road ministry's model building contract of October 2026 puts a price on a second crash. Under [clause 14.4](docs/contract-clause.md) ([ministry PDF](https://morth.gov.in/backend/documents/uploaded/1792178645_LWQMT8sOuy.pdf), pages 73 and 74), the contractor pays when another accident comes within one year and 500 m of an earlier one, someone is killed or badly hurt (the wording leaves open whether that is needed at the first accident too), and the crash investigation finds a defect in the project: ₹25 lakh for each death and ₹10 lakh for each grievous injury, then ₹50 lakh and ₹25 lakh for a third. The year runs from the crash or from the day the remedy was finished, whichever is later. That is how our clock works.
 
-**The gap we fill.** The same clause has the contractor appoint the auditor who investigates the crash, within 15 days. So the side that may have to pay also pays for the finding on whether it must. The clause names no independent check on whether the remedy fits how people were hurt. Amber Spot is that check: it starts from the police list, not the contractor's report, and the authority's engineer decides.
+**The gap we fill.** The same clause has the contractor appoint the auditor who investigates the crash, within 15 days. So the side that may have to pay also pays for the finding on whether it must. The authority's engineer reports when the remedy is finished, and the authority decides whether short or long term work is needed, but the clause names no check of the remedy against how people were hurt. Amber Spot is that check: it starts from the police list, not the contractor's report, and the authority's engineer decides.
 
 **What to keep in mind.** It is a model contract. It binds a contractor only once it is in that project's own agreement, the amounts are in brackets to be set there, and it was not in force on the old roads we replay. It also counts every kind of road user, while our clocks count only people walking, cycling or on two-wheelers.
 
@@ -61,9 +61,10 @@ A clock that only a crash record can start, and a check that can say no.
 |---|---|---|
 | Site visit, proof visit after dark, and the 3 and 12 month looks | 4 visits, two people and a vehicle | 4 × ₹3,000 |
 | Engineer reads the claim and decides | 1 hour | ₹1,500 |
-| **70 clocks a year** | 280 visits, 70 hours | **about ₹9.5 lakh a year** |
+| **70 new clocks a year** | 280 visits, 70 hours | **about ₹9.5 lakh a year** |
+| **All 195 serious crashes a year, if each needs a new round** | 780 visits, 195 hours | **about ₹26 lakh a year** |
 
-The rates are our assumptions, not quotes. Places where people are hurt again need another round, and the repair itself is paid for by whoever the contract already says. The model contract charges ₹25 lakh for one death at a second crash.
+The rates are our assumptions, not quotes. The true cost lies between the two, because a crash at a place whose repair is still open needs no new round. The repair itself is paid for by whoever the contract already says. The model contract charges ₹25 lakh for one death at a second crash.
 
 ## How it works
 
@@ -72,17 +73,18 @@ The rates are our assumptions, not quotes. Places where people are hurt again ne
 3. **The contractor writes down what was wrong.** "Rider's fault" is allowed. It stays on file, and once the other side has a copy it cannot be dropped unseen. They also record where they stood.
 4. **"Fixed" has to be shown.** The tool gives a code to write on a board in the photo. It reads the time and position inside the photo. It checks them against the crashes and the site visit, and it checks whether the work fits. If a photo has no position the tool says "not checked", and the engineer has to vouch for the place.
 5. **An engineer decides.** They read the code off the board and look at the work. The tool can refuse a claim. It never accepts one by itself.
-6. **A year has to pass.** The clock restarts from the day the work was finished. The engineer is asked to look again at 3 and 12 months. If somebody is badly hurt there again, both sides see the whole history.
+6. **A year has to pass.** The clock restarts from the day on the accepted photo. The engineer is asked to look again at 3 and 12 months. If somebody is badly hurt there again, both sides see the whole history.
 
 | A claim comes back when | Because |
 |---|---|
 | there is no photo, or its time is missing | saying so is not proof |
-| the photo is older than the last crash | it cannot show the repair |
+| the photo is older than the last crash or the site visit | it cannot show the repair |
 | the camera was more than 250 m from the site visit, or nowhere near the road | it is another place |
 | people were hurt after dark and the photo was taken in daylight, worked out from the sun for that day and road | daylight cannot show what they could not see |
 | the work leaves a serious crash unanswered | the danger that hurt that person is still there |
 | the record does not say why a crash happened, and no safety audit was done | no repair can be matched to it yet |
-| the same photo was used before | one photo cannot prove two repairs |
+| the same photo was sent before, anywhere | one photo cannot prove two repairs |
+| the picture is blank | there is nothing for the engineer to look at |
 
 ```
 police crash list (CSV) ─> engine/import.js ─> engine/clock.js   one-year clocks, strikes, possible double entries
@@ -117,7 +119,7 @@ npm test
 node bench/clocks.mjs
 ```
 
-The story page is at http://localhost:4173, the clock at `/clock.html` and the map at `/app.html`. Open `/clock.html?as=contractor` and `/clock.html?as=engineer` in two tabs of one browser to see both sides at once. On two computers, send the case file across. `node scripts/check-clock.mjs` runs that whole exchange in a real browser, with 27 checks that include a photo from Delhi and a photo with no position.
+The story page is at http://localhost:4173, the clock at `/clock.html` and the map at `/app.html`. Open `/clock.html?as=contractor` and `/clock.html?as=engineer` in two tabs of one browser to see both sides at once. On two computers, send the case file across. `node scripts/check-clock.mjs` runs that whole exchange in a real browser, and tries to cheat it.
 
 To repeat the British runs of the lights, download the two "last 5 years" files from [data.gov.uk Road Safety Data](https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-accidents-safety-data) and run:
 
@@ -172,6 +174,23 @@ Scatter the crashes and the flashing places see 72 serious crashes afterwards, n
 | B roads | 10,057 | 1,232 | 1,192, 1,263 | **fail** |
 
 So crashes coming back to the same place is something we have shown for NH-2 and for British town roads. It is not a law. The clock does not need it to be: it asks for proof after every serious crash, wherever that is. What changes from road to road is how much weight the order of the list can carry.
+
+### How we tried to cheat it
+
+Two strict AI reviews attacked the proof check on 26 December 2026. These tricks got through at first. Each is now refused, and each is a test.
+
+| Trick | Now |
+|---|---|
+| A photo taken in Delhi | the camera was not near this road |
+| Street lights claimed for a rider who skidded | lights answer a night crash only when the record names nothing more exact |
+| 6 pm in June called "after dark" | the sun was still up |
+| A photo older than the site visit | it cannot show the code given out there |
+| One photo for two places | caught even while the first is still waiting |
+| A blank white picture | nothing to look at |
+| A refused claim renamed "passed" by hand, with every fingerprint worked out again | the other side judges it again and turns the file away |
+| A decision forged in the engineer's name | turned away at the engineer's own desk. A third person could still be fooled |
+
+**What still gets past it:** a picture edited with skill, a site visit recorded at the wrong place on the same road (the engineer gets a map link), and work ticked but never done (the engineer is told which ticks no crash called for). That is why the tool never accepts anything itself.
 
 ### Where it fails
 

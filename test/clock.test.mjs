@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { clocks, isDark, order, opens, repeats } from '../engine/clock.js';
 import { darkAt, sun } from '../engine/sun.js';
 import { answersTo, check, codeFor, fingerprint, readPhoto } from '../engine/proof.js';
-import { accepted, append, broken, missing, receive } from '../engine/file.js';
+import { accepted, append, broken, missing, receive, recheck } from '../engine/file.js';
 import { index } from '../engine/records.js';
 import { parseCsv, guessColumns, toRecords } from '../engine/import.js';
 
@@ -40,20 +40,21 @@ test('accepted work restarts the clock, and the next crash overrides it', () => 
   assert.equal(at('2015-08-17', [{ km: 498.4, done: D('2015-08-14') }]).left, 336);
 });
 test('the demo photos carry their own time, and the afternoon one is refused for the right reason only', () => {
-  const c = at('2015-08-14'), claim = { km: 497.75, work: ['light', 'speed'], done: D('2015-08-14') }, today = { today: D('2015-08-14') };
+  const c = at('2015-08-14'), claim = { km: 497.75, work: ['light', 'surface', 'speed'], done: D('2015-08-14') }, today = { today: D('2015-08-14') };
   const no = check({ ...claim, photo: photo('day') }, c, today); assert.equal(no.pass, false);
   assert.deepEqual(no.checks.filter((x) => x.ok === false).map((x) => x.text), ['Someone was killed here at about 9\u00a0pm. This photo was taken at 2:10\u00a0pm.']);
   assert.equal(check({ ...claim, photo: photo('night') }, c, today).pass, true);
 });
 test('every other way to cheat the proof is caught', () => {
-  const c = at('2015-08-14'), good = { km: 497.75, work: ['light', 'speed'], done: 0, photo: photo('night') }, today = D('2015-08-14');
+  const c = at('2015-08-14'), good = { km: 497.75, work: ['light', 'surface', 'speed'], done: 0, photo: photo('night') }, today = D('2015-08-14');
   const fails = (claim, o = {}) => check(claim, c, { today, ...o }).checks.filter((x) => x.ok === false).map((x) => x.id);
   assert.deepEqual(fails({ ...good, photo: null }), ['photo']);
   assert.deepEqual(fails({ ...good, photo: { ...good.photo, taken: null } }), ['time', 'dark']);
   assert.deepEqual(fails({ ...good, photo: { ...good.photo, taken: D('2015-06-01') + 20 * 36e5 } }), ['time']);
   assert.deepEqual(fails({ ...good, photo: { ...good.photo, taken: D('2015-09-01') + 20 * 36e5 } }), ['time']);
   assert.deepEqual(fails({ ...good, km: 499 }), ['place']);
-  assert.deepEqual(fails({ ...good, work: ['light'] }), ['work']);
+  assert.deepEqual(fails({ ...good, work: ['light'] }), ['work']); assert.deepEqual(fails({ ...good, work: ['light', 'speed'] }), ['work']); // lights do not answer a skid
+  assert.deepEqual(fails(good, { found: D('2015-08-20') }), ['time']); assert.deepEqual(fails({ ...good, photo: { ...good.photo, flat: true } }), ['blank']);
   assert.deepEqual(fails({ ...good, work: [] }), ['work']);
   assert.deepEqual(fails(good, { seen: ['night'] }), ['reused']);
   assert.deepEqual(fails(good, { site: { lat: 23.7, lon: 87.2 } }), ['position']);
@@ -110,7 +111,7 @@ test('dark is worked out from the sun, not from six o’clock', () => {
   assert.equal(isDark(rec({ hour: null })), false);
 });
 test('a photo from another city is refused, and a photo with no position is never ticked', () => {
-  const c = at('2015-08-14'), site = { lat: 23.6, lon: 87.2 }, today = D('2015-08-14'), go = (p, o = {}) => check({ km: 497.75, work: ['light', 'speed'], photo: { ...photo('night'), ...p } }, c, { today, site, ...o });
+  const c = at('2015-08-14'), site = { lat: 23.6, lon: 87.2 }, today = D('2015-08-14'), go = (p, o = {}) => check({ km: 497.75, work: ['light', 'surface', 'speed'], photo: { ...photo('night'), ...p } }, c, { today, site, ...o });
   const delhi = go({ lat: 28.61, lon: 77.21 }); assert.equal(delhi.pass, false); assert.match(delhi.checks.find((x) => !x.ok).text, /km from this road/); assert.equal(go({ lat: 28.61, lon: 77.21 }, { site: null }).pass, false);
   assert.equal(go({ lat: 23.61, lon: 87.2 }).pass, false); assert.equal(go({}).checks.find((x) => x.id === 'position').ok, true);
   for (const out of [go({ lat: null, lon: null }), go({}, { site: null })]) { assert.equal(out.checks.find((x) => x.id === 'position').ok, null); assert.match(out.checks.find((x) => x.id === 'position').text, /engineer has to confirm/); }
@@ -126,4 +127,15 @@ test('at the contract’s 500 m, clocks reach further and never fewer crashes co
 });
 test('a light once earned stays while the clock runs', () => {
   assert.equal(at('2015-07-24').light, 'steady'); assert.equal(at('2016-03-13').light, 'steady');
+});
+test('a file that only says a claim passed is judged again, and the entry that does not hold is named', async () => {
+  const t = D('2015-08-14'), night = photo('night'), site = { lat: 23.6, lon: 87.2 }, base = { km: 497.75, works: ['light', 'surface', 'speed'], done: t, print: 'night', taken: night.taken, lat: night.lat, lon: night.lon };
+  const file = async (data, f = {}) => append(await append([], { place: '1', by: 'c', kind: 'finding', date: D('2015-07-24'), data: { km: 497.75, site, ...f } }), { place: '1', by: 'c', kind: 'claimed', date: t, data });
+  assert.equal(recheck(await file(base), road), null);
+  assert.equal(recheck(await file({ ...base, taken: photo('day').taken }), road), 2);              // the refused afternoon photo, renamed 'claimed'
+  assert.equal(recheck(await file({ ...base, works: ['light'] }), road), 2);
+  assert.equal(recheck(await file({ ...base, lat: null, lon: null }), road), 2);                    // not checked, and not said so
+  assert.equal(recheck(await file({ ...base, lat: null, lon: null, unplaced: true }), road), null);
+  assert.equal(recheck((await file(base)).slice(1), road), 2);                                       // no site finding before it
+  const twice = await append(await file(base), { place: '1', by: 'c', kind: 'claimed', date: t, data: base }); assert.equal(recheck(twice, road), 3); // one photo, used again
 });

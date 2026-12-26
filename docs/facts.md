@@ -49,7 +49,7 @@ The 68 of 69 counts the same few places more than once, and the light was design
 ## What makes the proof hard to cheat
 | Claim | Where |
 |---|---|
-| The photo must show a four-letter code made from the site finding, with a random number in it, so it could not be known before the finding. The engineer reads it; the tool does not look inside the picture | `codeFor` in `engine/proof.js` |
+| The photo must show a four-letter code made from the site finding, with a random number in it, so it could not be known before the finding. The engineer reads it; the tool only checks that the picture is not blank | `codeFor` in `engine/proof.js` |
 | The case file passes between two computers. An entry that differs from the copy already held, a swapped photo or an older file is refused. A first copy has nothing to be compared with | `receive` in `engine/file.js`, `scripts/check-clock.mjs` |
 | After a repair is accepted the engineer is asked to look again at 3 and 12 months. "Worn out or gone" puts the clock back to the last crash | `engine/clock.js` |
 | Still possible: a skilled edit of a photo, and typing an entry as somebody else. There are no logins | say so |
@@ -59,7 +59,7 @@ The 68 of 69 counts the same few places more than once, and the light was design
 |---|---|
 | March 2025: the parliamentary standing committee called unrepaired black spots "a significant governance failure" and asked for safety audits 3 and 12 months after repair | reported: [Vajiram & Ravi](https://vajiramandravi.com/current-affairs/fixing-indias-highway-black-spots/). Report itself not read |
 | April 2026: the Supreme Court ordered a published list of black spots within 45 days, with lighting to follow | reported: [Verdictum](https://www.verdictum.in/supreme-court/in-re-phalodi-accident-v-national-highways-authority-of-india-2026-insc-388-safety-commuter-article-21-morth-1612354), 2026 INSC 388. Order itself not read |
-| The contract's year runs again from the day the remedy is finished | clause 14.4(iv)(a), "whichever is later" |
+| The contract's year runs again from the day the remedy is finished | clause 14.4(iv)(a), "whichever is later". Our clock uses the day on the accepted photo |
 Not confirmed, so never used: "transverse bar markings within 45 days"; the March 2026 request to check that repaired spots are accident-free.
 
 ## Closest entry

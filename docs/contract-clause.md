@@ -66,7 +66,7 @@ The figures in the press are correct. Four details differ.
 
 2. **The one-year clock can be extended by a slow repair.** The press described the trigger as a repeat crash within a year of the first. The clause runs the year from the later of the previous accident or the date of completion of the remedial action. If the repair takes time, the exposure window moves later with it.
 
-3. **The 500 metre test is not identical at the two steps.** The second accident must be within 500 metres of the first. The third or subsequent accident must fall within a 500 metre stretch "involving both earlier accidents". The first accident must itself have resulted in a fatality or grievous injury.
+3. **The 500 metre test is not identical at the two steps.** The second accident must be within 500 metres of the first. The third or subsequent accident must fall within a 500 metre stretch "involving both earlier accidents". The wording leaves open whether the first accident must itself have resulted in a fatality or grievous injury, or only the second.
 
 4. **The rupee amounts are bracketed in the model, and indexed in two of the three contracts.** The sums appear as "[Rs. 25 lakh (Rupees twenty-five lakh)]", the convention in these model documents for a value to be specified in the particular contract. In the HAM and BOT agreements the sum is also adjusted by the Price Index from the Bid Due Date, so Rs 25 lakh is a base figure there rather than a fixed rupee amount.
 
@@ -80,11 +80,11 @@ The chain that decides fault, all from clause 14.4(iii):
 
 1. The Contractor appoints a "qualified safety auditor with demonstrable experience in crash investigation".
 2. That auditor conducts an "in-depth study on the causes and analysis of such accident as intended under Section 135 of the Motor Vehicle Act, 1988".
-3. The analysis goes to the Authority within 15 days, "as reported by the Authority Engineer", and is published on the Authority's designated portal for public viewing.
+3. The analysis goes to the Authority within 15 days and is published on the Authority's designated portal for public viewing.
 4. The Authority decides whether the measures required are short term or long term, and that determination "shall be final and binding".
 5. Where remedial measures are needed because of design deficiencies, the Authority additionally recovers 2% of the cost of those measures as damages.
 
-Read plainly: the investigation that unlocks the penalty is commissioned by the contractor whose liability is at stake, then reported through the Authority Engineer and published. There is no independent investigator, no court finding and no third-party audit in the clause.
+Read plainly: the investigation that unlocks the penalty is commissioned by the contractor whose liability is at stake, then sent to the Authority and published. The Authority Engineer reports when the remedial action is complete. There is no independent investigator, no court finding and no third-party audit in the clause.
 
 ## 6. Status of the instrument
 

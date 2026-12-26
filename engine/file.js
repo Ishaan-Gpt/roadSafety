@@ -1,6 +1,7 @@
 // The case file. Every entry carries the fingerprint of the one before it, so nothing can be changed or quietly removed
 // from the middle without the chain breaking. "Rider's fault" may be written; it cannot be unwritten.
-import { fingerprint } from './proof.js';
+import { clocks } from './clock.js';
+import { check, fingerprint } from './proof.js';
 const START = '0'.repeat(64);
 const mark = (e) => fingerprint(new TextEncoder().encode(JSON.stringify([e.n, e.prev, e.place, e.by, e.kind, e.date, e.data])));
 
@@ -28,6 +29,24 @@ export async function receive(mine, theirs, last = null) {
   if (at >= 0) return { ok: false, why: 'different', at: at + 1 };
   return theirs.length < mine.length ? { ok: false, why: 'older', at: theirs.length } : { ok: true, added: theirs.length - mine.length };
 }
+
+/**
+ * A file can be whole and still lie: anybody can write "the claim passed" and work out new fingerprints. So every claim in
+ * a file from outside is judged again here, against our own crash list. Returns the first entry that does not hold, or null.
+ */
+export function recheck(log, road, reach = 250) {
+  for (const [i, e] of log.entries()) {
+    if (e.kind !== 'claimed') continue;
+    const past = log.slice(0, i), d = e.data, near = (x) => Math.abs(x.data.km - d.km) * 1000 <= reach + 0.01;
+    const c = clocks(road, e.date, accepted(past), reach).filter((x) => x.open && Math.abs(x.at.km - d.km) * 1000 <= reach + 0.01).sort((p, q) => Math.abs(p.at.km - d.km) - Math.abs(q.at.km - d.km))[0]; if (!c) return e.n;
+    const f = past.filter((x) => ['finding', 'rider'].includes(x.kind) && near(x) && x.date >= c.crashes.at(-1).date).at(-1); if (!f) return e.n;
+    const out = check({ km: d.km, work: d.works, photo: { taken: d.taken, print: d.print, lat: d.lat, lon: d.lon, flat: d.flat } }, c, { today: e.date, seen: used(past), site: f.data.site, found: f.date });
+    if (!out.pass || (out.checks.some((x) => x.ok === null) && !d.unplaced)) return e.n;
+  }
+  return null;
+}
+/** Photos already sent as proof, anywhere, whether or not anyone has decided on them. */
+export const used = (log) => log.filter((e) => e.kind === 'claimed').map((e) => e.data.print);
 
 /** Crashes the police list has and the contractor's list does not: same 250 m, same day or one either side. */
 export function missing(police, contractor) {

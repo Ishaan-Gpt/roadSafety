@@ -1,8 +1,8 @@
 // The clock page. Crash records open the clocks; the contractor and the engineer write in the case file; proof.js decides
 // whether a claim may reach the engineer at all. Entries live in this browser and are shared between its open tabs.
 import { clocks, isDark, opens, order } from '../../engine/clock.js';
-import { WORKS, answersTo, check, codeFor, fingerprint, readPhoto, says } from '../../engine/proof.js';
-import { accepted, append, broken, missing, receive } from '../../engine/file.js';
+import { WORKS, answersTo, check, codeFor, fingerprint, readPhoto, says, uncalled } from '../../engine/proof.js';
+import { accepted, append, broken, missing, receive, recheck, used } from '../../engine/file.js';
 import { index } from '../../engine/records.js';
 import { guessColumns, parseCsv, toRecords } from '../../engine/import.js';
 import { DAY, HARM, cap, date, dateShort, fill, h, how, isoDay, kmSign, num, parseDay, plural, roadName, s, who } from '../app/util.js';
@@ -16,6 +16,7 @@ const PICS = 'amber-clock-photos-1'; let pics = {}; try { pics = JSON.parse(loca
 const keepPics = () => { try { localStorage.setItem(PICS, JSON.stringify(pics)); } catch { /* too big to keep: it stays for this visit */ } };
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st.logs)); } catch { /* same */ } };
 addEventListener('storage', (e) => { if (e.key === PICS) { try { pics = JSON.parse(e.newValue) || {}; } catch { return; } draw(); } if (e.key === KEY) { try { st.logs = JSON.parse(e.newValue) || {}; } catch { return; } draw(); } });
+let wrote = new Set(); try { wrote = new Set(JSON.parse(localStorage.getItem('amber-clock-role-1')) || []); } catch { /* same */ }
 const as = new URLSearchParams(location.search).get('as'); if (as) document.body.dataset.as = as;
 
 const log = () => st.logs[st.road]?.log || [];
@@ -26,7 +27,7 @@ const mine = (c) => shown().filter((e) => Math.abs(e.data.km - c.at.km) <= st.re
 async function write(by, kind, c, data = {}) {
   const now = log(); if (now.length && now.at(-1).date > st.today) { say('The case file already has a later entry. Move the day forward, or start again.'); return false; }
   const next = await append(now, { place: placeOf(c), by, kind, date: st.today, data: { km: c.at.km, ...data } });
-  st.logs[st.road] = { log: next, last: next.at(-1).print }; keep(); return true;
+  st.logs[st.road] = { log: next, last: next.at(-1).print }; keep(); wrote.add(by); try { localStorage.setItem('amber-clock-role-1', JSON.stringify([...wrote])); } catch { /* same */ } return true;
 }
 // The demo photos have a blank board; the code is written on it here, the way a site crew would with a marker.
 const inked = {};
@@ -94,10 +95,10 @@ function drawContractor() {
   const rows = [top];
   if (old) rows.push(h('div.told.told--bad', h('b', `${date(old.date)}: you wrote “rider’s fault”.`), h('p.small', `${plural(Math.round((c.crashes.at(-1).date - old.date) / DAY), 'day')} later someone was hurt here again.`)));
   if (!finding) {
-    rows.push(h('p.small.due', `Under the 2026 model contract this finding is due in 15 days, by ${date(c.crashes.at(-1).date + 15 * DAY)}.`), h('h3', 'What did you find on site?'), h('div.pick', { role: 'radiogroup', 'aria-label': 'Finding' }, [['road', 'Something is wrong with the road', need.length ? `Look for: ${need.map((k) => ({ crossing: 'no safe place to cross', light: 'no light after dark', surface: 'a loose or broken surface', speed: 'fast approach', conflict: 'a gap people turn through', audit: 'what a safety audit finds, because the record does not say why' })[k]).join(', ')}` : 'Ask for a safety audit'], ['rider', 'Rider’s or walker’s fault', 'Allowed. It stays on file.']].map(([v, t, sub]) => h('label', h('input', { type: 'radio', name: 'found', value: v, checked: d.found === v, onchange: () => { d.found = v; drawContractor(); } }), h('span', t, h('small', sub))))),
+    rows.push(h('p.small.due', `If the 2026 model contract applied here, this finding would be due in 15 days, by ${date(c.crashes.at(-1).date + 15 * DAY)}.`), h('h3', 'What did you find on site?'), h('div.pick', { role: 'radiogroup', 'aria-label': 'Finding' }, [['road', 'Something is wrong with the road', need.length ? `Look for: ${need.map((k) => ({ crossing: 'no safe place to cross', light: 'no light after dark', surface: 'a loose or broken surface', speed: 'fast approach', conflict: 'a gap people turn through', audit: 'what a safety audit finds, because the record does not say why' })[k]).join(', ')}` : 'Ask for a safety audit'], ['rider', 'Rider’s or walker’s fault', 'Allowed. It stays on file.']].map(([v, t, sub]) => h('label', h('input', { type: 'radio', name: 'found', value: v, checked: d.found === v, onchange: () => { d.found = v; drawContractor(); } }), h('span', t, h('small', sub))))),
       h('h3', 'Where were you standing?'), h('div.photos.site', h('button', { type: 'button', 'data-site': 'demo', 'aria-pressed': String(d.site?.demo === true), onclick: () => { d.site = { lat: 23.6, lon: 87.2, demo: true }; drawContractor(); } }, h('span', 'Demo position')), h('label.as-photo', { 'aria-pressed': String(!!d.site && !d.site.demo) }, d.site?.none ? 'That photo has no position' : d.site && !d.site.demo ? 'Position kept' : 'Photo from your visit', h('input.sr#site-photo', { type: 'file', accept: 'image/jpeg', onchange: async (e) => { const f = e.target.files[0]; if (!f) return; const p = readPhoto(await f.arrayBuffer()); d.site = p.lat == null ? { none: true } : { lat: p.lat, lon: p.lon }; drawContractor(); } }))), h('p.small', 'The proof photo has to come from the same spot.'),
-      h('div.go', h('button.btn.btn--main#put-finding', { type: 'button', disabled: !d.found, onclick: async () => { if (await write('Contractor', d.found === 'rider' ? 'rider' : 'finding', c, { need, salt: st.guide >= 0 ? 'demo' : [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, '0')).join(''), site: d.site?.lat != null ? { lat: d.site.lat, lon: d.site.lon } : null })) draw(); } }, 'Write it in the file')));
-  } else if (state === 'claimed') rows.push(h('div.told', h('b', 'Waiting for the engineer'), h('p.small', 'Your proof matched how people were hurt here. The engineer decides.')));
+      h('div.go', h('button.btn.btn--main#put-finding', { type: 'button', disabled: !d.found, onclick: async () => { if (await write('Contractor', d.found === 'rider' ? 'rider' : 'finding', c, { need, salt: [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, '0')).join(''), site: d.site?.lat != null ? { lat: d.site.lat, lon: d.site.lon } : null })) draw(); } }, 'Write it in the file')));
+  } else if (state === 'claimed') rows.push(h('div.told', h('b', 'Waiting for the engineer'), h('p.small', 'Nothing ruled your proof out. The engineer looks at the picture and decides.')));
   else if (state === 'accepted' || state === 'held') rows.push(h('div.told', h('b', 'Accepted by the engineer'), h('p.small', `The place now has to go a year without a serious crash. ${c.left} days left.`)), lookList(c, es));
   else {
     if (state === 'worn') rows.push(h('div.told.told--bad', h('b', 'The repair is worn out or gone'), h('p.small', 'The engineer went back and looked. The clock is running from the last crash again.')));
@@ -111,25 +112,30 @@ function drawContractor() {
   fill(box, rows); const code = codeOf(c); if (code) for (const i of box.querySelectorAll('img[data-demo]')) demoPhoto(i.dataset.demo, code).then((u) => { i.src = u; });
 }
 const lookList = (c, es) => h('ul.looks', c.looks.map((l) => { const done = es.find((e) => e.kind === 'held' && e.data.months === l.months); return h('li', { 'data-due': String(!done && st.today >= l.due) }, h('b', `${l.months} months`), h('span', done ? `Seen in place on ${dateShort(done.date)}` : `Look again on ${dateShort(l.due)}`)); }));
+/** A wall, a black frame or a white sheet: almost no difference anywhere in the picture. */
+async function isFlat(file) {
+  try { const b = await createImageBitmap(file), c = h('canvas', { width: 48, height: 48 }), g = c.getContext('2d'); g.drawImage(b, 0, 0, 48, 48); const d = g.getImageData(0, 0, 48, 48).data, v = []; for (let i = 0; i < d.length; i += 4) v.push(0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]); const m = v.reduce((a, x) => a + x, 0) / v.length; return Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / v.length) < 3; } catch { return true; }
+}
 async function take(key, file) {
   const bytes = file ? await file.arrayBuffer() : await (await fetch(at(`demo-${key}.jpg`))).arrayBuffer(), info = readPhoto(bytes);
   // The two demo photos were "taken" on 14 August 2015. On any other day of the replay they are given that day, same time.
   if (key !== 'own' && isoDay(info.taken) !== isoDay(st.today)) info.taken = st.today - (st.today % DAY) + (info.taken % DAY);
-  st.draft.photo = { key, name: file?.name, src: file ? await asData(file) : await demoPhoto(key, codeOf(current)), print: await fingerprint(bytes), ...info }; drawContractor();
+  st.draft.photo = { key, name: file?.name, src: file ? await asData(file) : await demoPhoto(key, codeOf(current)), print: await fingerprint(bytes), flat: file ? await isFlat(file) : false, ...info }; drawContractor();
 }
 async function claim() {
-  const c = current, d = st.draft, p = d.photo, seen = log().filter((e) => e.kind === 'accepted' && Math.abs(e.data.km - c.at.km) > st.reach / 1000).map((e) => e.data.print), works = [...d.works], found = mine(c).filter((e) => ['finding', 'rider'].includes(e.kind) && e.date >= c.crashes.at(-1).date).at(-1);
-  const out = check({ km: c.at.km, work: works, done: st.today, photo: p }, c, { today: st.today, seen, site: found?.data.site || null });
-  if (!(await write('Contractor', out.pass ? 'claimed' : 'refused', c, { works, done: st.today, print: p.print, taken: p.taken, demo: p.key !== 'own' ? p.key : null, code: codeOf(c), unplaced: out.checks.some((x) => x.ok === null), why: out.checks.filter((x) => x.ok === false).map((x) => x.text) }))) return;
+  const c = current, d = st.draft, p = d.photo, seen = used(log()), works = [...d.works], found = mine(c).filter((e) => ['finding', 'rider'].includes(e.kind) && e.date >= c.crashes.at(-1).date).at(-1);
+  const out = check({ km: c.at.km, work: works, photo: p }, c, { today: st.today, seen, site: found?.data.site || null, found: found?.date });
+  const done = p.taken == null ? st.today : Math.min(st.today, p.taken - (p.taken % DAY)); // the day on the photo: the work was standing by then
+  if (!(await write('Contractor', out.pass ? 'claimed' : 'refused', c, { works, done, print: p.print, taken: p.taken, lat: p.lat, lon: p.lon, flat: !!p.flat, demo: p.key !== 'own' ? p.key : null, code: codeOf(c), unplaced: out.checks.some((x) => x.ok === null), why: out.checks.filter((x) => x.ok === false).map((x) => x.text) }))) return;
   if (p.key === 'own') { pics[p.print] = p.src; keepPics(); }
   verdict(out, p); draw();
 }
-const ORDER = ['dark', 'time', 'place', 'position', 'reused', 'work', 'photo'];
+const ORDER = ['blank', 'dark', 'time', 'place', 'position', 'reused', 'work', 'photo'];
 function verdict(out, p) {
   const box = $('#verdict'), bad = out.checks.filter((x) => x.ok === false).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   box.dataset.pass = String(out.pass);
   fill(box, h('figure', h('img', { src: p.src, alt: 'The photo sent as proof' }), h('figcaption', p.taken == null ? 'No time' : says.taken(p.taken), h('small', p.taken == null ? 'in this photo' : `${dateShort(p.taken)}, from the photo itself`))),
-    h('div.say', h('h2#verdict-h', out.pass ? 'It matches' : 'Not accepted'), h('p.lead', out.pass ? 'The proof matches how people were hurt here. Now the engineer decides.' : bad[0].text),
+    h('div.say', h('h2#verdict-h', out.pass ? 'Nothing rules it out' : 'Not accepted'), h('p.lead', out.pass ? 'The time, the place and the work fit how people were hurt here. The tool does not look at the picture itself. The engineer does.' : bad[0].text),
       h('ul.checks', out.checks.filter((x) => x !== bad[0]).map((x) => h('li', { 'data-ok': String(x.ok), 'data-check': x.id }, x.ok === null ? icon('M5 12h14') : x.ok ? tick() : cross(), h('span', x.text)))),
       h('div.go', h('button.btn.btn--main#verdict-close', { type: 'button', onclick: () => box.close() }, out.pass ? 'To the engineer' : 'Send better proof'))));
   box.showModal();
@@ -144,7 +150,7 @@ function drawEngineer() {
   if (claims && !done) {
     const pic = h('img.proof', { src: pics[claims.data.print] || '', alt: 'Photo sent as proof', hidden: !claims.data.demo && !pics[claims.data.print] }); if (claims.data.demo) demoPhoto(claims.data.demo, claims.data.code).then((u) => { pic.src = u; });
     const yes = h('button.btn.btn--main#accept', { type: 'button', disabled: true, onclick: () => decide('accepted', claims) }, 'Accept'), ticks = ['The board says ', 'I can see the finished work', ...(claims.data.unplaced ? [`I am sure this is km ${placeOf(c)}. The tool could not check`] : [])].map((t, i) => h('label', h('input', { type: 'checkbox', 'data-tick': ['code', 'work', 'place'][i], onchange: () => { yes.disabled = [...box.querySelectorAll('[data-tick]')].some((x) => !x.checked); } }), h('span', t, i ? null : h('b', claims.data.code))));
-    rows.push(h('h3', 'A claim to decide'), pic, h('p', { style: 'margin-top:8px' }, `${claims.data.works.map((k) => WORKS[k]).join(' and ')}. Photo taken at ${says.taken(claims.data.taken)} on ${dateShort(claims.data.taken)}.`), h('div.pick', ticks), h('div.go', yes, h('button.btn#return', { type: 'button', onclick: () => decide('returned', claims) }, 'Send back')));
+    rows.push(h('h3', 'A claim to decide'), pic, h('p', { style: 'margin-top:8px' }, `${claims.data.works.map((k) => WORKS[k]).join(' and ')}. Photo taken at ${says.taken(claims.data.taken)} on ${dateShort(claims.data.taken)}.`), claims.data.lat != null && !claims.data.demo ? h('p.small', 'The contractor chose the spot for the site visit. ', h('a', { href: `https://www.openstreetmap.org/?mlat=${claims.data.lat}&mlon=${claims.data.lon}#map=16/${claims.data.lat}/${claims.data.lon}`, target: '_blank', rel: 'noopener' }, 'See the camera’s position on a map')) : null, ((x) => x.length ? h('p.small.extra', `Also ticked, though no crash here called for it: ${x.map((k) => WORKS[k].toLowerCase()).join(', ')}. Ask to see ${x.length === 1 ? 'it' : 'each one'}.`) : null)(uncalled(claims.data.works, c.crashes)), h('div.pick', ticks), h('div.go', yes, h('button.btn#return', { type: 'button', onclick: () => decide('returned', claims) }, 'Send back')));
   } else if (c.work && look && st.today >= look.due) rows.push(h('h3', `Go back and look: ${look.months} months on`), h('p', 'Is the repair still there and still working?'), h('div.go', h('button.btn.btn--main#held', { type: 'button', onclick: () => decide('held', acc, { months: look.months }) }, 'Still working'), h('button.btn#worn', { type: 'button', onclick: () => decide('worn', acc, { months: look.months }) }, 'Worn out or gone')));
   else if (c.work) rows.push(h('div.told', h('b', 'You accepted the work'), h('p.small', 'If someone is badly hurt here within the year, this case opens again by itself.')), lookList(c, es), look && look.due <= road().end ? h('div.go', h('button.btn#to-look', { type: 'button', onclick: () => go({ today: look.due }) }, `Go to the ${look.months}-month look`)) : null);
   else if (rider) rows.push(h('div.told.told--bad', h('b', `${date(rider.date)}: the contractor wrote “rider’s fault”.`), h('p.small', rider.date < last ? `Someone was hurt here again ${plural(Math.round((last - rider.date) / DAY), 'day')} later.` : 'No repair is on file. The clock is running.')));
@@ -199,7 +205,7 @@ const STEPS = [
   ['A rider is badly hurt at kilometre 497.75. The police list starts a one-year clock. Nobody can stop it by hand.', async () => { await fresh(); go({ road: 'nh2', km: 497.75, today: D(2015, 4, 19) }); }],
   ['Ninety-one days later another rider is killed here, at about nine at night. The clock starts again, and this place goes to the top of the list.', async () => go({ today: D(2015, 7, 19) })],
   ['The contractor goes to look and says what was wrong.', async () => { go({ today: D(2015, 7, 24) }); await press('#contractor input[value=road]'); await press('[data-site=demo]', 250); await press('#put-finding'); }],
-  ['Three weeks on, they say it is fixed, and send a photo.', async () => { go({ today: D(2015, 8, 14) }); await press('#contractor input[value=light]'); await press('#contractor input[value=speed]'); await press('[data-photo=day]'); await wait(500); await press('#fixed', 600); }],
+  ['Three weeks on, they say it is fixed, and send a photo.', async () => { go({ today: D(2015, 8, 14) }); await press('#contractor input[value=light]'); await press('#contractor input[value=surface]', 250); await press('#contractor input[value=speed]', 250); await press('[data-photo=day]'); await wait(500); await press('#fixed', 600); }],
   ['So they go back after dark.', async () => { $('#verdict').close(); await press('[data-photo=night]'); await wait(400); await press('#fixed', 700); }],
   ['The engineer reads the code on the board, which an old photo could not have, and accepts. The repair now has to hold for a year.', async () => { $('#verdict').close(); go({ today: D(2015, 8, 17) }); await press('[data-tick=code]', 700); await press('[data-tick=work]', 300); await press('#accept', 500); }],
   ['Now the other ending. Same place, but the contractor writes “rider’s fault” and repairs nothing.', async () => { await fresh(); go({ road: 'nh2', km: 497.75, today: D(2015, 7, 24) }); await press('#contractor input[value=rider]', 700); await press('#put-finding', 700); }],
@@ -216,15 +222,18 @@ $('#verdict').addEventListener('close', () => { if (!$('#guide').hidden && !busy
 $('#next').onclick = () => { const r = after(); if (r) go({ today: r.date }); }; $('#prev').onclick = () => { const r = before(); if (r) go({ today: r.date }); };
 $('#date').onchange = (e) => { const t = parseDay(e.target.value); if (Number.isFinite(t)) go({ today: t }); };
 $('#own').onclick = () => lists('own'); $('#compare').onclick = () => lists('compare');
-$('#clear').onclick = () => { delete st.logs[st.road]; keep(); st.draft = null; draw(); };
-$('#save').onclick = () => { const L = st.logs[st.road], prints = new Set(L.log.map((e) => e.data.print)), photos = Object.fromEntries(Object.entries(pics).filter(([k]) => prints.has(k))); h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ road: road().road, ...L, photos })], { type: 'application/json' })), download: 'amber-spot-case-file.json' }).click(); };
+$('#clear').onclick = () => { wrote.clear(); localStorage.removeItem('amber-clock-role-1'); delete st.logs[st.road]; keep(); st.draft = null; draw(); };
+$('#save').onclick = () => { const L = st.logs[st.road], prints = new Set(L.log.map((e) => e.data.print)), photos = Object.fromEntries(Object.entries(pics).filter(([k]) => prints.has(k))); h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ road: road().road, reach: st.reach, ...L, photos })], { type: 'application/json' })), download: 'amber-spot-case-file.json' }).click(); };
 $('#open').onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
   try {
     const L = JSON.parse(await f.text()), k = Object.keys(roads).find((x) => roads[x].road === L.road); if (!k) { say(`That file is for ${L.road}. Open that road first.`); return; }
     const first = !st.logs[k]?.log.length, r = await receive(st.logs[k]?.log || [], L.log, L.last);
     if (!r.ok) { say({ altered: `Not taken in: entry ${r.at} was changed after it was written.`, different: `Not taken in: entry ${r.at} is not the same as the one here.`, older: 'That file is older than the one here.' }[r.why]); return; }
+    const lie = recheck(L.log, roads[k], L.reach === 500 ? 500 : 250); if (lie) { say(`Not taken in: entry ${lie} says the proof passed, but checked again here it does not.`); return; }
+    const known = new Set((st.logs[k]?.log || []).map((x) => x.print)); if ((as === 'engineer' || wrote.has('Engineer')) && L.log.some((x) => x.by === 'Engineer' && !known.has(x.print))) { say('Not taken in: it holds an engineer’s decision that was not made here.'); return; }
     for (const [print, url] of Object.entries(L.photos || {})) { if (!/^data:image\/jpeg;base64,/.test(url) || (await fingerprint(Uint8Array.from(atob(url.split(',')[1]), (x) => x.charCodeAt(0)))) !== print) { say('Not taken in: a photo was swapped after it was sent.'); return; } }
+    for (const e of L.log) { const u = L.photos?.[e.data.print]; if (e.kind === 'claimed' && !e.data.demo) { const p = u && readPhoto(Uint8Array.from(atob(u.split(',')[1]), (x) => x.charCodeAt(0)).buffer); if (!p || p.taken !== e.data.taken || (p.lat ?? null) !== (e.data.lat ?? null)) { say(`Not taken in: the photo for entry ${e.n} is missing, or its time and position are not what the entry says.`); return; } } }
     Object.assign(pics, L.photos || {}); keepPics(); st.logs[k] = { log: L.log, last: L.last }; keep(); const newest = L.log.at(-1); go({ road: k, km: newest.data.km, today: newest.date }); say(first ? `Taken in: ${plural(r.added, 'entry', 'entries')}. This is the first copy here, so from now on any change to them will show.` : `Taken in: ${plural(r.added, 'new entry', 'new entries')}. The rest match the copy here.`);
   } catch { say('That is not a case file.'); }
 };
