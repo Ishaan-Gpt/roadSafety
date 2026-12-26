@@ -1,6 +1,6 @@
 # Later: detect, warn, rescue, verify
 
-**This is a plan. None of it is built, and the entry does not claim it.** What works today is the clock and the proof check in the README. The one piece that would strengthen it first is the last: phone passes before and after a repair, as a second proof.
+**This is a plan, and the entry does not claim it.** Two scoring formulas are written (`engine/hotspot.js`). Nothing collects data for them yet and the app does not use them. What works today is the clock and the proof check in the README. The one piece that would strengthen it first is the last: phone passes before and after a repair, as a second proof.
 
 Aim: roads report themselves. Citizens do not file complaints; phones detect danger, government assigns fixer, fixer proof is verified, repeat sensor passes confirm smoothness improved.
 

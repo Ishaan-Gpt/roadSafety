@@ -178,7 +178,7 @@ So crashes coming back to the same place is something we have shown for NH-2 and
 
 ## Later, not built
 
-Phones that notice a rough road, a warning before a bad spot, and a crash alert passed on by Bluetooth: [docs/end-to-end.md](docs/end-to-end.md). None of it is in this repository.
+Phones that notice a rough road, a warning before a bad spot, and a crash alert passed on by Bluetooth: [docs/end-to-end.md](docs/end-to-end.md). Only two small scoring formulas for it exist so far ([engine/hotspot.js](engine/hotspot.js)). The app does not use them, and no phone has collected any data.
 
 ## Demo and pitch
 
