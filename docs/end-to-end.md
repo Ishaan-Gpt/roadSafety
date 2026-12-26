@@ -1,6 +1,8 @@
-# Amber Spot end-to-end: detect, warn, rescue, verify
+# Later: detect, warn, rescue, verify
 
-USP: Roads report themselves. Citizens do not file complaints; phones detect danger, government assigns fixer, fixer proof is verified, repeat sensor passes confirm smoothness improved.
+**This is a plan. None of it is built, and the entry does not claim it.** What works today is the clock and the proof check in the README. The one piece that would strengthen it first is the last: phone passes before and after a repair, as a second proof.
+
+Aim: roads report themselves. Citizens do not file complaints; phones detect danger, government assigns fixer, fixer proof is verified, repeat sensor passes confirm smoothness improved.
 
 ## Three bodies
 1. Citizen app: accelerometer+gyroscope+GPS detects pothole/bump, road smoothness, traffic slowdown, suspected crash. Repeated passes cluster hazard, confidence rises.

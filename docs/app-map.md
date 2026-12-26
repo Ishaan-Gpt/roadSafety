@@ -9,9 +9,9 @@ The main tool. The crashes are real, the contractor, the engineer and the photos
 |---|---|
 | `clock.html` | the clock |
 | `clock.html?demo` | the walk through, from its first step |
-| `clock.html?as=contractor`, `clock.html?as=engineer` | one side each, live between two tabs of one browser |
+| `clock.html?as=contractor`, `clock.html?as=engineer` | one side each, live between two tabs of one browser. On two computers: **Send case file**, then **Open a case file** |
 
-The eight steps of the walk through: 1 the clock starts, 2 it restarts and goes to the top of the list, 3 the contractor's finding, 4 the daylight photo is refused, 5 the photo taken after dark passes the checks, 6 the engineer accepts, 7 the contractor writes "rider's fault" elsewhere, 8 the next crash, with everything said before.
+The eight steps of the walk through: 1 the clock starts, 2 it restarts and goes to the top of the list, 3 the contractor's finding, 4 the daylight photo is refused, 5 the photo taken after dark passes the checks, 6 the engineer reads the code, ticks both boxes (`[data-tick=code]`, `[data-tick=work]`) and accepts (`#accept`), 7 the contractor writes "rider's fault" elsewhere, 8 the next crash, with everything said before.
 
 Demo photos: `site/clock/demo-day.jpg` and `demo-night.jpg`. Picture for the deck and README: `site/clock/shot.png`.
 

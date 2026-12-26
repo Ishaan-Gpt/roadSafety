@@ -40,6 +40,27 @@ A clock starts when a crash kills or badly hurts someone on foot, cycling or on 
 **Not proven on NH-9:** 40 sits inside what luck gave (up to 42). Say so wherever 394 is said at length.
 The 68 of 69 counts the same few places more than once, and the light was designed on this road. It is a reason to visit steady places first, not a forecast.
 
+**On roads it was not built on (`bench/clocks-uk.mjs`, pass mark written first):** British urban A roads pass, 7,212 repeats of 21,961 against 6,610 by luck (highest 6,761). Rural A roads fail, 590 of 10,000 against 647. B roads fail, 1,232 of 10,057 against 1,192 (highest 1,263). Say "on NH-2" with every 394. Never say crashes always come back.
+
+## What makes the proof hard to cheat
+| Claim | Where |
+|---|---|
+| The photo must show a four-letter code made from the site finding, so it did not exist before the finding. The engineer reads it; the tool does not look inside the picture | `codeFor` in `engine/proof.js` |
+| The case file passes between two computers. A changed entry, a swapped photo, an older file or a different past is refused | `receive` in `engine/file.js`, `scripts/check-clock.mjs` |
+| After a repair is accepted the engineer is asked to look again at 3 and 12 months. "Worn out or gone" puts the clock back to the last crash | `engine/clock.js` |
+| Still possible: a skilled edit of a photo, and typing an entry as somebody else. There are no logins | say so |
+
+## Who has asked for this
+| Claim | Source |
+|---|---|
+| March 2025: the parliamentary standing committee called unrepaired black spots "a significant governance failure" and asked for safety audits 3 and 12 months after repair | reported: [Vajiram & Ravi](https://vajiramandravi.com/current-affairs/fixing-indias-highway-black-spots/). Report itself not read |
+| April 2026: the Supreme Court ordered a published list of black spots within 45 days, with lighting to follow | reported: [Verdictum](https://www.verdictum.in/supreme-court/in-re-phalodi-accident-v-national-highways-authority-of-india-2026-insc-388-safety-commuter-article-21-morth-1612354), 2026 INSC 388. Order itself not read |
+| The contract's year runs again from the day the remedy is finished | reported: Business Standard, linked below |
+Not confirmed, so never used: "transverse bar markings within 45 days"; the March 2026 request to check that repaired spots are accident-free.
+
+## Closest entry
+Haz-Track refuses to close a citizen's hazard report without a photo and counts reopenings. Never say nobody else checks repairs. Say: among the entries we could read, none matches the proof to how people were hurt.
+
 ## Why somebody would use it: the reported contract terms
 **Reported, contract text not read by us.** Always say "reported". Never say anybody on NH-2 or NH-9 owed this: those roads were built before it.
 
@@ -82,11 +103,11 @@ Kilometre 492.05: flashed 8 March 2015; in 2016 and 2017 pedestrian after pedest
 | B roads | 150 | 104 (69.3%) | 527 days |
 | **All** | **1,394** | **1,016 (73%)** | |
 
-The scatter test has not been run on British roads. Marks were written down and committed before each run (`docs/protocol.md`). Every pass and every fail is on that page.
+For the lights, the scatter test has not been run on British roads. For the clock it has, above. Marks were written down and committed before each run (`docs/protocol.md`). Every pass and every fail is on that page.
 
 ## Where it fails, said plainly
 - **A police list can miss a crash, and a photo's time can be forged.** The clock compares a contractor's list with the police list and shows what is missing, and it keeps a file that cannot be quietly changed. It cannot see a crash nobody wrote down.
-- **The case file is a hash chain in one browser.** A change, a removal or a cut is detected. There is no server and no login yet.
+- **The case file is a hash chain with no logins.** A change, a removal or a cut is detected, and it can be passed between computers. It cannot prove who typed an entry.
 - **It checks proof, not workmanship.** Passing means the claim is worth an engineer's visit. The engineer decides.
 - **On a busy road many second crashes come by luck.** Scattered, 283 of 584 still would. A clock asks for a check. It does not say whose fault it was.
 - **NH-9 Pune to Solapur:** crashes there hardly repeat in the same places. 41 places flashed, then saw 30 of 185 serious crashes. Only 3 turned steady. On such a road, treat the whole corridor, not spots. 2016 is also missing from that file.

@@ -83,3 +83,8 @@ A teammate's review said, rightly, that the clock had only been counted on the r
 - **Pass, for each kind of road:** the real count is higher than in every one of the 100 rounds.
 
 Reported whatever comes out: `node bench/clocks-uk.mjs`.
+
+## Result of amendment 3
+One pass, two fails. **Urban A roads: pass,** 7,212 repeats against 6,761 in the highest round. **Rural A roads: fail,** 590 against an average of 647. **B roads: fail,** 1,232 against a highest of 1,263. Run once, saved unchanged in `bench/results-clocks-uk.json`.
+
+What we take from it: repeats at the same place are a finding about NH-2 and British town roads, not a general rule. One possible reason, which we have not tested, is that the squares used for scattering are already the ones where crashes happen, and on quiet rural roads there are few of them. We changed nothing after the run.
