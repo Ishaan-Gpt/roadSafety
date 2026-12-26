@@ -10,6 +10,14 @@ Road Safety Hackathon 2027, CoERS, IIT Madras · Theme 02, Protecting Two-Wheele
 
 The road, the crashes, their dates and their hours are real. The contractor, the engineer, the site findings and the two repair photos are made up for the demo, and the tool says so on screen.
 
+## USPs — why Amber Spot is different
+
+- **“Fixed” needs proof.** Evidence must match the crash time, place and harm type; a daylight photo cannot prove a night-crash hazard was fixed.
+- **The crash starts the clock.** Police crash record opens it; contractor cannot open, edit or delete it.
+- **Built on repeat-crash evidence.** On NH-2, 394 of 584 serious walker/cyclist/rider crashes came within a year of an earlier crash at same place, vs about 283 expected if scattered at random.
+- **The engineer decides.** Tool only refuses inadequate proof; it never certifies safety by itself.
+- **No server, less exposure.** Runs in browser, crash records and photos stay local.
+
 ## For the jury
 
 | You want to see | Do this | Takes |
