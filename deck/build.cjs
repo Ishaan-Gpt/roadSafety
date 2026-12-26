@@ -44,7 +44,7 @@ function layout(title, o) {
 }
 layout('PLAIN', {});
 layout('COVER', { dark: true, picture: 'cover.jpg', title: { y: 1.5, w: 6.0, h: 1.3, fontSize: 33, valign: 'top' } });
-layout('DUSK', { dark: true, picture: 'dusk.jpg', title: { w: 7.2, fontSize: 40 } });
+layout('DUSK', { dark: true, picture: 'close.jpg', title: { w: 7.2, fontSize: 40 } });
 const add = (section, master, title, notes) => { const s = p.addSlide({ masterName: master, sectionTitle: section }); s.addText(title, { placeholder: 'title' }); s.addNotes(notes); return s; };
 const text = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, fontSize: 16, color: C.text1, valign: 'top', align: 'left', ...o });
 const head = (s, t, o) => text(s, t, { fontSize: 20, fontFace: '+mj-lt', h: 0.4, ...o });
@@ -115,6 +115,12 @@ const axis = { catAxisLabelColor: C.text1, catAxisLabelFontSize: 14, catAxisLabe
     [['7', 'follow fixed rules'], ['1', 'uses AI to read the photo'], ['0', 'can accept a repair. Only a person can']].forEach(([n, l], i) => { const x = [M + 0.24, 3.75, 7.5][i]; text(s, n, { x, y: 6.4, w: 0.45, h: 0.5, fontSize: 30, fontFace: '+mj-lt', valign: 'middle' }); text(s, l, { x: x + 0.5, y: 6.4, w: i === 2 ? 4.0 : 3.1, h: 0.5, fontSize: 17, valign: 'middle' }); });
     source(s, 'Real screen, playing back real crash records. The contractor and the engineer are made up.'); }
 
+  { const s = add('Proof of concept', 'PLAIN', 'The proof camera takes the photo and seals it', 'This is our newest part, the proof camera. The contractor cannot pick an old photo here. The app takes the photo itself. It writes down the time, the place and how bright it is, and it seals them into the picture. On the right, we changed one single dot in the photo. The check shows it at once. A seal makes a fake much harder, but not impossible, because somebody could still point the camera at a printed picture. That is why a person decides. The picture, the time and the place on this screen are made up for the demo. We have not tried it on a real road yet.');
+    text(s, 'The app takes it live', { x: M, y: 1.32, w: 3.1, h: 0.35, fontSize: 18, bold: true }); text(s, 'One dot was changed, and the check shows it', { x: 4.0, y: 1.32, w: 8.1, h: 0.35, fontSize: 18, bold: true });
+    s.addImage({ path: shot('camera-phone.png'), x: M, y: 1.8, w: 4.95 * (1134 / 2319), h: 4.95, altText: 'The proof camera on a phone: the photo is sealed with the time, the place, the light and the code on the board', objectName: 'proof camera' });
+    s.addImage({ path: shot('camera-changed.png'), x: 4.0, y: 1.8, w: 8.1, h: 8.1 * (1263 / 2082), altText: 'The check says: this photo was changed. A magnifier shows the one dot', objectName: 'seal check' });
+    source(s, 'Real screens with a made-up picture, time and place. It makes a fake much harder, not impossible. Not tried on a real road yet.'); }
+
   p.addSection({ title: 'Evidence' });
   { const s = add('Evidence', 'PLAIN', 'Repeats beat luck on NH-2, but not on NH-9', 'We test everything against plain luck. We take the same crashes and move them to random places, 200 times. On NH-2 the real road has 394 repeats. Luck gives 283 on average, and never more than 309. A harder test gives 347, and never more than 372, so NH-2 still stands out, but by less. On NH-9 it does not work. The real road has 40 repeats, and luck alone reached 42. We say this openly. In Britain, main town roads passed our test, and country main roads and smaller B roads failed. A simple count of crashes also finds the next crashes about as well as our list. What we add is the check on the repair.');
     text(s, 'Hurt again at the same place within a year', { x: M, y: 1.4, w: 7.2, h: 0.35, fontSize: 17, bold: true });
@@ -136,20 +142,18 @@ const axis = { catAxisLabelColor: C.text1, catAxisLabelFontSize: 14, catAxisLabe
     [['Who uses it', 'Two people', 'The contractor sees what needs work and keeps the proof. The government engineer can say no, with a reason.'], ['Why they would', '₹25 lakh', 'for each death in a second crash within a year and 500 m, if a defect in the project caused it. Model contract only, and only once a project signs it.'], ['Cost to grow', '₹9.5 to 26 lakh', 'a year for visits and engineers on 123 km. Our estimate, repairs extra. The next road needs only its crash list, and nothing on the road.']].forEach(([k, a, b], i) => { const y = 1.45 + i * 1.75; card(s, 5.7, y, 6.98, 1.55, `row ${i + 1}`); text(s, k, { x: 5.98, y: y + 0.24, w: 2.5, h: 0.3, fontSize: 14, bold: true, color: C.text2 }); text(s, a, { x: 5.98, y: y + 0.58, w: 2.65, h: 0.75, fontSize: i === 2 ? 22 : 28, fontFace: '+mj-lt', valign: 'top' }); text(s, b, { x: 8.75, y: y + 0.08, w: 3.7, h: 1.39, fontSize: 15, valign: 'middle' }); });
     source(s, 'MoRTH model EPC contract, October 2026, clause 14.4(iv), pages 73 and 74. NHAI crash records, 2015 to 2017 (Zenodo 7773156). Costs: our estimate.'); }
 
-  p.addSection({ title: 'Team' });
-  { const s = add('Team', 'PLAIN', 'The team', 'Before you submit, fill in TEAM at the top of deck/build.cjs with each name, role and one line. Then say one sentence each about who you are and what you built. Before this we built Telltale, which watches car complaints for the first signs of a recall. It taught us to check every alarm and to show where we were wrong. The code and the data here are new.');
-    const g = 0.35, cw = (W - 2 * M - g * (TEAM.length - 1)) / TEAM.length;
-    TEAM.forEach((m, i) => { const x = M + i * (cw + g); card(s, x, 1.45, cw, 2.75, `member ${i + 1}`); s.addShape(S.ellipse, { x: x + 0.35, y: 1.8, w: 0.8, h: 0.8, fill: { color: C.accent1 }, objectName: `member ${i + 1} mark` }); text(s, m.name, { x: x + 1.4, y: 1.8, w: cw - 1.7, h: 0.45, fontSize: 24, bold: true, valign: 'middle' }); text(s, m.role, { x: x + 1.4, y: 2.28, w: cw - 1.7, h: 0.35, fontSize: 17, color: C.text2 }); text(s, m.line, { x: x + 0.35, y: 3.0, w: cw - 0.7, h: 0.95, fontSize: 17 }); });
-    head(s, 'What we built before', { x: M, y: 4.7, w: 6 });
-    text(s, 'Telltale watches car complaints for the first signs of a recall. It taught us to check every alarm, and to show where we were wrong. The code and the data here are new.', { x: M, y: 5.2, w: 9.6, h: 1.1, fontSize: 18, color: C.text2 }); }
-
-  p.addSection({ title: 'The ask' });
-  { const s = add('The ask', 'DUSK', 'One road, one year', 'We ask for one road and one year. Please introduce us to one contractor and the engineer who checks its work, and to a researcher who will try to fool the tool. In month 1 we load the police list. In months 2 and 3 every repair called fixed on that road goes through the tool. From month 4 to 12 we count what happens. We stop if the engineer overrules the tool in more than 1 of 5 cases, or if fewer than 1 in 10 claims are refused. We will share the result either way. This is our own proposal, and nobody has agreed to it yet. Thank you.');
+  p.addSection({ title: 'The ask and the team' });
+  { const s = add('The ask and the team', 'DUSK', 'One road, one year', 'We ask for one road and one year. Please introduce us to one contractor and the engineer who checks its work, and to a researcher who will try to fool the tool. In month 1 we load the police list. In months 2 and 3 every repair called fixed on that road goes through the tool. From month 4 to 12 we count what happens. We stop if the engineer overrules the tool in more than 1 of 5 cases, or if fewer than 1 in 10 claims are refused. We will share the result either way. This is our own proposal, and nobody has agreed to it yet. Before this we built Telltale, which watches car complaints for the first signs of a recall. It taught us to check every alarm and to show where we were wrong. The code and the data here are new. Thank you. (Before you submit, fill in TEAM at the top of deck/build.cjs.)');
     head(s, 'What we ask CoERS for', { x: M, y: 1.45, w: 5.4, fontSize: 22, color: C.accent1 });
     text(s, ['One contractor, and the engineer who checks its work', 'The police crash list for that road', 'A researcher who will try to fool the tool'].map((t, i) => ({ text: t, options: { bullet: { indent: 16 }, breakLine: i < 2 } })), { x: M, y: 1.95, w: 5.0, h: 1.6, fontSize: 18, color: C.background1, paraSpaceAfter: 6 });
     head(s, 'What we will do', { x: M, y: 3.85, w: 5.4, fontSize: 22, color: C.accent1 });
     [['Month 1', 'Load the police list'], ['Months 2 and 3', 'Check every repair called “fixed”'], ['Months 4 to 12', 'Count refusals and quiet places']].forEach(([a, b], i) => { text(s, a, { x: M, y: 4.4 + i * 0.45, w: 1.75, h: 0.35, fontSize: 17, bold: true, color: C.background1 }); text(s, b, { x: M + 1.8, y: 4.4 + i * 0.45, w: 3.6, h: 0.35, fontSize: 17, color: C.background1 }); });
     text(s, 'We stop if the engineer overrules the tool in more than 1 of 5 cases, or if fewer than 1 in 10 claims are refused.', { x: M, y: 5.95, w: 5.1, h: 0.7, fontSize: 16, color: C.accent1 });
+    head(s, 'The team', { x: 7.0, y: 1.45, w: 5.6, fontSize: 22, color: C.accent1 });
+    const n = TEAM.length, g = 0.15, ch = Math.min(1.35, (3.55 - g * (n - 1)) / n);
+    TEAM.forEach((m, i) => { const y = 1.98 + i * (ch + g); card(s, 7.0, y, 5.68, ch, 'member ' + (i + 1), C.background1); text(s, [{ text: m.name, options: { bold: true, fontSize: n > 2 ? 17 : 22 } }, { text: '   ' + m.role, options: { color: C.text2, breakLine: true } }, { text: m.line }], { x: 7.28, y, w: 5.15, h: ch, valign: 'middle' }); });
+    head(s, 'What we built before', { x: 7.0, y: 5.35, w: 5.6, fontSize: 18, color: C.accent1 });
+    text(s, 'Telltale watches car complaints for the first signs of a recall. It taught us to check every alarm, and to show where we were wrong.', { x: 7.0, y: 5.75, w: 5.68, h: 0.95, fontSize: 16, color: C.background1 });
     source(s, 'Our own proposal. Nobody has agreed to it yet.', true); }
 
   const out = path.join(__dirname, 'amber-spot-deck.pptx');
