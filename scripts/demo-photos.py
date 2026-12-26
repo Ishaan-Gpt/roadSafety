@@ -5,6 +5,13 @@ W, H = 1200, 900
 src = Image.open('site/story/stills/1.webp').convert('RGB')
 base = src.crop((820, 130, 1600, 715)).resize((W, H), Image.LANCZOS)
 POSTS = [(1010, 640, 1.0), (770, 470, .52)]  # foot x, foot y, scale
+BOARD = [(772, 604), (948, 590), (954, 716), (778, 730)]  # clock/main.js writes the one-time code here
+def board(im, lit):
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.line([(862, 700), (866, 812)], fill=(92, 70, 48, 255), width=12)
+    d.polygon([(x + 6, y + 7) for x, y in BOARD], fill=(20, 20, 18, 90))
+    d.polygon(BOARD, fill=(214, 204, 176, 255) if lit else (244, 245, 238, 255), outline=(60, 58, 52, 255))
+    return im
 def posts(im, lit):
     d = ImageDraw.Draw(im, 'RGBA')
     for x, y, s in POSTS:
@@ -35,5 +42,6 @@ def save(im, path, when, lat, lon):
     gps = e.get_ifd(0x8825); gps[1], gps[2], gps[3], gps[4] = 'N', dms(lat), 'E', dms(lon)
     im.save(path, quality=86, exif=e)
 # Positions are made up and only have to agree with each other: we have no surveyed coordinates for this kilometre.
+board(day, False); board(night, True)
 save(day, 'site/clock/demo-day.jpg', '2015:08:14 14:10:00', 23.60010, 87.20010)
 save(night, 'site/clock/demo-night.jpg', '2015:08:14 19:45:00', 23.60018, 87.20022)

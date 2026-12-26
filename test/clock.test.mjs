@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { clocks, order, opens, repeats } from '../engine/clock.js';
-import { answersTo, check, fingerprint, readPhoto } from '../engine/proof.js';
-import { accepted, append, broken, missing } from '../engine/file.js';
+import { answersTo, check, codeFor, fingerprint, readPhoto } from '../engine/proof.js';
+import { accepted, append, broken, missing, receive } from '../engine/file.js';
 import { index } from '../engine/records.js';
 import { parseCsv, guessColumns, toRecords } from '../engine/import.js';
 
@@ -82,4 +82,22 @@ test('the benchmark file matches the code', () => {
 });
 test('each kind of harm has work that answers it', () => {
   assert.deepEqual(answersTo(rec({ hour: 21 })), ['crossing', 'light']); assert.deepEqual(answersTo(rec({ users: ['two-wheeler'], how: 'skidding' })), ['surface']); assert.equal(opens(rec({})), true);
+});
+test('the code for the photo comes from the site finding, so it cannot be known before it', async () => {
+  const at = async (kind, date) => codeFor((await append([], { place: '1', by: 'x', kind, date, data: { km: 1 } }))[0].print);
+  assert.match(await at('finding', 1), /^[A-Z0-9]{4}$/); assert.equal(await at('finding', 1), await at('finding', 1));
+  const all = new Set(); for (let d = 0; d < 200; d++) all.add(await at('finding', d)); assert.ok(all.size > 195);
+});
+test('a case file from the other side is taken in only if it is whole and carries on from ours', async () => {
+  const add = (log, kind) => append(log, { place: '1', by: 'x', kind, date: 1, data: { km: 1, done: 2 } });
+  const a = await add([], 'finding'), b = await add(a, 'claimed'), c = await add(a, 'refused');
+  assert.deepEqual(await receive(a, b, b.at(-1).print), { ok: true, added: 1 }); assert.deepEqual(await receive([], b), { ok: true, added: 2 });
+  assert.equal((await receive(b, a)).why, 'older'); assert.deepEqual(await receive(b, c), { ok: false, why: 'different', at: 2 });
+  assert.deepEqual(await receive(a, [b[0], { ...b[1], kind: 'accepted' }]), { ok: false, why: 'altered', at: 2 });
+});
+test('a repair found worn out at the later look stops counting, and the clock goes back to the crash', async () => {
+  let log = await append([], { place: '1', by: 'e', kind: 'accepted', date: 1, data: { km: 497.75, done: D('2015-08-14') } });
+  const c = at('2015-11-20', accepted(log)); assert.deepEqual(c.looks.map((l) => [l.months, (l.due - D('2015-08-14')) / day]), [[3, 91], [12, 365]]);
+  log = await append(log, { place: '1', by: 'e', kind: 'worn', date: 2, data: { km: 497.75 } });
+  assert.deepEqual(accepted(log), []); assert.equal(at('2015-11-20', accepted(log)).work, null); assert.equal(at('2015-11-20', accepted(log)).looks.length, 0);
 });

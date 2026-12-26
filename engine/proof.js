@@ -46,6 +46,13 @@ export function check(claim, c, { today, seen = [], site = null } = {}) {
   if (p.print && seen.includes(p.print)) add('reused', false, 'This exact photo has already been used as proof.');
   return { pass: out.every((x) => x.ok), checks: out, unanswered };
 }
+/**
+ * The one-time code for a proof photo. It comes from the fingerprint of the site finding, so it did not exist before the
+ * finding was written: a photo that shows it cannot be older. The engineer reads it off the photo; the tool does not.
+ */
+const LETTERS = 'ACDEFHJKLMNPRTUVWXY3479';
+export const codeFor = (print) => [0, 8, 16, 24].map((k) => LETTERS[parseInt(print.slice(k, k + 8), 16) % LETTERS.length]).join('');
+
 export function metres(a, b) {
   const R = 6371000, q = Math.PI / 180, x = (b.lon - a.lon) * q * Math.cos(((a.lat + b.lat) / 2) * q), y = (b.lat - a.lat) * q;
   return Math.hypot(x, y) * R;

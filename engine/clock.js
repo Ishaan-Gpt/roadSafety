@@ -5,7 +5,7 @@
 import { AMBER, isExposed, judge } from './amber.js';
 import { DAY, YEAR, gap, isSerious } from './records.js';
 
-export const CLOCK = { reach: 250, year: 365 * DAY };
+export const CLOCK = { reach: 250, year: 365 * DAY, looks: [[3, 91 * DAY], [12, 365 * DAY]] };
 export const isDark = (r) => r.hour != null && (r.hour >= 18 || r.hour < 6);
 export const opens = (r) => isExposed(r) && isSerious(r);
 
@@ -38,6 +38,7 @@ function settle(c, accepted, t) {
   const last = c.crashes.at(-1).date;
   const w = accepted.filter((a) => Math.abs(a.km - c.at.km) * 1000 <= CLOCK.reach && a.done >= last && a.done <= t).sort((p, q) => q.done - p.done)[0];
   c.work = w || null; c.from = w ? w.done : last; c.due = c.from + CLOCK.year;
+  c.looks = w ? CLOCK.looks.map(([months, after]) => ({ months, due: w.done + after })) : [];  // go back and look again
   return c;
 }
 

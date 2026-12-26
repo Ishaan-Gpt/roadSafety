@@ -1,8 +1,8 @@
 // The clock page. Crash records open the clocks; the contractor and the engineer write in the case file; proof.js decides
 // whether a claim may reach the engineer at all. Entries live in this browser and are shared between its open tabs.
 import { clocks, isDark, opens, order } from '../../engine/clock.js';
-import { WORKS, answersTo, check, fingerprint, readPhoto, says } from '../../engine/proof.js';
-import { accepted, append, broken, missing } from '../../engine/file.js';
+import { WORKS, answersTo, check, codeFor, fingerprint, readPhoto, says } from '../../engine/proof.js';
+import { accepted, append, broken, missing, receive } from '../../engine/file.js';
 import { index } from '../../engine/records.js';
 import { guessColumns, parseCsv, toRecords } from '../../engine/import.js';
 import { DAY, HARM, cap, date, dateShort, fill, h, how, isoDay, kmSign, num, parseDay, plural, roadName, s, who } from '../app/util.js';
@@ -12,8 +12,10 @@ const LIMITS = { nh2: ['NH-2 Barwa-Adda–Panagarh', [398.24, 521.12]], nh9: ['N
 const KEY = 'amber-clock-1', roads = {};
 const st = { road: 'nh2', today: Date.UTC(2015, 6, 24), km: 497.75, logs: {}, draft: null, guide: -1 };
 try { st.logs = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* a private window keeps nothing */ }
+const PICS = 'amber-clock-photos-1'; let pics = {}; try { pics = JSON.parse(localStorage.getItem(PICS)) || {}; } catch { /* same */ }
+const keepPics = () => { try { localStorage.setItem(PICS, JSON.stringify(pics)); } catch { /* too big to keep: it stays for this visit */ } };
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st.logs)); } catch { /* same */ } };
-addEventListener('storage', (e) => { if (e.key === KEY) { try { st.logs = JSON.parse(e.newValue) || {}; } catch { return; } draw(); } });
+addEventListener('storage', (e) => { if (e.key === PICS) { try { pics = JSON.parse(e.newValue) || {}; } catch { return; } draw(); } if (e.key === KEY) { try { st.logs = JSON.parse(e.newValue) || {}; } catch { return; } draw(); } });
 const as = new URLSearchParams(location.search).get('as'); if (as) document.body.dataset.as = as;
 
 const log = () => st.logs[st.road]?.log || [];
@@ -26,6 +28,17 @@ async function write(by, kind, c, data = {}) {
   const next = await append(now, { place: placeOf(c), by, kind, date: st.today, data: { km: c.at.km, ...data } });
   st.logs[st.road] = { log: next, last: next.at(-1).print }; keep(); return true;
 }
+// The demo photos have a blank board; the code is written on it here, the way a site crew would with a marker.
+const inked = {};
+async function demoPhoto(key, code) {
+  const id = key + code; if (inked[id]) return inked[id];
+  const img = new Image(); img.src = at(`demo-${key}.jpg`).href; await img.decode();
+  const c = h('canvas', { width: img.naturalWidth, height: img.naturalHeight }), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  await document.fonts.load('60px Yatra'); g.translate(863, 662); g.rotate(-0.075); g.font = `62px ${getComputedStyle(document.documentElement).getPropertyValue('--paint')}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#22211d'; g.fillText(code, 0, 6);
+  return (inked[id] = c.toDataURL('image/jpeg', 0.9));
+}
+const asData = (file) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
+const codeOf = (c) => { const f = mine(c).filter((e) => (e.kind === 'finding' || e.kind === 'rider') && e.date >= c.crashes.at(-1).date).at(-1); return f ? codeFor(f.print) : null; };
 let sayT; const say = (t) => { $('#chain').textContent = t; clearTimeout(sayT); sayT = setTimeout(chain, 6000); };
 
 // ---- small drawings
@@ -73,7 +86,7 @@ const head = (id, title, key) => h('header', h(`h2#${id}`, title), as ? h('a', {
 function drawContractor() {
   const c = current, box = $('#contractor'), top = head('con-h', 'Contractor', 'contractor');
   if (!c || !c.open) { fill(box, top, h('p', { style: 'margin-top:14px' }, 'Nothing to answer for here today.')); return; }
-  const es = mine(c), since = es.filter((e) => e.date >= c.crashes.at(-1).date), finding = since.filter((e) => e.kind === 'finding' || e.kind === 'rider').at(-1), state = since.filter((e) => ['claimed', 'returned', 'accepted'].includes(e.kind)).at(-1)?.kind;
+  const es = mine(c), since = es.filter((e) => e.date >= c.crashes.at(-1).date), finding = since.filter((e) => e.kind === 'finding' || e.kind === 'rider').at(-1), state = since.filter((e) => ['claimed', 'returned', 'accepted', 'held', 'worn'].includes(e.kind)).at(-1)?.kind;
   if (!st.draft || st.draft.id !== c.id || st.draft.strikes !== c.strikes) st.draft = { id: c.id, strikes: c.strikes, works: new Set(), photo: null, found: null };
   const d = st.draft, need = [...new Set(c.crashes.flatMap(answersTo))];
   const old = es.find((e) => e.kind === 'rider' && e.date < c.crashes.at(-1).date);
@@ -83,27 +96,30 @@ function drawContractor() {
     rows.push(h('h3', 'What did you find on site?'), h('div.pick', { role: 'radiogroup', 'aria-label': 'Finding' }, [['road', 'Something is wrong with the road', need.length ? `Look for: ${need.map((k) => ({ crossing: 'no safe place to cross', light: 'no light after dark', surface: 'a loose or broken surface', speed: 'fast approach', conflict: 'a gap people turn through' })[k]).join(', ')}` : 'The records share no cause, so ask for a safety audit'], ['rider', 'Rider’s or walker’s fault', 'Allowed. It stays on file.']].map(([v, t, sub]) => h('label', h('input', { type: 'radio', name: 'found', value: v, checked: d.found === v, onchange: () => { d.found = v; drawContractor(); } }), h('span', t, h('small', sub))))),
       h('div.go', h('button.btn.btn--main#put-finding', { type: 'button', disabled: !d.found, onclick: async () => { if (await write('Contractor', d.found === 'rider' ? 'rider' : 'finding', c, { need })) draw(); } }, 'Write it in the file')));
   } else if (state === 'claimed') rows.push(h('div.told', h('b', 'Waiting for the engineer'), h('p.small', 'Your proof matched how people were hurt here. The engineer decides.')));
-  else if (state === 'accepted') rows.push(h('div.told', h('b', 'Accepted by the engineer'), h('p.small', `The place now has to go a year without a serious crash. ${c.left} days left.`)));
+  else if (state === 'accepted' || state === 'held') rows.push(h('div.told', h('b', 'Accepted by the engineer'), h('p.small', `The place now has to go a year without a serious crash. ${c.left} days left.`)), lookList(c, es));
   else {
+    if (state === 'worn') rows.push(h('div.told.told--bad', h('b', 'The repair is worn out or gone'), h('p.small', 'The engineer went back and looked. The clock is running from the last crash again.')));
     if (state === 'returned') rows.push(h('div.told.told--bad', h('b', 'The engineer sent it back'), h('p.small', 'Look at the place again and send new proof.')));
     if (finding.kind === 'rider') rows.push(h('div.told', h('b', 'You wrote “rider’s fault”'), h('p.small', 'The clock keeps running. You can still repair the road.')));
     rows.push(h('h3', 'What did you repair?'), h('div.pick', Object.entries(WORKS).map(([k, t]) => h('label', h('input', { type: 'checkbox', value: k, checked: d.works.has(k), onchange: (e) => { e.target.checked ? d.works.add(k) : d.works.delete(k); drawContractor(); } }), h('span', t)))),
-      h('h3', 'Photo of the finished work'), h('div.photos', [['day', 'Demo photo, afternoon'], ['night', 'Demo photo, evening']].map(([k, t]) => h('button', { type: 'button', 'data-photo': k, 'aria-pressed': String(d.photo?.key === k), onclick: () => take(k) }, h('img', { src: at(`demo-${k}.jpg`).href, alt: '' }), h('span', t))),
+      h('h3', 'Photo of the finished work'), h('p.code', h('b', codeOf(c)), h('span', 'Write this code on a board and put it in the photo. It did not exist before the site visit, so an old photo cannot have it.')), h('div.photos', [['day', 'Demo photo, afternoon'], ['night', 'Demo photo, evening']].map(([k, t]) => h('button', { type: 'button', 'data-photo': k, 'aria-pressed': String(d.photo?.key === k), onclick: () => take(k) }, h('img', { src: at(`demo-${k}.jpg`).href, alt: '', 'data-demo': k }), h('span', t))),
         h('label.as-photo', { 'aria-pressed': String(d.photo?.key === 'own') }, d.photo?.key === 'own' ? `Your photo: ${d.photo.name}` : 'Use a photo of your own', h('input.sr#own-photo', { type: 'file', accept: 'image/jpeg', onchange: (e) => e.target.files[0] && take('own', e.target.files[0]) }))),
       h('div.go', h('button.btn.btn--main#fixed', { type: 'button', disabled: !d.photo, onclick: claim }, 'Fixed')));
   }
-  fill(box, rows);
+  fill(box, rows); const code = codeOf(c); if (code) for (const i of box.querySelectorAll('img[data-demo]')) demoPhoto(i.dataset.demo, code).then((u) => { i.src = u; });
 }
+const lookList = (c, es) => h('ul.looks', c.looks.map((l) => { const done = es.find((e) => e.kind === 'held' && e.data.months === l.months); return h('li', { 'data-due': String(!done && st.today >= l.due) }, h('b', `${l.months} months`), h('span', done ? `Seen in place on ${dateShort(done.date)}` : `Look again on ${dateShort(l.due)}`)); }));
 async function take(key, file) {
   const bytes = file ? await file.arrayBuffer() : await (await fetch(at(`demo-${key}.jpg`))).arrayBuffer(), info = readPhoto(bytes);
   // The two demo photos were "taken" on 14 August 2015. On any other day of the replay they are given that day, same time.
   if (key !== 'own' && isoDay(info.taken) !== isoDay(st.today)) info.taken = st.today - (st.today % DAY) + (info.taken % DAY);
-  st.draft.photo = { key, name: file?.name, src: file ? URL.createObjectURL(file) : at(`demo-${key}.jpg`).href, print: await fingerprint(bytes), ...info }; drawContractor();
+  st.draft.photo = { key, name: file?.name, src: file ? await asData(file) : await demoPhoto(key, codeOf(current)), print: await fingerprint(bytes), ...info }; drawContractor();
 }
 async function claim() {
   const c = current, d = st.draft, p = d.photo, seen = log().filter((e) => e.kind === 'accepted' && Math.abs(e.data.km - c.at.km) > 0.25).map((e) => e.data.print), works = [...d.works];
   const out = check({ km: c.at.km, work: works, done: st.today, photo: p }, c, { today: st.today, seen });
-  if (!(await write('Contractor', out.pass ? 'claimed' : 'refused', c, { works, done: st.today, print: p.print, taken: p.taken, demo: p.key !== 'own' ? p.key : null, why: out.checks.filter((x) => !x.ok).map((x) => x.text) }))) return;
+  if (!(await write('Contractor', out.pass ? 'claimed' : 'refused', c, { works, done: st.today, print: p.print, taken: p.taken, demo: p.key !== 'own' ? p.key : null, code: codeOf(c), why: out.checks.filter((x) => !x.ok).map((x) => x.text) }))) return;
+  if (p.key === 'own') { pics[p.print] = p.src; keepPics(); }
   verdict(out, p); draw();
 }
 const ORDER = ['dark', 'time', 'place', 'position', 'reused', 'work', 'photo'];
@@ -122,18 +138,22 @@ function drawEngineer() {
   if (!c) { fill(box, top, h('p', { style: 'margin-top:14px' }, 'No case here.')); return; }
   const es = mine(c), last = c.crashes.at(-1).date, claims = es.filter((e) => e.kind === 'claimed' && e.date >= last).at(-1), done = claims && es.some((e) => e.n > claims.n && ['accepted', 'returned'].includes(e.kind)), refused = es.filter((e) => e.kind === 'refused' && e.date >= last), rider = es.filter((e) => e.kind === 'rider').at(-1);
   const rows = [top];
-  if (claims && !done) rows.push(h('h3', 'A claim to decide'), h('img.proof', { src: claims.data.demo ? at(`demo-${claims.data.demo}.jpg`).href : st.draft?.photo?.src || '', alt: 'Photo sent as proof', hidden: !claims.data.demo && !st.draft?.photo }), h('p', { style: 'margin-top:8px' }, `${claims.data.works.map((k) => WORKS[k]).join(' and ')}. Photo taken at ${says.taken(claims.data.taken)} on ${dateShort(claims.data.taken)}.`),
-    h('div.go', h('button.btn.btn--main#accept', { type: 'button', onclick: () => decide('accepted', claims) }, 'Accept'), h('button.btn#return', { type: 'button', onclick: () => decide('returned', claims) }, 'Send back')));
-  else if (c.work) rows.push(h('div.told', h('b', 'You accepted the work'), h('p.small', 'If someone is badly hurt here within the year, this case opens again by itself.')));
+  const look = c.looks.find((l) => !es.some((e) => e.kind === 'held' && e.data.months === l.months)), acc = es.filter((e) => e.kind === 'accepted').at(-1);
+  if (claims && !done) {
+    const pic = h('img.proof', { src: pics[claims.data.print] || '', alt: 'Photo sent as proof', hidden: !claims.data.demo && !pics[claims.data.print] }); if (claims.data.demo) demoPhoto(claims.data.demo, claims.data.code).then((u) => { pic.src = u; });
+    const yes = h('button.btn.btn--main#accept', { type: 'button', disabled: true, onclick: () => decide('accepted', claims) }, 'Accept'), ticks = ['The board says ', 'I can see the finished work'].map((t, i) => h('label', h('input', { type: 'checkbox', 'data-tick': i ? 'work' : 'code', onchange: () => { yes.disabled = [...box.querySelectorAll('[data-tick]')].some((x) => !x.checked); } }), h('span', t, i ? null : h('b', claims.data.code))));
+    rows.push(h('h3', 'A claim to decide'), pic, h('p', { style: 'margin-top:8px' }, `${claims.data.works.map((k) => WORKS[k]).join(' and ')}. Photo taken at ${says.taken(claims.data.taken)} on ${dateShort(claims.data.taken)}.`), h('div.pick', ticks), h('div.go', yes, h('button.btn#return', { type: 'button', onclick: () => decide('returned', claims) }, 'Send back')));
+  } else if (c.work && look && st.today >= look.due) rows.push(h('h3', `Go back and look: ${look.months} months on`), h('p', 'Is the repair still there and still working?'), h('div.go', h('button.btn.btn--main#held', { type: 'button', onclick: () => decide('held', acc, { months: look.months }) }, 'Still working'), h('button.btn#worn', { type: 'button', onclick: () => decide('worn', acc, { months: look.months }) }, 'Worn out or gone')));
+  else if (c.work) rows.push(h('div.told', h('b', 'You accepted the work'), h('p.small', 'If someone is badly hurt here within the year, this case opens again by itself.')), lookList(c, es), look && look.due <= road().end ? h('div.go', h('button.btn#to-look', { type: 'button', onclick: () => go({ today: look.due }) }, `Go to the ${look.months}-month look`)) : null);
   else if (rider) rows.push(h('div.told.told--bad', h('b', `${date(rider.date)}: the contractor wrote “rider’s fault”.`), h('p.small', rider.date < last ? `Someone was hurt here again ${plural(Math.round((last - rider.date) / DAY), 'day')} later.` : 'No repair is on file. The clock is running.')));
   else rows.push(h('div.told', h('b', refused.length ? `${plural(refused.length, 'claim')} stopped before reaching you` : 'Nothing to decide yet'), h('p.small', refused.length ? refused.at(-1).data.why[0] : 'A claim reaches you only when its proof matches how people were hurt.')));
   rows.push(h('h3', 'How people were hurt here'), h('ul.hurt', [...c.crashes].reverse().map((r) => h('li', isDark(r) ? moon() : sun(), h('span', `${cap(who(r))}, ${HARM[r.severity]}`, h('small', `${date(r.date)}${r.hour != null ? `, about ${says.clock(r.hour)}` : ''}${how(r) ? `, ${how(r)}` : ''}${r.id != null ? `, record ${r.id}` : ''}`))))));
   for (const r of c.doubts) rows.push(h('p.small.doubt', { style: 'margin-top:6px' }, `Record ${r.id} on ${dateShort(r.date)} has the same hour and place a day apart, so it may be one crash typed twice. It is not counted.`));
   fill(box, rows);
 }
-async function decide(kind, e) { if (await write('Engineer', kind, current, { works: e.data.works, done: e.data.done, print: e.data.print })) draw(); }
+async function decide(kind, e, more = {}) { if (await write('Engineer', kind, current, { ...(kind === 'worn' ? { km: e.data.km } : {}), works: e.data.works, done: e.data.done, print: e.data.print, ...more })) draw(); }
 
-const LINE = { finding: 'Contractor: something is wrong with the road', rider: 'Contractor: rider’s fault', refused: 'Claim refused', claimed: 'Claim reached the engineer', accepted: 'Engineer accepted the work', returned: 'Engineer sent it back' };
+const LINE = { finding: 'Contractor: something is wrong with the road', rider: 'Contractor: rider’s fault', refused: 'Claim refused', claimed: 'Claim reached the engineer', accepted: 'Engineer accepted the work', returned: 'Engineer sent it back', held: 'Engineer looked again: still working', worn: 'Engineer looked again: worn out or gone' };
 function drawFile() {
   const c = current; $('#today').textContent = date(st.today); $('#date').value = isoDay(st.today); $('#date').min = isoDay(road().start); $('#date').max = isoDay(road().end);
   const rows = c ? [...c.crashes.map((r) => ({ t: r.date, k: 'crash', a: r.deaths ? 'Someone killed' : 'Someone badly hurt', b: `${cap(who(r))}, from the police list`, o: 0 })), ...mine(c).map((e) => ({ t: e.date, k: e.kind, a: LINE[e.kind], b: e.kind === 'refused' ? e.data.why[0] : e.data.works?.length ? e.data.works.map((k) => WORKS[k]).join(', ') : `Entry ${e.n}`, o: e.n }))].sort((p, q) => p.t - q.t || p.o - q.o) : [];
@@ -161,7 +181,8 @@ function setRoad(k, name, list, km) { const [r] = index(list, 250); r.km = km ||
 function lists(mode) {
   const box = $('#lists'), out = h('div', { 'aria-live': 'polite' });
   const own = async (job) => { try { const r = await job(); const by = new Map(); for (const x of r.records) if (Number.isFinite(x.km)) by.set(x.road, [...(by.get(x.road) || []), x]); const [name, l] = [...by].sort((p, q) => q[1].length - p[1].length)[0]; setRoad('own', name, l); go({ road: 'own', km: null, today: null }); const refused = Object.values(r.refused).reduce((a, b) => a + b, 0); fill(out, h('p.big#own-n', num(l.length)), h('p', `crashes read on ${name}. ${plural(refused, 'row')} refused, ${plural(r.repeats, 'repeat')} left out. ${plural(all.filter((c) => c.open).length, 'clock')} running on the last day.`)); } catch (e) { fill(out, h('p.oops', e.message)); } };
-  const two = async (job) => { try { const l = (await job()).records.filter((r) => Number.isFinite(r.km)), lo = Math.min(...l.map((r) => r.date)), hi = Math.max(...l.map((r) => r.date)), police = road().list.filter((r) => r.date >= lo && r.date <= hi), gone = missing(police, l), bad = gone.filter(opens); fill(out, h('p.big#gone-n', { 'data-missing': gone.length, 'data-serious': bad.length }, num(gone.length)), h('p', `crashes are on the police list but not on the contractor’s, out of ${num(police.length)} between ${dateShort(lo)} and ${dateShort(hi)}.${bad.length ? ` In ${bad.length} of them someone on foot or two wheels was killed or badly hurt:` : ''}`), h('ul', bad.map((r) => h('li', `km ${kmSign(r.km)}, ${date(r.date)}: ${who(r)}, ${HARM[r.severity]}`)))); } catch (e) { fill(out, h('p.oops', e.message)); } };
+  const two = async (job) => { try { const l = (await job()).records.filter((r) => Number.isFinite(r.km)), a = new Date(Math.min(...l.map((r) => r.date))), z = new Date(Math.max(...l.map((r) => r.date))), lo = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), 1), hi = Math.max(+z, Math.min(st.today, Date.UTC(z.getUTCFullYear(), z.getUTCMonth() + 1, 0))), // whole months, or the newest crash could be left off unseen
+     police = road().list.filter((r) => r.date >= lo && r.date <= hi), gone = missing(police, l), bad = gone.filter(opens); fill(out, h('p.big#gone-n', { 'data-missing': gone.length, 'data-serious': bad.length }, num(gone.length)), h('p', `crashes are on the police list but not on the contractor’s, out of ${num(police.length)} between ${dateShort(lo)} and ${dateShort(hi)}.${bad.length ? ` In ${bad.length} of them someone on foot or two wheels was killed or badly hurt:` : ''}`), h('ul', bad.map((r) => h('li', `km ${kmSign(r.km)}, ${date(r.date)}: ${who(r)}, ${HARM[r.severity]}`)))); } catch (e) { fill(out, h('p.oops', e.message)); } };
   const get = (p) => async () => readList(await (await fetch(at(p))).text(), road().road), pick = (fn) => h('label.btn.btn--main', 'Choose a CSV', h('input.sr', { type: 'file', accept: '.csv,.txt', onchange: (e) => e.target.files[0] && fn(() => readList(e.target.files[0], mode === 'own' ? undefined : road().road)) }));
   fill(box, h('h2#lists-h', mode === 'own' ? 'Use your own list' : 'Did they leave any out?'), h('p', { style: 'margin-top:8px' }, mode === 'own' ? 'Bring the police crash list for your road as a CSV: road, kilometre, date, time, how badly people were hurt and who was involved. It is read on this computer and sent nowhere.' : 'A contractor could keep a crash off their own list. Give it here and it is held against the police list, crash by crash.'),
     h('div.go', pick(mode === 'own' ? own : two), h('button.btn#lists-try', { type: 'button', onclick: () => (mode === 'own' ? own(get('../../data/sample-register.csv')) : (async () => { if (st.road !== 'nh2') go({ road: 'nh2', km: 497.75, today: Date.UTC(2015, 7, 14) }); await two(get('../../data/demo-contractor-list.csv')); })()) }, mode === 'own' ? 'Try the sample' : 'Try a made-up contractor’s list'), h('button.btn#lists-close', { type: 'button', onclick: () => box.close() }, 'Close')), out);
@@ -178,7 +199,7 @@ const STEPS = [
   ['The contractor goes to look and says what was wrong.', async () => { go({ today: D(2015, 7, 24) }); await press('#contractor input[value=road]'); await press('#put-finding'); }],
   ['Three weeks on, they say it is fixed, and send a photo.', async () => { go({ today: D(2015, 8, 14) }); await press('#contractor input[value=light]'); await press('#contractor input[value=speed]'); await press('[data-photo=day]'); await wait(500); await press('#fixed', 600); }],
   ['So they go back after dark.', async () => { $('#verdict').close(); await press('[data-photo=night]'); await wait(400); await press('#fixed', 700); }],
-  ['The engineer accepts it. The clock starts again from the day of the work, and the repair has to hold for a year.', async () => { $('#verdict').close(); go({ today: D(2015, 8, 17) }); await press('#accept', 900); }],
+  ['The engineer reads the code on the board, which an old photo could not have, and accepts. The repair now has to hold for a year.', async () => { $('#verdict').close(); go({ today: D(2015, 8, 17) }); await press('[data-tick=code]', 700); await press('[data-tick=work]', 300); await press('#accept', 500); }],
   ['Now the other ending. Same place, but the contractor writes “rider’s fault” and repairs nothing.', async () => { await fresh(); go({ road: 'nh2', km: 497.75, today: D(2015, 7, 24) }); await press('#contractor input[value=rider]', 700); await press('#put-finding', 700); }],
   ['The next crash on record: someone on foot is killed here. Both sides see what was written, and when.', async () => go({ today: D(2016, 3, 13) })],
 ];
@@ -194,8 +215,17 @@ $('#next').onclick = () => { const r = after(); if (r) go({ today: r.date }); };
 $('#date').onchange = (e) => { const t = parseDay(e.target.value); if (Number.isFinite(t)) go({ today: t }); };
 $('#own').onclick = () => lists('own'); $('#compare').onclick = () => lists('compare');
 $('#clear').onclick = () => { delete st.logs[st.road]; keep(); st.draft = null; draw(); };
-$('#save').onclick = () => { const L = st.logs[st.road], a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ road: road().road, ...L }, null, 1)], { type: 'application/json' })), download: 'amber-spot-case-file.json' }); a.click(); };
-$('#open').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const L = JSON.parse(await f.text()), bad = await broken(L.log, L.last); say(bad ? `That file was altered at entry ${bad}.` : `That file is whole: ${plural(L.log.length, 'entry', 'entries')}, none changed.`); } catch { say('That is not a case file.'); } e.target.value = ''; };
+$('#save').onclick = () => { const L = st.logs[st.road], prints = new Set(L.log.map((e) => e.data.print)), photos = Object.fromEntries(Object.entries(pics).filter(([k]) => prints.has(k))); h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ road: road().road, ...L, photos })], { type: 'application/json' })), download: 'amber-spot-case-file.json' }).click(); };
+$('#open').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try {
+    const L = JSON.parse(await f.text()), k = Object.keys(roads).find((x) => roads[x].road === L.road); if (!k) { say(`That file is for ${L.road}. Open that road first.`); return; }
+    const r = await receive(st.logs[k]?.log || [], L.log, L.last);
+    if (!r.ok) { say({ altered: `Not taken in: entry ${r.at} was changed after it was written.`, different: `Not taken in: entry ${r.at} is not the same as the one here.`, older: 'That file is older than the one here.' }[r.why]); return; }
+    for (const [print, url] of Object.entries(L.photos || {})) { if (!/^data:image\/jpeg;base64,/.test(url) || (await fingerprint(Uint8Array.from(atob(url.split(',')[1]), (x) => x.charCodeAt(0)))) !== print) { say('Not taken in: a photo was swapped after it was sent.'); return; } }
+    Object.assign(pics, L.photos || {}); keepPics(); st.logs[k] = { log: L.log, last: L.last }; keep(); const newest = L.log.at(-1); go({ road: k, km: newest.data.km, today: newest.date }); say(`Taken in: ${plural(r.added, 'new entry', 'new entries')}, none changed.`);
+  } catch { say('That is not a case file.'); }
+};
 
 const { records } = await (await fetch(at('../../data/nhai.json'))).json();
 for (const [k, [name, km]] of Object.entries(LIMITS)) setRoad(k, name, records.filter((r) => r.road === name && r.km >= km[0] && r.km <= km[1]), km);

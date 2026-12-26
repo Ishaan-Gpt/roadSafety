@@ -1,0 +1,41 @@
+{
+ "uk": {
+  "roads": "Rural A roads",
+  "crashes": 79851,
+  "serious": 10000,
+  "again": 590,
+  "scattered": {
+   "rounds": 100,
+   "mean": 646.7,
+   "highest": 710
+  },
+  "after_dark": 2590,
+  "pass": false
+ },
+ "uk-urban": {
+  "roads": "Urban A roads",
+  "crashes": 145958,
+  "serious": 21961,
+  "again": 7212,
+  "scattered": {
+   "rounds": 100,
+   "mean": 6609.6,
+   "highest": 6761
+  },
+  "after_dark": 7705,
+  "pass": true
+ },
+ "uk-b": {
+  "roads": "B roads",
+  "crashes": 64446,
+  "serious": 10057,
+  "again": 1232,
+  "scattered": {
+   "rounds": 100,
+   "mean": 1191.6,
+   "highest": 1263
+  },
+  "after_dark": 2869,
+  "pass": false
+ }
+}
