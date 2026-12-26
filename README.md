@@ -232,3 +232,6 @@ Phones that notice a rough road, a warning before a bad spot, and a crash alert 
 AI coding tools were used to write and test this project. The habit of checking every alarm against its evidence grew out of our earlier project Telltale, which watches vehicle recalls. None of its code or data is used here.
 
 MIT licence for the code. Data keeps its own licence, listed above.
+
+## App demo
+Download AmberSpot.apk, open landing.html, loop.html simulation. Customer/Govt/Contractor roles.
