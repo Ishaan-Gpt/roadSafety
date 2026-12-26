@@ -12,6 +12,8 @@ The road, the crashes, their dates and their hours are real. The contractor, the
 
 ## USPs — why Amber Spot is different
 
+**Roads report themselves:** citizen phones detect potholes/crashes automatically, warn next driver, Bluetooth-relay crash alert when offline, government assigns fixer, proof + repeat sensor passes verify repair. Full plan: [docs/end-to-end.md](docs/end-to-end.md).
+
 - **“Fixed” needs proof.** Evidence must match the crash time, place and harm type; a daylight photo cannot prove a night-crash hazard was fixed.
 - **The crash starts the clock.** Police crash record opens it; contractor cannot open, edit or delete it.
 - **Built on repeat-crash evidence.** On NH-2, 394 of 584 serious walker/cyclist/rider crashes came within a year of an earlier crash at same place, vs about 283 expected if scattered at random.
