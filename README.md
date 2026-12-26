@@ -12,6 +12,7 @@ The road and the crashes, with their dates and hours, are real. The company, the
 
 ## Try it now
 
+- [**The proof camera**](https://ishaan-gpt.github.io/roadSafety/camera.html): takes the repair photo itself, notes the time, the place and the light, and seals it. Change one dot and the check shows it. [Try it with a demo picture](https://ishaan-gpt.github.io/roadSafety/camera.html?demo).
 - [**The dashboard**](https://ishaan-gpt.github.io/roadSafety/dashboard.html): every crash, every case and the eight agents at work. Press Start.
 - [**The agent pipeline**](https://ishaan-gpt.github.io/roadSafety/dashboard.html#agents): boxes and wires, with each case moving from one agent to the next. Click a box to see what came in and what went out, or add a made-up crash and watch it go through.
 
