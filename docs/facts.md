@@ -139,7 +139,7 @@ For the lights, the scatter test has not been run on British roads. For the cloc
 - Nobody has repaired a road because of Amber Spot yet. It is a working tool tested on past records, not a proven saver of lives.
 
 ## The photo reader and the server
-- On 80 boards drawn by computer, it read all 40 clear ones and 36 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road.
+- On 80 boards drawn by computer, it read all 40 clear ones and 35 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road.
 - The server's rules are tested in `test/server.test.mjs`. It has run on our own computer, with two browsers signed in as the two sides. It is not online yet.
 
 ## Never say

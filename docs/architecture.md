@@ -1,37 +1,42 @@
 # How Amber Spot is built
 
-Seven steps and then a person. You can watch all of them run on real crash records at [pipeline.html](https://ishaan-gpt.github.io/roadSafety/pipeline.html).
+Eight agents pass a case from one to the next. Each has one job, wakes up only for its own kind of event, and hands its result on as a new event. Watch them work on the [dashboard](https://ishaan-gpt.github.io/roadSafety/dashboard.html), or follow a single photo through the checks at [pipeline.html](https://ishaan-gpt.github.io/roadSafety/pipeline.html).
 
 ```mermaid
 flowchart LR
-  A[Police crash list] --> B[1 Crash list, cleaned]
-  B --> C[2 Clock keeper]
-  C --> D[3 Luck checker]
-  D --> E[Contractor repairs the road and sends a photo]
-  E --> F[4 Photo clock]
-  F --> G[5 Rule checker]
-  G -->|does not fit| E
-  G -->|fits| H[6 Photo reader, AI]
-  H --> I{Government engineer decides}
-  I --> J[7 Case keeper]
-  J -->|someone is hurt again| C
+  P[Police crash list] --> A[Intake agent] --> B[Clock agent] --> C[Priority agent] --> D[Planner agent]
+  D --> K[Contractor repairs the road and sends a photo]
+  K --> E[Proof agent]
+  E -->|does not fit| K
+  E -->|fits| F[Photo agent, AI]
+  F --> G{Government engineer decides}
+  G -->|no| K
+  G -->|yes| H[Follow-up agent]
+  H -->|someone is hurt again| B
+  G -.-> J[Audit agent checks every entry]
+  E -.-> J
 ```
 
-| Step | What it does | What it is | Code |
+| Agent | Its job | What it is | It never |
 |---|---|---|---|
-| 1 Crash list | Reads a crash list, fixes typed places and dates, says which rows it refused | Rules | `engine/import.js`, `scripts/prepare_nhai.mjs` |
-| 2 Clock keeper | Starts one year at a place when a walker, cyclist or rider is killed or badly hurt | Rules | `engine/clock.js` |
-| 3 Luck checker | Says if a place has more crashes than plain luck would give | Statistics | `engine/amber.js`, `bench/` |
-| 4 Photo clock | Reads the time and place saved inside the photo file, and its fingerprint | Rules | `engine/proof.js` |
-| 5 Rule checker | Compares the repair and the photo with how people were hurt. Can say no, never yes | Rules | `engine/proof.js` |
-| 6 Photo reader | Finds the writing in the picture and reads it, and looks at how bright the sky is. It only warns | Two neural networks (PP-OCRv4), on the device | `site/look/`, `engine/look.js` |
-| 7 Case keeper | Keeps every entry in order, each one locked to the one before | Hash chain and server | `engine/file.js`, `server/` |
+| Intake | Reads each new police record and passes on the serious ones | Rules | changes a record |
+| Clock | Starts, restarts and ends the one-year clock | Rules | stops a clock because somebody asked |
+| Priority | Compares the place with plain luck and says how urgent it is | Statistics | hides a place that looks like luck |
+| Planner | Writes the work order, and says if the photo must be taken after dark | Rules | says a cause that is not in the record |
+| Proof | Checks the time, place and work against how people were hurt | Rules | accepts a repair |
+| Photo | Finds the board in the photo, reads the code and checks the sky | Two neural networks (PP-OCRv4) | accepts or refuses |
+| Follow-up | Asks for a new look after 3 and 12 months, and points out late visits | Rules | marks a check as done |
+| Audit | Checks the whole case file after every new entry | Hash chain | repairs a broken file quietly |
+
+Seven of the eight follow fixed rules on purpose. When a repair is refused, the contractor must be told exactly why, and a rule can always say why. If the photo agent fails, the engineer is told to read the board, and the rest carry on.
+
+The agents are in [agents/team.js](../agents/team.js), the rules they use are in [engine/](../engine/), and the photo reader is in [agents/read.js](../agents/read.js).
 
 ## Where it runs
 
-**On the public website** everything runs on the visitor's own device, the AI too. It works with no signal and no photo leaves the phone.
+**On the public website** the agents run on the visitor's own device, the AI too. It works with no signal and no photo leaves the phone.
 
-**On your own server** (`npm start`) two people in two offices share one case file. The server is in `server/` and needs nothing installed except Node.
+**On your own server** (`npm start`) the agents run on the server and the dashboard watches them live. Each open dashboard gets its own replay. On the clock page, two people in two offices also share one case file. The server is in `server/` and needs nothing installed except Node.
 
 - Each person has a key. A contractor's key cannot accept a repair, and an engineer's key cannot send one.
 - The server judges every proof again with the same rules, whatever the page said.
@@ -42,12 +47,12 @@ flowchart LR
 
 - The AI can only warn. It cannot accept or refuse anything, because it can misread.
 - A place is accepted only by a person, who ticks each repair they have seen.
-- Changed entries, swapped photos, reused photos, wrong keys and two people writing at once are all tested (`npm test`).
+- Changed entries, swapped photos, reused photos, wrong keys, two people writing at once and an agent that fails are all tested (`npm test`).
 - With `AMBER_LIVE=1` the server takes no demo photos and no entry with an old date.
 
 ## What it does not have
 
-We did not train the photo reader; it is an open model by the PaddleOCR team. On 80 boards drawn by computer, it read all 40 clear ones and 36 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road. There is no chatbot and no group of AI agents making decisions. The crash records are from 2015 to 2018, not a live feed, because India does not publish one. The keys are simple shared keys, not full user accounts. No public server is running yet, only the website.
+We did not train the photo reader; it is an open model by the PaddleOCR team. On 80 boards drawn by computer, it read all 40 clear ones and 35 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road. There is no chatbot, and no AI makes a decision. The agents on the dashboard work through a replay with made-up people; they are not yet connected to the shared case file two offices write on the clock page. The crash records are from 2015 to 2018, not a live feed, because India does not publish one. The keys are simple shared keys, not full user accounts. No public server is running yet, only the website.
 
 ## Put the server online
 

@@ -12,6 +12,8 @@ The road and the crashes, with their dates and hours, are real. The company, the
 
 ## Try it now
 
+- [**The dashboard**](https://ishaan-gpt.github.io/roadSafety/dashboard.html): every crash, every case and the eight agents at work. Press Start.
+
 - [The clock, with a guided demo](https://ishaan-gpt.github.io/roadSafety/clock.html?demo)
 - [The phone version](https://ishaan-gpt.github.io/roadSafety/phone.html), which you can put on the home screen of an Android phone or iPhone from the browser
 - [The story](https://ishaan-gpt.github.io/roadSafety/)
@@ -53,10 +55,10 @@ If the photo has no place saved inside it, the engineer has to vouch for the pla
 
 ### What runs, and where
 
-You can [watch every step run](https://ishaan-gpt.github.io/roadSafety/pipeline.html) on a real place, with either photo.
+Eight agents pass each case along, from the police record to the engineer. You can watch them on the [dashboard](https://ishaan-gpt.github.io/roadSafety/dashboard.html), or [follow one photo](https://ishaan-gpt.github.io/roadSafety/pipeline.html) through every check.
 
-- **Rules.** Plain JavaScript starts the clocks and checks each photo. Every photo rule is in [engine/proof.js](engine/proof.js).
-- **AI photo reader.** Two small neural networks find the code on the board and read it, and the tool looks at how bright the sky is. They run on the phone itself, with no signal. They can only warn the engineer, because they can misread. We did not train them; they are open models by the PaddleOCR team. On 80 boards drawn by computer, it read all 40 clear ones and 36 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road.
+- **Seven agents that follow rules.** They start the clocks, rank the places, write the work order, check each proof, ask for later looks and guard the case file. A refusal always comes with its reason. Every photo rule is in [engine/proof.js](engine/proof.js).
+- **One AI agent.** Two small neural networks find the code on the board and read it, and the tool looks at how bright the sky is. They run on the phone itself, with no signal. They can only warn the engineer, because they can misread. We did not train them; they are open models by the PaddleOCR team. On 80 boards drawn by computer, it read all 40 clear ones and 35 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road.
 - **Server.** The contractor and the engineer sign in with their own keys and share one case file. The server checks every proof again, and each side sees the other's changes at once. AI assistants can connect to look things up, but have no way to accept a repair.
 
 The public website has no server behind it, so there everything stays on your device. You can run the server yourself with `npm start`. [How it is built](docs/architecture.md).

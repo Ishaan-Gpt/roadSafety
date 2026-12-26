@@ -7,9 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { files } from '../scripts/serve.mjs';
 import { office } from './office.mjs';
 import { answer } from './mcp.mjs';
+import { teams } from './team.mjs';
 
 export function serve({ dir, live = false, keys, now }) {
-  const o = office({ dir, live, now }), hash = (s) => createHash('sha256').update(s).digest(), known = Object.entries(keys).map(([role, k]) => [role, hash(k)]), tries = new Map();
+  const o = office({ dir, live, now }), hash = (s) => createHash('sha256').update(s).digest(), known = Object.entries(keys).map(([role, k]) => [role, hash(k)]), tries = new Map(), team = teams();
   const who = (req) => { const k = /^Bearer (.+)$/.exec(req.headers.authorization || '')?.[1]; if (!k) return null; const h = hash(k); return known.find(([, x]) => timingSafeEqual(x, h))?.[0] || null; };
   const send = (res, code, body) => res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(body == null ? '' : JSON.stringify(body));
   const body = (req, max) => new Promise((ok, no) => { let n = 0; const a = []; req.on('data', (d) => { n += d.length; if (n > max) { no(Object.assign(new Error('Too big.'), { code: 413 })); req.destroy(); } else a.push(d); }); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(a).toString('utf8'))); } catch { no(Object.assign(new Error('That is not JSON.'), { code: 400 })); } }); req.on('error', no); });
@@ -17,7 +18,7 @@ export function serve({ dir, live = false, keys, now }) {
   const tooMany = (req) => { const ip = req.socket.remoteAddress, t = Math.floor(Date.now() / 60000), x = tries.get(ip); if (tries.size > 5000) tries.clear(); if (!x || x.t !== t) { tries.set(ip, { t, n: 1 }); return false; } return ++x.n > 60; };
   return http.createServer(async (req, res) => {
     const at = new URL(req.url, 'http://x').pathname, road = /^\/api\/case\/(\w+)$/.exec(at)?.[1];
-    if (at !== '/mcp' && !at.startsWith('/api/')) { if (at === '/clock.html') res.setHeader('set-cookie', 'amber-office=1; SameSite=Strict; Path=/'); return files(req, res); } // the page then knows it may offer sign-in
+    if (at !== '/mcp' && !at.startsWith('/api/')) { if (['/clock.html', '/dashboard.html'].includes(at)) res.setHeader('set-cookie', 'amber-office=1; SameSite=Strict; Path=/'); return files(req, res); } // the page then knows it may offer sign-in
     try {
       // a page on another site must not be able to use this server through somebody's browser
       if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return send(res, 403, { error: 'Not from here.' });
@@ -26,6 +27,7 @@ export function serve({ dir, live = false, keys, now }) {
       if (at === '/api/news' && req.method === 'GET') { // only says that a road changed, never what was written
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' }).write(': open\n\n'); const f = (x) => res.write(`data: ${JSON.stringify(x)}\n\n`), beat = setInterval(() => res.write(': here\n\n'), 25000); o.hears.add(f); req.on('close', () => { clearInterval(beat); o.hears.delete(f); }); return;
       }
+      if (at === '/api/team' && !live) return req.method === 'GET' ? team.watch(req, res) : send(res, 200, await team.tell(await body(req, 2000))); // the replay: public records and made-up people
       const role = who(req); if (!role) { if (tooMany(req)) return send(res, 429, { error: 'Too many tries. Wait a minute.' }); return send(res, 401, { error: 'That key is not known here.' }); }
       if (at === '/api/me') return send(res, 200, { role });
       if (at === '/mcp') { if (req.method !== 'POST') return res.writeHead(405, { allow: 'POST' }).end(); const m = answer(o, await body(req, 2e6)); return m ? send(res, 200, m) : res.writeHead(202).end(); }
@@ -40,6 +42,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (live && made) { console.error('A real road needs CONTRACTOR_KEY and ENGINEER_KEY.'); process.exit(1); }
   const keys = { Contractor: process.env.CONTRACTOR_KEY || randomBytes(9).toString('base64url'), Engineer: process.env.ENGINEER_KEY || randomBytes(9).toString('base64url'), Reader: process.env.READER_KEY || randomBytes(9).toString('base64url') };
   serve({ dir: process.env.AMBER_STORE || fileURLToPath(new URL('../.amber-store', import.meta.url)), live, keys }).listen(port, () => {
-    console.log(`Amber Spot is at http://localhost:${port}/clock.html`); if (made) console.log(`Contractor key  ${keys.Contractor}\nEngineer key    ${keys.Engineer}\nReader key      ${keys.Reader}   (for AI assistants, at /mcp)`);
+    console.log(`Dashboard       http://localhost:${port}/dashboard.html\nAmber Spot      http://localhost:${port}/clock.html`); if (made) console.log(`Contractor key  ${keys.Contractor}\nEngineer key    ${keys.Engineer}\nReader key      ${keys.Reader}   (for AI assistants, at /mcp)`);
   });
 }

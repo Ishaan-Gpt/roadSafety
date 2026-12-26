@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amber Spot dashboard</title>
+<meta name="description" content="Every crash, every case and every agent at work on one Indian highway.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/desk/desk.css">
+</head>
+<body>
+<nav id="side" aria-label="Main">
+  <a class="brand" href="index.html"><img src="site/favicon.svg" alt="" width="24" height="24">Amber Spot</a>
+  <div id="links"></div>
+  <p id="where"></p>
+</nav>
+<div id="page">
+  <header id="bar">
+    <select id="road" aria-label="Road"><option value="nh2">NH-2, Barwa-Adda to Panagarh</option><option value="nh9">NH-9, Pune to Solapur</option></select>
+    <p id="day"><b>Loading</b></p>
+    <div class="play"><button type="button" id="play" class="main" disabled>Start</button><button type="button" id="step" disabled>One more day</button><select id="speed" aria-label="Speed"><option value="1">Slow</option><option value="2" selected>Normal</option><option value="8">Fast</option></select></div>
+    <label class="switch"><input type="checkbox" id="people" checked><span>Made-up people act</span></label>
+  </header>
+  <p id="note">This is a replay. The crashes are real police and highway records from 2015 to 2018. The contractor, the engineer, the repairs and the photos are made up.</p>
+  <main id="main" tabindex="-1"></main>
+</div>
+<aside id="case" aria-label="Case" hidden></aside>
+<script type="module" src="site/desk/main.js"></script>
+</body>
+</html>

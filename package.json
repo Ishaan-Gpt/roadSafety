@@ -6,7 +6,7 @@
   "description": "Checks that a road repair fits how people were hurt before anyone calls the place fixed.",
   "license": "MIT",
   "scripts": {
-    "start": "node server/index.mjs",
+    "start": "node --liftoff-only server/index.mjs",
     "site": "node scripts/serve.mjs",
     "test": "node --test test/*.test.mjs",
     "bench": "node bench/run.mjs",
