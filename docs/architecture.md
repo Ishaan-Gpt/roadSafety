@@ -1,6 +1,6 @@
 # How Amber Spot is built
 
-Eight agents pass a case from one to the next. Each has one job, wakes up only for its own kind of event, and hands its result on as a new event. Watch them work on the [dashboard](https://ishaan-gpt.github.io/roadSafety/dashboard.html), or follow a single photo through the checks at [pipeline.html](https://ishaan-gpt.github.io/roadSafety/pipeline.html).
+Eight agents pass a case from one to the next. Each has one job, wakes up only for its own kind of event, and hands its result on as a new event. Watch them work as [boxes and wires on the dashboard](https://ishaan-gpt.github.io/roadSafety/dashboard.html#agents), or follow a single photo through the checks at [pipeline.html](https://ishaan-gpt.github.io/roadSafety/pipeline.html).
 
 ```mermaid
 flowchart LR
@@ -27,6 +27,8 @@ flowchart LR
 | Photo | Finds the board in the photo, reads the code and checks the sky | Two neural networks (PP-OCRv4) | accepts or refuses |
 | Follow-up | Asks for a new look after 3 and 12 months, and points out late visits | Rules | marks a check as done |
 | Audit | Checks the whole case file after every new entry | Hash chain | repairs a broken file quietly |
+
+In the replay some made-up photos are wrong on purpose: taken in daylight, far from the place, or with an older code on the board. The made-up engineer reads the board directly and not through the AI. The photo agent reads boards that a program drew on a demo picture; it has not been tried on handwriting. The server checks uploaded proofs with the same rules, but does not yet run the photo agent on them (each phone or browser does).
 
 Seven of the eight follow fixed rules on purpose. When a repair is refused, the contractor must be told exactly why, and a rule can always say why. If the photo agent fails, the engineer is told to read the board, and the rest carry on.
 

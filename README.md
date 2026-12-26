@@ -13,6 +13,7 @@ The road and the crashes, with their dates and hours, are real. The company, the
 ## Try it now
 
 - [**The dashboard**](https://ishaan-gpt.github.io/roadSafety/dashboard.html): every crash, every case and the eight agents at work. Press Start.
+- [**The agent pipeline**](https://ishaan-gpt.github.io/roadSafety/dashboard.html#agents): boxes and wires, with each case moving from one agent to the next. Click a box to see what came in and what went out, or add a made-up crash and watch it go through.
 
 - [The clock, with a guided demo](https://ishaan-gpt.github.io/roadSafety/clock.html?demo)
 - [The phone version](https://ishaan-gpt.github.io/roadSafety/phone.html), which you can put on the home screen of an Android phone or iPhone from the browser
@@ -126,7 +127,7 @@ A skilled photo edit, a site visit written down at the wrong place on the same r
 
 - **It is not proven on every road.** NH-9 is no better than luck, and its file has no 2016. Two of the three British road types failed.
 - **A photo can still be faked,** because free tools can change the time and place saved inside it.
-- **There are no logins.** A change shows only when the other side already holds a copy, and nothing proves who typed something.
+- **Sign-in is only a shared key for each side.** It does not prove which person typed something. On the public website there is no sign-in at all.
 - **It checks the proof, not the quality of the work.**
 - **It cannot see a crash the police list missed.**
 - **Many second crashes on a busy road are luck,** so a clock asks for a check and does not say whose fault it was.

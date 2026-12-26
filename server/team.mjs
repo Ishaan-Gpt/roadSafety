@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { session } from '../agents/session.js';
 import { readDemo } from './reader.mjs';
-const { records } = JSON.parse(fs.readFileSync(new URL('../data/nhai.json', import.meta.url), 'utf8')), DO = new Set(['open', 'play', 'pause', 'speed', 'day', 'people', 'visit', 'night', 'accept', 'return', 'looked', 'noon']);
+const { records } = JSON.parse(fs.readFileSync(new URL('../data/nhai.json', import.meta.url), 'utf8')), DO = new Set(['open', 'play', 'pause', 'speed', 'day', 'people', 'visit', 'night', 'accept', 'return', 'looked', 'noon', 'wrong', 'test']);
 export function teams({ most = 12, idle = 30 * 60000 } = {}) {
   const open = new Map();
   return {

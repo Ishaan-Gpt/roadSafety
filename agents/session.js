@@ -17,8 +17,8 @@ export function session({ records, read, send }) {
     async do(m) {
       if (m.do === 'open') { playing = false; await act(() => open(m.road)); return; }
       if (!team) return;
-      if (m.do === 'play') { if (!playing) { playing = true; loop(); } } else if (m.do === 'pause') playing = false; else if (m.do === 'speed') speed = [1, 2, 8].includes(m.speed) ? m.speed : 2; else if (m.do === 'day') await act(() => team.day()); else if (m.do === 'people') team.people = !!m.on;
-      else { const c = find(m.case); if (c) await act(() => ({ visit: () => team.visit(c), noon: () => team.prove(c, 'day'), night: () => team.prove(c, 'night'), accept: () => team.decide(c, true), return: () => team.decide(c, false), looked: () => team.looked(c) })[m.do]?.()); }
+      if (m.do === 'play') { if (!playing) { playing = true; loop(); } } else if (m.do === 'pause') playing = false; else if (m.do === 'speed') speed = [1, 2, 8].includes(m.speed) ? m.speed : 2; else if (m.do === 'day') await act(() => team.day()); else if (m.do === 'people') team.people = !!m.on; else if (m.do === 'test') await act(() => team.test({ km: Number(m.km), who: m.who, severity: m.severity, hour: Number(m.hour) }));
+      else { const c = find(m.case); if (c) await act(() => ({ visit: () => team.visit(c), noon: () => team.prove(c, 'day'), night: () => team.prove(c, 'night'), wrong: () => team.prove(c, 'night', { board: 'K7RP' }), accept: () => team.decide(c, true), return: () => team.decide(c, false), looked: () => team.looked(c) })[m.do]?.()); }
       show();
     },
     stop() { gone = true; playing = false; clearTimeout(timer); },
