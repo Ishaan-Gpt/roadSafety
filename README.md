@@ -14,10 +14,10 @@ The road, the crashes, their dates and their hours are real. The contractor, the
 
 - **“Fixed” needs proof.** Evidence must match the crash time, place and harm type; a daylight photo cannot prove a night-crash hazard was fixed.
 - **The crash starts the clock.** Police crash record opens it; contractor cannot open, edit or delete it.
-- **Built on repeat-crash evidence.** On NH-2, 394 of 584 serious walker/cyclist/rider crashes came within a year of an earlier crash at same place, vs about 283 expected if scattered at random.
+- **Built on repeat-crash evidence.** On NH-2, 394 of 584 serious walker/cyclist/rider crashes came within a year of an earlier crash at same place, vs about 283 if scattered evenly along the road, and about 347 if scattered only where other crashes happened.
 - **The engineer decides.** Tool only refuses inadequate proof; it never certifies safety by itself.
-- **An old photo cannot pass.** The proof photo must show a four-letter code that did not exist until the site visit was written down. The engineer reads it off the board.
-- **Two offices, one file.** The case file travels between computers. A changed entry, a swapped photo or a second version of the past is turned away.
+- **An old photo cannot pass.** The proof photo must show a four-letter code drawn from a random number when the site visit is written down. The engineer reads it off the board.
+- **Two offices, one file.** The case file travels between computers. If an entry differs from the copy the other side already holds, or a photo was swapped, it is turned away.
 - **No server, less exposure.** Runs in browser; crash records and photos leave the computer only when you send the case file.
 
 ## For the jury
@@ -37,9 +37,9 @@ The road, the crashes, their dates and their hours are real. The contractor, the
 
 Two-wheeler riders were 46.2% and pedestrians 20.6% of the 1,77,175 people killed on Indian roads in 2024. Finding the dangerous places is not the main thing missing. By a March 2026 reply in Parliament, 16,542 black spots had been identified on National Highways and 6,649 had a permanent repair ([Business Standard](https://www.business-standard.com/india-news/highway-black-spots-new-penalties-for-contractors-but-repairs-lag-126102300940_1.html)).
 
-After a crash, somebody says the place has been dealt with. We found no public tool that checks whether what was done has anything to do with how people were hurt. On NH-2 the same place keeps coming back: **394 of 584** crashes that killed or badly hurt a walker, cyclist or rider came within a year of an earlier one at the same place. Scatter those crashes at random and it is about 283, and never above 309 in 200 rounds. That is true of NH-2. It is not true of every road ([below](#where-it-fails)).
+After a crash, somebody says the place has been dealt with. We found no public tool that checks whether what was done has anything to do with how people were hurt. On NH-2 the same place keeps coming back: **394 of 584** crashes that killed or badly hurt a walker, cyclist or rider came within a year of an earlier one at the same place. Scatter them evenly along the road and it is about 283. Scatter them only onto places where some other crash happened, a harder test because towns and junctions keep their share, and it is about 347, never above 372 in 200 rounds. That is true of NH-2. It is not true of every road ([below](#where-it-fails)).
 
-**Parliament has asked for this check.** In March 2025 the standing committee on transport called unrepaired black spots "a significant governance failure" and asked for safety audits 3 and 12 months after every repair, [as reported](https://vajiramandravi.com/current-affairs/fixing-indias-highway-black-spots/). In April 2026 the Supreme Court ordered a published black spot list within 45 days, with lighting to follow ([In Re: Phalodi Accident, 2026 INSC 388](https://www.verdictum.in/supreme-court/in-re-phalodi-accident-v-national-highways-authority-of-india-2026-insc-388-safety-commuter-article-21-morth-1612354)). We worked from reports of both, not the originals.
+**A parliamentary committee has asked for repairs to be checked again.** In March 2025 the standing committee on transport called unrepaired black spots "a significant governance failure" and asked for safety audits 3 and 12 months after every repair, [as reported](https://vajiramandravi.com/current-affairs/fixing-indias-highway-black-spots/). In April 2026 the Supreme Court ordered a published black spot list within 45 days, with lighting to follow ([In Re: Phalodi Accident, 2026 INSC 388](https://www.verdictum.in/supreme-court/in-re-phalodi-accident-v-national-highways-authority-of-india-2026-insc-388-safety-commuter-article-21-morth-1612354)). We worked from reports of both, not the originals.
 
 ## Solution overview
 
@@ -49,14 +49,24 @@ A clock that only a crash record can start, and a check that can say no.
 
 **Why they would.** The road ministry's model building contract, revised in October 2026, is reported to charge the contractor when a second accident comes within a year and 500 m of a first and is traced to a fault in the project: ₹25 lakh per death and ₹10 lakh per grievous injury, then ₹50 lakh and ₹25 lakh for a third ([Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613)). The year is reported to run again from the day the remedy is finished, which is how our clock works. **This is reported. We have not read the contract text.** It was not in force on the old roads we replay, and the workflow does not depend on it.
 
-**Who pays.** The software runs in a browser and needs no server. The repair is paid for by whoever the contract already says.
+**What we have not shown.** We have no count of how often a place is wrongly called fixed. Nobody publishes one that we could find. Counting refused claims in a first trial would be the first number.
+
+**What it costs.** The software needs no server and no licence. The cost is people's time. Our own estimate for a road like NH-2, 123 km with about 70 new clocks a year:
+
+| For each clock | How much | Rupees, assumed |
+|---|---|---|
+| Site visit, proof visit after dark, and the 3 and 12 month looks | 4 visits, two people and a vehicle | 4 × ₹3,000 |
+| Engineer reads the claim and decides | 1 hour | ₹1,500 |
+| **70 clocks a year** | 280 visits, 70 hours | **about ₹9.5 lakh a year** |
+
+The rates are our assumptions, not quotes. Places where people are hurt again need another round, and the repair itself is paid for by whoever the contract already says. The reported charge for one death at a second crash is ₹25 lakh.
 
 ## How it works
 
 1. **A crash record starts the clock.** It comes from the police list. The contractor cannot open, edit or delete a clock.
 2. **The worst places come first.** Places whose crashes are hardest to blame on luck go to the top of the list.
-3. **The contractor writes down what was wrong.** "Rider's fault" is allowed. It stays on file.
-4. **"Fixed" has to be shown.** The tool gives a code to write on a board in the photo. It reads the time inside the photo and checks it, the place and the work against the crashes there.
+3. **The contractor writes down what was wrong.** "Rider's fault" is allowed. It stays on file, and once the other side has a copy it cannot be dropped unseen. They also record where they stood.
+4. **"Fixed" has to be shown.** The tool gives a code to write on a board in the photo. It reads the time and position inside the photo. It checks them against the crashes and the site visit, and it checks whether the work fits. If a photo has no position the tool says "not checked", and the engineer has to vouch for the place.
 5. **An engineer decides.** They read the code off the board and look at the work. The tool can refuse a claim. It never accepts one by itself.
 6. **A year has to pass.** The clock restarts from the day the work was finished. The engineer is asked to look again at 3 and 12 months. If somebody is badly hurt there again, both sides see the whole history.
 
@@ -64,9 +74,10 @@ A clock that only a crash record can start, and a check that can say no.
 |---|---|
 | there is no photo, or its time is missing | saying so is not proof |
 | the photo is older than the last crash | it cannot show the repair |
-| the place is more than 250 m away | it is another place |
-| people were hurt after dark and the photo was taken in daylight | daylight cannot show what they could not see |
+| the camera was more than 250 m from the site visit, or nowhere near the road | it is another place |
+| people were hurt after dark and the photo was taken in daylight, worked out from the sun for that day and road | daylight cannot show what they could not see |
 | the work leaves a serious crash unanswered | the danger that hurt that person is still there |
+| the record does not say why a crash happened, and no safety audit was done | no repair can be matched to it yet |
 | the same photo was used before | one photo cannot prove two repairs |
 
 ```
@@ -86,7 +97,7 @@ contractor's claim: photo + place + work ─> engine/proof.js   reads the photo'
 
 Plain JavaScript, no dependencies in the engine. No crash record or photo leaves the computer unless you send the case file.
 
-**Why 250 m and one year?** The reported contract terms use 500 m and one year. We kept the year and halved the distance, so a crash has to be closer to count as the same place.
+**Why 250 m and one year?** The reported contract terms use 500 m and one year. We kept the year and start at half the distance, because one repair rarely covers 500 m each way. The page has a switch to 500 m for the contract's own count. At 500 m, 467 of the 584 crashes on NH-2 are repeats, against 414 scattered evenly and 440 scattered where other crashes happened (highest 456).
 
 ## Setup and run
 
@@ -102,7 +113,7 @@ npm test
 node bench/clocks.mjs
 ```
 
-The story page is at http://localhost:4173, the clock at `/clock.html` and the map at `/app.html`. Open `/clock.html?as=contractor` and `/clock.html?as=engineer` in two tabs of one browser to see both sides at once. On two computers, send the case file across. `node scripts/check-clock.mjs` runs that whole exchange in a real browser.
+The story page is at http://localhost:4173, the clock at `/clock.html` and the map at `/app.html`. Open `/clock.html?as=contractor` and `/clock.html?as=engineer` in two tabs of one browser to see both sides at once. On two computers, send the case file across. `node scripts/check-clock.mjs` runs that whole exchange in a real browser, with 27 checks that include a photo from Delhi and a photo with no position.
 
 To repeat the British runs of the lights, download the two "last 5 years" files from [data.gov.uk Road Safety Data](https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-accidents-safety-data) and run:
 
@@ -127,12 +138,13 @@ The raw Indian file is in `data/raw`, the cleaned one in `data/nhai.json`, and `
 |---|---|---|
 | Crashes that killed or badly hurt a walker, cyclist or rider | 584 | 185 |
 | Within a year and 250 m of an earlier one | **394** | 40 |
-| The same, places scattered at random (200 rounds) | 283, highest 309 | 28.7, highest 42 |
+| Scattered evenly along the road (200 rounds) | 283, highest 309 | 28.7, highest 42 |
+| Scattered only where other crashes happened, the harder test | 347, highest 372 | 39.5, highest 53 |
 | Leaving out possible double entries | 390 of 580 | 40 of 185 |
 | Places where the clock had to restart | 107 | 36 |
 | Of those, somebody was hurt after dark | 94 | 27 |
 
-So on NH-2, a daylight photo would have been the wrong proof at 94 of the 107 places that mattered most.
+So on NH-2, a daylight photo would have been the wrong proof at 94 of the 107 places that mattered most. "After dark" means the sun was more than 6 degrees below the horizon on that day.
 
 **Do the lights point at the right places?** NH-2, against the official rule on the same records:
 
@@ -145,7 +157,7 @@ So on NH-2, a daylight photo would have been the wrong proof at 94 of the 107 pl
 
 Scatter the crashes and the flashing places see 72 serious crashes afterwards, not 242. None of 100 rounds came near.
 
-**Roads the lights had never seen:** 2,90,255 British crashes, with pass marks written down first. Our light came before India's rule at 1,016 of 1,394 places. On NH-2 being first turned out to be no better than luck, so we do not lean on it. Every pass and fail is in [docs/protocol.md](docs/protocol.md).
+**Roads the lights had never seen:** 2,90,255 British crashes, with pass marks written down first. Our light came before India's rule at 1,016 of 1,394 places. We never ran the luck test for the lights on British roads, and on NH-2 being first turned out to be no better than luck, so we do not lean on it. Every pass and fail is in [docs/protocol.md](docs/protocol.md).
 
 **The one-year clock on roads it was not built on.** We wrote the pass mark down first: more repeats than in every one of 100 scattered rounds ([amendment 3](docs/protocol.md), `node bench/clocks-uk.mjs`).
 
@@ -160,11 +172,11 @@ So crashes coming back to the same place is something we have shown for NH-2 and
 ### Where it fails
 
 - **It failed two of three British road types,** and NH-9. See the table above.
-- **NH-9 is not proven.** 40 repeats sit inside what luck gave there. Crashes hardly come back to the same place, and a road like that needs work along its whole length. Its file also has no 2016.
-- **A photo can still be faked.** The code stops an old photo, not a skilled edit, and an engineer has to read it. A police list can miss a crash. The tool can compare the contractor's list with the police list and show what is missing. It cannot see a crash nobody wrote down.
-- **There are no logins.** The case file passes between two computers and shows any change, but it cannot prove who typed an entry. A real trial needs accounts on the authority's own system.
+- **NH-9 is not proven.** 40 repeats are what luck gives there (39.5 on the harder test). Crashes hardly come back to the same place, and a road like that needs work along its whole length. Its file also has no 2016.
+- **A photo can still be faked.** The code stops an old photo, not a skilled edit, and an engineer has to read it. Time and position inside a photo can be rewritten with free tools. A police list can miss a crash. The tool can compare the contractor's list with the police list and show what is missing. It cannot see a crash nobody wrote down.
+- **There are no logins.** The case file shows a change only against a copy the other side already holds. A first copy has nothing to be compared with, and nothing proves who typed an entry. A real trial needs accounts on the authority's own system.
 - **It checks proof, not workmanship.** Passing means the claim is worth an engineer's visit.
-- **Many second crashes on a busy road are luck.** Scatter them and about 283 still come. A clock asks for a check. It does not say whose fault it was.
+- **Many second crashes on a busy road are luck.** Scatter them and 283 to 347 still come. A clock asks for a check. It does not say whose fault it was.
 - **68 of 69 counts the same few places more than once,** and the lights were designed on this road.
 - **The records have oddities.** Two pedestrian deaths near km 497.75 (records 636 and 639) have the same hour, a day apart, and may be one crash typed twice. The clock shows such pairs and does not count the second as a strike.
 - **A flashing light can be luck,** as the 47 says. At least one steady light also came on in 59 of 100 scattered roads.
@@ -182,7 +194,7 @@ Phones that notice a rough road, a warning before a bad spot, and a crash alert 
 
 ## Demo and pitch
 
-- Demo video, 2 minutes: [video/out/amber-spot-demo.mp4](video/out/amber-spot-demo.mp4)
+- Demo video, 2 minutes: link added at submission
 - Pitch deck: [deck/amber-spot-deck.pdf](deck/amber-spot-deck.pdf) · [PowerPoint](deck/amber-spot-deck.pptx)
 - Idea note: [docs/idea-note.md](docs/idea-note.md)
 - Every claim and its source: [docs/facts.md](docs/facts.md)

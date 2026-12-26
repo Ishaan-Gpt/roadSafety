@@ -14,6 +14,24 @@
    "mean": 283.2,
    "highest": 309
   },
+  "scattered_where_other_crashes_happened": {
+   "rounds": 200,
+   "mean": 347.1,
+   "highest": 372
+  },
+  "within_500_m": {
+   "again": 467,
+   "scattered": {
+    "rounds": 200,
+    "mean": 414.3,
+    "highest": 430
+   },
+   "scattered_where_other_crashes_happened": {
+    "rounds": 200,
+    "mean": 439.6,
+    "highest": 456
+   }
+  },
   "hurt_again_within_a_year_by_light_that_day": {
    "steady": {
     "crashes": 69,
@@ -32,7 +50,7 @@
    "started": 209,
    "restarted_at_least_once": 107,
    "open_at_the_end": 126,
-   "needing_a_photo_after_dark": 148,
+   "needing_a_photo_after_dark": 145,
    "repeat_places_needing_a_photo_after_dark": 94
   }
  },
@@ -50,6 +68,24 @@
    "rounds": 200,
    "mean": 28.7,
    "highest": 42
+  },
+  "scattered_where_other_crashes_happened": {
+   "rounds": 200,
+   "mean": 39.5,
+   "highest": 53
+  },
+  "within_500_m": {
+   "again": 72,
+   "scattered": {
+    "rounds": 200,
+    "mean": 51.5,
+    "highest": 67
+   },
+   "scattered_where_other_crashes_happened": {
+    "rounds": 200,
+    "mean": 64.7,
+    "highest": 77
+   }
   },
   "hurt_again_within_a_year_by_light_that_day": {
    "steady": {
@@ -69,7 +105,7 @@
    "started": 145,
    "restarted_at_least_once": 36,
    "open_at_the_end": 35,
-   "needing_a_photo_after_dark": 70,
+   "needing_a_photo_after_dark": 67,
    "repeat_places_needing_a_photo_after_dark": 27
   }
  }

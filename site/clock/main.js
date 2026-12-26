@@ -10,7 +10,7 @@ import { DAY, HARM, cap, date, dateShort, fill, h, how, isoDay, kmSign, num, par
 const $ = (q) => document.querySelector(q), at = (p) => new URL(p, import.meta.url);
 const LIMITS = { nh2: ['NH-2 Barwa-Adda–Panagarh', [398.24, 521.12]], nh9: ['NH-9 Pune–Solapur', [144.4, 249]] };
 const KEY = 'amber-clock-1', roads = {};
-const st = { road: 'nh2', today: Date.UTC(2015, 6, 24), km: 497.75, logs: {}, draft: null, guide: -1 };
+const st = { road: 'nh2', today: Date.UTC(2015, 6, 24), km: 497.75, reach: 250, logs: {}, draft: null, guide: -1 };
 try { st.logs = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* a private window keeps nothing */ }
 const PICS = 'amber-clock-photos-1'; let pics = {}; try { pics = JSON.parse(localStorage.getItem(PICS)) || {}; } catch { /* same */ }
 const keepPics = () => { try { localStorage.setItem(PICS, JSON.stringify(pics)); } catch { /* too big to keep: it stays for this visit */ } };
@@ -22,9 +22,9 @@ const log = () => st.logs[st.road]?.log || [];
 const shown = () => log().filter((e) => e.date <= st.today);
 const road = () => roads[st.road];
 const placeOf = (c) => kmSign(c.at.km);
-const mine = (c) => shown().filter((e) => Math.abs(e.data.km - c.at.km) <= 0.2501 && e.date >= c.opened);
+const mine = (c) => shown().filter((e) => Math.abs(e.data.km - c.at.km) <= st.reach / 1000 + 0.0001 && e.date >= c.opened);
 async function write(by, kind, c, data = {}) {
-  const now = log(); if (now.length && now.at(-1).date > st.today) { say('The case file already has a later entry. Move the day forward, or clear the entries.'); return false; }
+  const now = log(); if (now.length && now.at(-1).date > st.today) { say('The case file already has a later entry. Move the day forward, or start again.'); return false; }
   const next = await append(now, { place: placeOf(c), by, kind, date: st.today, data: { km: c.at.km, ...data } });
   st.logs[st.road] = { log: next, last: next.at(-1).print }; keep(); return true;
 }
@@ -34,7 +34,7 @@ async function demoPhoto(key, code) {
   const id = key + code; if (inked[id]) return inked[id];
   const img = new Image(); img.src = at(`demo-${key}.jpg`).href; await img.decode();
   const c = h('canvas', { width: img.naturalWidth, height: img.naturalHeight }), g = c.getContext('2d'); g.drawImage(img, 0, 0);
-  await document.fonts.load('60px Yatra'); g.translate(863, 662); g.rotate(-0.075); g.font = `62px ${getComputedStyle(document.documentElement).getPropertyValue('--paint')}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#22211d'; g.fillText(code, 0, 6);
+  await document.fonts.load('60px Yatra'); g.translate(863, 662); g.rotate(-0.075); g.font = `62px ${getComputedStyle(document.documentElement).getPropertyValue('--paint')}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#22211d'; g.fillText(code, 0, 6, 142);
   return (inked[id] = c.toDataURL('image/jpeg', 0.9));
 }
 const asData = (file) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
@@ -59,15 +59,16 @@ function ring(left) {
 let all = [], current = null, struck = null;
 function draw() {
   const r = road(); if (!r) return;
-  all = clocks(r, st.today, accepted(shown()));
-  const open = order(all.filter((c) => c.open)), near = all.filter((c) => Math.abs(c.at.km - st.km) <= 0.2501).sort((p, q) => q.open - p.open || q.opened - p.opened);
+  all = clocks(r, st.today, accepted(shown()), st.reach);
+  const open = order(all.filter((c) => c.open)), near = all.filter((c) => Math.abs(c.at.km - st.km) <= st.reach / 1000 + 0.0001).sort((p, q) => q.open - p.open || q.opened - p.opened);
   current = near[0] || null;
   fill($('#roads'), Object.entries(roads).map(([k, x]) => h('button', { type: 'button', 'data-road': k, 'aria-pressed': String(k === st.road), onclick: () => go({ road: k, km: null, today: null }) }, k === 'own' ? 'Yours' : roadName(x.road).short)));
+  fill($('#reach'), 'Same place:', [250, 500].map((m) => h('button', { type: 'button', 'data-reach': m, 'aria-pressed': String(m === st.reach), title: m === 500 ? 'The distance in the reported contract terms' : 'Close enough for one repair to matter', onclick: () => { st.reach = m; st.draft = null; draw(); } }, `${m} m`)));
   $('#queue-n').textContent = open.length ? `${plural(open.length, 'clock')} running on ${roadName(r.road).short}` : 'No clock is running on this day.';
   fill($('#queue'), open.slice(0, 60).map((c) => h('li', h('button', { type: 'button', 'data-km': c.at.km, 'aria-current': String(c === current), onclick: () => go({ km: c.at.km }) }, h('span.lamp', { 'data-light': c.light, title: { steady: 'Steady light: very unlikely to be luck', flashing: 'Flashing light: could be luck, go and look', none: 'No light yet' }[c.light] }), h('span', h('b', kmSign(c.at.km)), h('small', plural(c.strikes, 'serious crash', 'serious crashes'), c.deaths ? `, ${c.deaths} killed` : '')), h('em', c.left)))));
   document.body.classList.toggle('is-night', !!current?.crashes.some(isDark));
   drawPlace(); drawContractor(); drawEngineer(); drawFile();
-  const q = new URLSearchParams({ road: st.road, date: isoDay(st.today), ...(st.km != null ? { km: String(st.km) } : {}) }); history.replaceState(null, '', `${location.search}#${q}`);
+  const q = new URLSearchParams({ road: st.road, date: isoDay(st.today), ...(st.reach === 500 ? { reach: '500' } : {}), ...(st.km != null ? { km: String(st.km) } : {}) }); history.replaceState(null, '', `${location.search}#${q}`);
   document.body.dataset.ready = 'true';
 }
 function drawPlace() {
@@ -87,14 +88,15 @@ function drawContractor() {
   const c = current, box = $('#contractor'), top = head('con-h', 'Contractor', 'contractor');
   if (!c || !c.open) { fill(box, top, h('p', { style: 'margin-top:14px' }, 'Nothing to answer for here today.')); return; }
   const es = mine(c), since = es.filter((e) => e.date >= c.crashes.at(-1).date), finding = since.filter((e) => e.kind === 'finding' || e.kind === 'rider').at(-1), state = since.filter((e) => ['claimed', 'returned', 'accepted', 'held', 'worn'].includes(e.kind)).at(-1)?.kind;
-  if (!st.draft || st.draft.id !== c.id || st.draft.strikes !== c.strikes) st.draft = { id: c.id, strikes: c.strikes, works: new Set(), photo: null, found: null };
+  if (!st.draft || st.draft.id !== c.id || st.draft.strikes !== c.strikes) st.draft = { id: c.id, strikes: c.strikes, works: new Set(), photo: null, found: null, site: null };
   const d = st.draft, need = [...new Set(c.crashes.flatMap(answersTo))];
   const old = es.find((e) => e.kind === 'rider' && e.date < c.crashes.at(-1).date);
   const rows = [top];
   if (old) rows.push(h('div.told.told--bad', h('b', `${date(old.date)}: you wrote “rider’s fault”.`), h('p.small', `${plural(Math.round((c.crashes.at(-1).date - old.date) / DAY), 'day')} later someone was hurt here again.`)));
   if (!finding) {
-    rows.push(h('h3', 'What did you find on site?'), h('div.pick', { role: 'radiogroup', 'aria-label': 'Finding' }, [['road', 'Something is wrong with the road', need.length ? `Look for: ${need.map((k) => ({ crossing: 'no safe place to cross', light: 'no light after dark', surface: 'a loose or broken surface', speed: 'fast approach', conflict: 'a gap people turn through' })[k]).join(', ')}` : 'The records share no cause, so ask for a safety audit'], ['rider', 'Rider’s or walker’s fault', 'Allowed. It stays on file.']].map(([v, t, sub]) => h('label', h('input', { type: 'radio', name: 'found', value: v, checked: d.found === v, onchange: () => { d.found = v; drawContractor(); } }), h('span', t, h('small', sub))))),
-      h('div.go', h('button.btn.btn--main#put-finding', { type: 'button', disabled: !d.found, onclick: async () => { if (await write('Contractor', d.found === 'rider' ? 'rider' : 'finding', c, { need })) draw(); } }, 'Write it in the file')));
+    rows.push(h('h3', 'What did you find on site?'), h('div.pick', { role: 'radiogroup', 'aria-label': 'Finding' }, [['road', 'Something is wrong with the road', need.length ? `Look for: ${need.map((k) => ({ crossing: 'no safe place to cross', light: 'no light after dark', surface: 'a loose or broken surface', speed: 'fast approach', conflict: 'a gap people turn through', audit: 'what a safety audit finds, because the record does not say why' })[k]).join(', ')}` : 'Ask for a safety audit'], ['rider', 'Rider’s or walker’s fault', 'Allowed. It stays on file.']].map(([v, t, sub]) => h('label', h('input', { type: 'radio', name: 'found', value: v, checked: d.found === v, onchange: () => { d.found = v; drawContractor(); } }), h('span', t, h('small', sub))))),
+      h('h3', 'Where were you standing?'), h('div.photos.site', h('button', { type: 'button', 'data-site': 'demo', 'aria-pressed': String(d.site?.demo === true), onclick: () => { d.site = { lat: 23.6, lon: 87.2, demo: true }; drawContractor(); } }, h('span', 'Demo position')), h('label.as-photo', { 'aria-pressed': String(!!d.site && !d.site.demo) }, d.site?.none ? 'That photo has no position' : d.site && !d.site.demo ? 'Position kept' : 'Photo from your visit', h('input.sr#site-photo', { type: 'file', accept: 'image/jpeg', onchange: async (e) => { const f = e.target.files[0]; if (!f) return; const p = readPhoto(await f.arrayBuffer()); d.site = p.lat == null ? { none: true } : { lat: p.lat, lon: p.lon }; drawContractor(); } }))), h('p.small', 'The proof photo has to come from the same spot.'),
+      h('div.go', h('button.btn.btn--main#put-finding', { type: 'button', disabled: !d.found, onclick: async () => { if (await write('Contractor', d.found === 'rider' ? 'rider' : 'finding', c, { need, salt: st.guide >= 0 ? 'demo' : [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, '0')).join(''), site: d.site?.lat != null ? { lat: d.site.lat, lon: d.site.lon } : null })) draw(); } }, 'Write it in the file')));
   } else if (state === 'claimed') rows.push(h('div.told', h('b', 'Waiting for the engineer'), h('p.small', 'Your proof matched how people were hurt here. The engineer decides.')));
   else if (state === 'accepted' || state === 'held') rows.push(h('div.told', h('b', 'Accepted by the engineer'), h('p.small', `The place now has to go a year without a serious crash. ${c.left} days left.`)), lookList(c, es));
   else {
@@ -116,19 +118,19 @@ async function take(key, file) {
   st.draft.photo = { key, name: file?.name, src: file ? await asData(file) : await demoPhoto(key, codeOf(current)), print: await fingerprint(bytes), ...info }; drawContractor();
 }
 async function claim() {
-  const c = current, d = st.draft, p = d.photo, seen = log().filter((e) => e.kind === 'accepted' && Math.abs(e.data.km - c.at.km) > 0.25).map((e) => e.data.print), works = [...d.works];
-  const out = check({ km: c.at.km, work: works, done: st.today, photo: p }, c, { today: st.today, seen });
-  if (!(await write('Contractor', out.pass ? 'claimed' : 'refused', c, { works, done: st.today, print: p.print, taken: p.taken, demo: p.key !== 'own' ? p.key : null, code: codeOf(c), why: out.checks.filter((x) => !x.ok).map((x) => x.text) }))) return;
+  const c = current, d = st.draft, p = d.photo, seen = log().filter((e) => e.kind === 'accepted' && Math.abs(e.data.km - c.at.km) > st.reach / 1000).map((e) => e.data.print), works = [...d.works], found = mine(c).filter((e) => ['finding', 'rider'].includes(e.kind) && e.date >= c.crashes.at(-1).date).at(-1);
+  const out = check({ km: c.at.km, work: works, done: st.today, photo: p }, c, { today: st.today, seen, site: found?.data.site || null });
+  if (!(await write('Contractor', out.pass ? 'claimed' : 'refused', c, { works, done: st.today, print: p.print, taken: p.taken, demo: p.key !== 'own' ? p.key : null, code: codeOf(c), unplaced: out.checks.some((x) => x.ok === null), why: out.checks.filter((x) => x.ok === false).map((x) => x.text) }))) return;
   if (p.key === 'own') { pics[p.print] = p.src; keepPics(); }
   verdict(out, p); draw();
 }
 const ORDER = ['dark', 'time', 'place', 'position', 'reused', 'work', 'photo'];
 function verdict(out, p) {
-  const box = $('#verdict'), bad = out.checks.filter((x) => !x.ok).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  const box = $('#verdict'), bad = out.checks.filter((x) => x.ok === false).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   box.dataset.pass = String(out.pass);
   fill(box, h('figure', h('img', { src: p.src, alt: 'The photo sent as proof' }), h('figcaption', p.taken == null ? 'No time' : says.taken(p.taken), h('small', p.taken == null ? 'in this photo' : `${dateShort(p.taken)}, from the photo itself`))),
     h('div.say', h('h2#verdict-h', out.pass ? 'It matches' : 'Not accepted'), h('p.lead', out.pass ? 'The proof matches how people were hurt here. Now the engineer decides.' : bad[0].text),
-      h('ul.checks', out.checks.filter((x) => x !== bad[0]).map((x) => h('li', { 'data-ok': String(x.ok), 'data-check': x.id }, x.ok ? tick() : cross(), h('span', x.text)))),
+      h('ul.checks', out.checks.filter((x) => x !== bad[0]).map((x) => h('li', { 'data-ok': String(x.ok), 'data-check': x.id }, x.ok === null ? icon('M5 12h14') : x.ok ? tick() : cross(), h('span', x.text)))),
       h('div.go', h('button.btn.btn--main#verdict-close', { type: 'button', onclick: () => box.close() }, out.pass ? 'To the engineer' : 'Send better proof'))));
   box.showModal();
 }
@@ -141,7 +143,7 @@ function drawEngineer() {
   const look = c.looks.find((l) => !es.some((e) => e.kind === 'held' && e.data.months === l.months)), acc = es.filter((e) => e.kind === 'accepted').at(-1);
   if (claims && !done) {
     const pic = h('img.proof', { src: pics[claims.data.print] || '', alt: 'Photo sent as proof', hidden: !claims.data.demo && !pics[claims.data.print] }); if (claims.data.demo) demoPhoto(claims.data.demo, claims.data.code).then((u) => { pic.src = u; });
-    const yes = h('button.btn.btn--main#accept', { type: 'button', disabled: true, onclick: () => decide('accepted', claims) }, 'Accept'), ticks = ['The board says ', 'I can see the finished work'].map((t, i) => h('label', h('input', { type: 'checkbox', 'data-tick': i ? 'work' : 'code', onchange: () => { yes.disabled = [...box.querySelectorAll('[data-tick]')].some((x) => !x.checked); } }), h('span', t, i ? null : h('b', claims.data.code))));
+    const yes = h('button.btn.btn--main#accept', { type: 'button', disabled: true, onclick: () => decide('accepted', claims) }, 'Accept'), ticks = ['The board says ', 'I can see the finished work', ...(claims.data.unplaced ? [`I am sure this is km ${placeOf(c)}. The tool could not check`] : [])].map((t, i) => h('label', h('input', { type: 'checkbox', 'data-tick': ['code', 'work', 'place'][i], onchange: () => { yes.disabled = [...box.querySelectorAll('[data-tick]')].some((x) => !x.checked); } }), h('span', t, i ? null : h('b', claims.data.code))));
     rows.push(h('h3', 'A claim to decide'), pic, h('p', { style: 'margin-top:8px' }, `${claims.data.works.map((k) => WORKS[k]).join(' and ')}. Photo taken at ${says.taken(claims.data.taken)} on ${dateShort(claims.data.taken)}.`), h('div.pick', ticks), h('div.go', yes, h('button.btn#return', { type: 'button', onclick: () => decide('returned', claims) }, 'Send back')));
   } else if (c.work && look && st.today >= look.due) rows.push(h('h3', `Go back and look: ${look.months} months on`), h('p', 'Is the repair still there and still working?'), h('div.go', h('button.btn.btn--main#held', { type: 'button', onclick: () => decide('held', acc, { months: look.months }) }, 'Still working'), h('button.btn#worn', { type: 'button', onclick: () => decide('worn', acc, { months: look.months }) }, 'Worn out or gone')));
   else if (c.work) rows.push(h('div.told', h('b', 'You accepted the work'), h('p.small', 'If someone is badly hurt here within the year, this case opens again by itself.')), lookList(c, es), look && look.due <= road().end ? h('div.go', h('button.btn#to-look', { type: 'button', onclick: () => go({ today: look.due }) }, `Go to the ${look.months}-month look`)) : null);
@@ -160,15 +162,15 @@ function drawFile() {
   fill($('#log'), rows.map((r) => h('li', { 'data-kind': r.k }, h('time', dateShort(r.t)), h('b', { style: 'display:block;font-weight:640' }, r.a), h('span', r.b)))); $('#log').scrollLeft = 1e6;
   $('#next').disabled = !after(); $('#prev').disabled = !before(); $('#clear').disabled = !log().length; $('#save').disabled = !log().length; chain();
 }
-async function chain() { const L = st.logs[st.road], bad = L ? await broken(L.log, L.last) : null; $('#chain').textContent = !L?.log.length ? 'Nothing written yet.' : bad ? `Entry ${bad} was changed after it was written.` : `${plural(L.log.length, 'entry', 'entries')}, none changed since written.`; $('#chain').dataset.ok = String(!bad); }
-const here = () => road().list.filter((r) => opens(r) && Math.abs(r.km - (current?.at.km ?? st.km ?? -1)) <= 0.2501);
+async function chain() { const L = st.logs[st.road], bad = L ? await broken(L.log, L.last) : null; $('#chain').textContent = !L?.log.length ? 'Nothing written yet.' : bad ? `Entry ${bad} was changed after it was written.` : `${plural(L.log.length, 'entry', 'entries')}, all in order.`; $('#chain').dataset.ok = String(!bad); }
+const here = () => road().list.filter((r) => opens(r) && Math.abs(r.km - (current?.at.km ?? st.km ?? -1)) <= st.reach / 1000 + 0.0001);
 const after = () => here().find((r) => r.date > st.today), before = () => here().filter((r) => r.date < st.today - DAY).at(-1);
 
 function go({ road: k, km, today } = {}) {
   if (k && roads[k]) { st.road = k; st.draft = null; }
   if (today != null) st.today = Math.min(road().end, Math.max(road().start, today)); else if (today === null) st.today = road().end;
   if (km !== undefined) st.km = km;
-  if (st.km == null) { const c = order(clocks(road(), st.today, accepted(shown())).filter((x) => x.open))[0]; st.km = c ? c.at.km : null; }
+  if (st.km == null) { const c = order(clocks(road(), st.today, accepted(shown()), st.reach).filter((x) => x.open))[0]; st.km = c ? c.at.km : null; }
   draw();
 }
 
@@ -196,7 +198,7 @@ const press = async (q, ms = 420) => { await wait(ms); const e = document.queryS
 const STEPS = [
   ['A rider is badly hurt at kilometre 497.75. The police list starts a one-year clock. Nobody can stop it by hand.', async () => { await fresh(); go({ road: 'nh2', km: 497.75, today: D(2015, 4, 19) }); }],
   ['Ninety-one days later another rider is killed here, at about nine at night. The clock starts again, and this place goes to the top of the list.', async () => go({ today: D(2015, 7, 19) })],
-  ['The contractor goes to look and says what was wrong.', async () => { go({ today: D(2015, 7, 24) }); await press('#contractor input[value=road]'); await press('#put-finding'); }],
+  ['The contractor goes to look and says what was wrong.', async () => { go({ today: D(2015, 7, 24) }); await press('#contractor input[value=road]'); await press('[data-site=demo]', 250); await press('#put-finding'); }],
   ['Three weeks on, they say it is fixed, and send a photo.', async () => { go({ today: D(2015, 8, 14) }); await press('#contractor input[value=light]'); await press('#contractor input[value=speed]'); await press('[data-photo=day]'); await wait(500); await press('#fixed', 600); }],
   ['So they go back after dark.', async () => { $('#verdict').close(); await press('[data-photo=night]'); await wait(400); await press('#fixed', 700); }],
   ['The engineer reads the code on the board, which an old photo could not have, and accepts. The repair now has to hold for a year.', async () => { $('#verdict').close(); go({ today: D(2015, 8, 17) }); await press('[data-tick=code]', 700); await press('[data-tick=work]', 300); await press('#accept', 500); }],
@@ -220,14 +222,14 @@ $('#open').onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
   try {
     const L = JSON.parse(await f.text()), k = Object.keys(roads).find((x) => roads[x].road === L.road); if (!k) { say(`That file is for ${L.road}. Open that road first.`); return; }
-    const r = await receive(st.logs[k]?.log || [], L.log, L.last);
+    const first = !st.logs[k]?.log.length, r = await receive(st.logs[k]?.log || [], L.log, L.last);
     if (!r.ok) { say({ altered: `Not taken in: entry ${r.at} was changed after it was written.`, different: `Not taken in: entry ${r.at} is not the same as the one here.`, older: 'That file is older than the one here.' }[r.why]); return; }
     for (const [print, url] of Object.entries(L.photos || {})) { if (!/^data:image\/jpeg;base64,/.test(url) || (await fingerprint(Uint8Array.from(atob(url.split(',')[1]), (x) => x.charCodeAt(0)))) !== print) { say('Not taken in: a photo was swapped after it was sent.'); return; } }
-    Object.assign(pics, L.photos || {}); keepPics(); st.logs[k] = { log: L.log, last: L.last }; keep(); const newest = L.log.at(-1); go({ road: k, km: newest.data.km, today: newest.date }); say(`Taken in: ${plural(r.added, 'new entry', 'new entries')}, none changed.`);
+    Object.assign(pics, L.photos || {}); keepPics(); st.logs[k] = { log: L.log, last: L.last }; keep(); const newest = L.log.at(-1); go({ road: k, km: newest.data.km, today: newest.date }); say(first ? `Taken in: ${plural(r.added, 'entry', 'entries')}. This is the first copy here, so from now on any change to them will show.` : `Taken in: ${plural(r.added, 'new entry', 'new entries')}. The rest match the copy here.`);
   } catch { say('That is not a case file.'); }
 };
 
 const { records } = await (await fetch(at('../../data/nhai.json'))).json();
 for (const [k, [name, km]] of Object.entries(LIMITS)) setRoad(k, name, records.filter((r) => r.road === name && r.km >= km[0] && r.km <= km[1]), km);
-const read = () => { const q = new URLSearchParams(location.hash.slice(1)), t = parseDay(q.get('date')); go({ road: q.get('road') || 'nh2', km: q.get('km') ? +q.get('km') : q.get('road') === 'nh9' ? null : 497.75, today: Number.isFinite(t) ? t : q.get('road') === 'nh9' ? null : D(2015, 7, 24) }); };
+const read = () => { const q = new URLSearchParams(location.hash.slice(1)), t = parseDay(q.get('date')); st.reach = q.get('reach') === '500' ? 500 : 250; go({ road: q.get('road') || 'nh2', km: q.get('km') ? +q.get('km') : q.get('road') === 'nh9' ? null : 497.75, today: Number.isFinite(t) ? t : q.get('road') === 'nh9' ? null : D(2015, 7, 24) }); };
 addEventListener('hashchange', read); read(); if (/demo/.test(location.search)) guide(0);

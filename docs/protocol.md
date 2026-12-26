@@ -88,3 +88,6 @@ Reported whatever comes out: `node bench/clocks-uk.mjs`.
 One pass, two fails. **Urban A roads: pass,** 7,212 repeats against 6,761 in the highest round. **Rural A roads: fail,** 590 against an average of 647. **B roads: fail,** 1,232 against a highest of 1,263. Run once, saved unchanged in `bench/results-clocks-uk.json`.
 
 What we take from it: repeats at the same place are a finding about NH-2 and British town roads, not a general rule. One possible reason, which we have not tested, is that the squares used for scattering are already the ones where crashes happen, and on quiet rural roads there are few of them. We changed nothing after the run.
+
+## A harder luck test, added 26 December 2026
+A reviewer pointed out that scattering crashes evenly ignores towns and junctions. So we scattered the serious walker and rider crashes only onto places where some other crash happened. Pass mark, the same as before: more repeats than in every one of 200 rounds. **NH-2 passes,** 394 against an average of 347 and a highest of 372. **NH-9 fails,** 40 against 39.5. The number of repeats that luck cannot explain on NH-2 is therefore nearer 50 than 110.

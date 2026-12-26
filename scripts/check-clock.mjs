@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright'), url = `http://localhost:${process.argv[2] || 4173}/clock.html`;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clock-')); let bad = 0; const ok = (v, t) => { console.log(v ? '  ok  ' : '  FAIL', t); if (!v) bad++; };
 const b = await chromium.launch(), errs = [];
@@ -12,10 +13,19 @@ const text = (p, q) => p.locator(q).innerText(), day = async (p, d) => { await p
 const send = async (p, name) => { const [d] = await Promise.all([p.waitForEvent('download'), p.click('#save')]); const f = path.join(dir, name); await d.saveAs(f); return f; };
 
 const con = await open(); // the contractor's computer
-await con.check('#contractor input[value=road]'); await con.click('#put-finding'); const code = await text(con, '.code b'); ok(/^[A-Z0-9]{4}$/.test(code), `a code appears once the finding is written (${code})`);
+await con.check('#contractor input[value=road]'); await con.click('[data-site=demo]'); await con.click('#put-finding'); const code = await text(con, '.code b'); ok(/^[A-Z0-9]{4}$/.test(code), `a code appears once the finding is written (${code})`);
 await day(con, '2015-08-14'); await con.check('[value=light]'); await con.check('[value=speed]'); await con.click('[data-photo=day]'); await con.click('#fixed');
 ok((await text(con, '#verdict')).includes('Someone was killed here at about 9\u00a0pm. This photo was taken at 2:10\u00a0pm.'), 'the afternoon photo is refused, with the reason'); await con.click('#verdict-close');
 await con.setInputFiles('#own-photo', 'site/clock/demo-night.jpg'); await con.waitForFunction(() => document.querySelector('.as-photo').textContent.includes('demo-night')); await con.click('#fixed'); ok((await con.getAttribute('#verdict', 'data-pass')) === 'true', 'a photo of your own, taken after dark, goes through'); await con.click('#verdict-close');
+const from = async (lat, lon, km, date, works, img = 'site/clock/demo-night.jpg') => { // the judge's own tries, in a new browser
+  const p = await open({}, `#km=${km}&date=${date}`); await p.check('#contractor input[value=road]'); await p.click('#put-finding'); for (const w of works) await p.check(`[value=${w}]`);
+  const out = path.join(dir, 'try.jpg'); execFileSync('python3', ['-I', '-c', `import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]);e=Image.Exif();e.get_ifd(0x8769)[0x9003]=sys.argv[3]\nif sys.argv[4]!='-':\n g=e.get_ifd(0x8825);d=lambda v:(float(int(v)),float(int(v%1*60)),0.0);g[1],g[2],g[3],g[4]='N',d(float(sys.argv[4])),'E',d(float(sys.argv[5]))\nim.save(sys.argv[2],exif=e)`, img, out, `${date.replaceAll('-', ':')} 21:00:00`, String(lat ?? '-'), String(lon ?? '-')]);
+  await p.setInputFiles('#own-photo', out); await p.waitForFunction(() => document.querySelector('.as-photo[aria-pressed=true]')); await p.click('#fixed'); return p; };
+const delhi = await from(28.61, 77.21, 497.75, '2015-08-14', ['light', 'speed']); ok(/km from this road/.test(await text(delhi, '#verdict .lead')), 'a photo taken in Delhi is refused');
+const blind = await from(null, null, 497.75, '2015-08-14', ['light', 'speed']); ok((await blind.getAttribute('[data-check=position]', 'data-ok')) === 'null', 'a photo with no position is not ticked'); await blind.click('#verdict-close'); await blind.check('[data-tick=code]'); await blind.check('[data-tick=work]'); ok(await blind.isDisabled('#accept'), 'and the engineer has to vouch for the place'); await blind.check('[data-tick=place]'); ok(await blind.isEnabled('#accept'), 'which they can');
+const odd = await from(null, null, 458.9, '2015-06-20', ['crossing']); ok(/safety audit is needed/.test(await text(odd, '#verdict')), 'work that has nothing to do with the crash is refused');
+await odd.click('#verdict-close'); await odd.click('[data-reach="500"]'); ok(/reach=500/.test(odd.url()) && (await odd.getAttribute('[data-reach="500"]', 'aria-pressed')) === 'true', 'the contract distance can be chosen');
+const alone = await open(); ok(await alone.isVisible('#clear'), 'start again is there for the demo'); await alone.goto(url + '?as=contractor'); await alone.waitForSelector('body[data-ready]'); ok(!(await alone.isVisible('#clear')), 'and not on the contractor’s own page');
 const f1 = await send(con, 'one.json'), raw = fs.readFileSync(f1, 'utf8');
 
 const eng = await open({}, '#km=500&date=2015-07-24'); // the engineer's, never seen before

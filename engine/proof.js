@@ -1,6 +1,7 @@
 // "Fixed" is a claim. This checks it against how people were hurt at that place. It can say no, and it says why.
 // It never says yes on its own: when every check passes, the claim goes to the engineer, who decides.
-import { CLOCK, isDark } from './clock.js';
+import { CLOCK } from './clock.js';
+import { ROADS, darkAt, isDark } from './sun.js';
 import { FIXES } from './fixes.js';
 import { DAY } from './records.js';
 
@@ -8,7 +9,7 @@ const clock = (h, m = 0) => `${((h + 11) % 12) + 1}${m ? `:${String(m).padStart(
 const minutesOf = (t) => Math.floor((t % DAY) / 60000);
 export const says = { clock, taken: (t) => clock(Math.floor(minutesOf(t) / 60), minutesOf(t) % 60) };
 
-/** Which kinds of work could answer this crash. A crash nothing fits needs a site audit. */
+/** Which kinds of work could answer this crash. A crash whose record does not say why needs a safety audit first. */
 const ANSWERS = {
   crossing: (r) => (r.users || []).some((u) => u === 'pedestrian' || u === 'cyclist'),
   light: isDark,
@@ -16,12 +17,13 @@ const ANSWERS = {
   speed: FIXES.find((f) => f.id === 'speed').test,
   conflict: FIXES.find((f) => f.id === 'conflict').test,
 };
-export const WORKS = { crossing: 'Lit crossing', light: 'Street lights', surface: 'Road surface', speed: 'Slower approach', conflict: 'Median gap closed' };
-export const answersTo = (r) => Object.keys(ANSWERS).filter((k) => ANSWERS[k](r));
+export const WORKS = { crossing: 'Lit crossing', light: 'Street lights', surface: 'Road surface', speed: 'Slower approach', conflict: 'Median gap closed', audit: 'Safety audit done' };
+export const answersTo = (r) => { const a = Object.keys(ANSWERS).filter((k) => ANSWERS[k](r)); return a.length ? a : ['audit']; };
 
 /**
  * claim: { km, work: [ids], done: ms, photo: { taken: ms local or null, print: sha256, lat, lon } }
- * c: a clock from clock.js. seen: fingerprints of photos already used on any place. site: { lat, lon } of the visit photo.
+ * c: a clock from clock.js. seen: fingerprints of photos already used on any place. site: { lat, lon } of the site visit.
+ * A check is true, false, or null when the photo cannot tell us. Null never passes silently: the engineer has to vouch for it.
  */
 export function check(claim, c, { today, seen = [], site = null } = {}) {
   const out = [], add = (id, ok, text) => out.push({ id, ok, text });
@@ -31,24 +33,26 @@ export function check(claim, c, { today, seen = [], site = null } = {}) {
   else if (p.taken > today + DAY) add('time', false, 'This photo is dated in the future.');
   else if (p.taken < last.date + DAY) add('time', false, 'This photo was taken before the last crash here.');
   else add('time', true, 'Taken after the last crash here.');
-  const off = Math.abs(claim.km - c.at.km) * 1000;
-  add('place', off <= CLOCK.reach, off <= CLOCK.reach ? `Reported at km ${claim.km.toFixed(2)}, inside the stretch.` : `Reported at km ${claim.km.toFixed(2)}, ${Math.round(off)} m from the crashes.`);
-  if (site && p.lat != null) { const d = metres(site, p); add('position', d <= CLOCK.reach, d <= CLOCK.reach ? `The camera was ${Math.round(d)} m from where the site visit was made.` : `The camera was ${Math.round(d)} m from where the site visit was made.`); }
+  const off = Math.abs(claim.km - c.at.km) * 1000, reach = c.reach ?? CLOCK.reach, near = ROADS[c.at.road], gps = p.lat != null && p.lon != null;
+  if (off > reach + 0.01) add('place', false, `Reported at km ${claim.km.toFixed(2)}, ${Math.round(off)} m from the crashes.`);
+  if (gps && near && (p.lat < near.box[0] || p.lat > near.box[1] || p.lon < near.box[2] || p.lon > near.box[3])) add('position', false, `The camera was about ${Math.round(metres(near, p) / 1000).toLocaleString('en-IN')} km from this road.`);
+  else if (gps && site) { const d = Math.round(metres(site, p)); add('position', d <= reach, `The camera was ${d < 2000 ? `${d} m` : `${Math.round(d / 1000)} km`} from the site visit.`); }
+  else add('position', null, gps ? 'Place not checked: the site visit left no position to compare with. The engineer has to confirm it.' : 'Place not checked: this photo carries no position. The engineer has to confirm it.');
   if (dark.length) {
-    const h = p.taken == null ? null : Math.floor(minutesOf(p.taken) / 60), ok = h != null && isDark({ hour: h });
+    const ok = p.taken != null && darkAt(p.taken, c.at.road);
     const killed = dark.filter((r) => r.deaths > 0), who = killed.length ? killed : dark, n = who.reduce((k, r) => k + (killed.length ? r.deaths : 1), 0);
     const lead = killed.length ? (n === 1 ? `Someone was killed here at about ${clock(who[0].hour)}.` : `${n} people were killed here after dark.`) : `${n === 1 ? `Someone was badly hurt here at about ${clock(who[0].hour)}` : `${n} serious crashes here came after dark`}.`;
     add('dark', ok, ok ? `Taken at ${says.taken(p.taken)}, in the dark, when people were hurt here.` : p.taken == null ? `${lead} The photo has to be taken after dark.` : `${lead} This photo was taken at ${says.taken(p.taken)}.`);
   }
-  const unanswered = c.crashes.filter((r) => { const a = answersTo(r); return a.length && !a.some((k) => claim.work.includes(k)); });
+  const unanswered = c.crashes.filter((r) => !answersTo(r).some((k) => claim.work.includes(k))), unsaid = unanswered.filter((r) => answersTo(r)[0] === 'audit').length;
   if (!claim.work.length) add('work', false, 'No work is named.');
-  else add('work', !unanswered.length, unanswered.length ? `${unanswered.length} of the ${c.crashes.length} serious crashes here ${unanswered.length === 1 ? 'is' : 'are'} not answered by this work.` : `The work answers how all ${c.crashes.length} were hurt.`);
+  else add('work', !unanswered.length, unanswered.length ? `${unanswered.length} of the ${c.crashes.length} serious crashes here ${unanswered.length === 1 ? 'is' : 'are'} not answered by this work.${unsaid ? ` The record does not say why ${unsaid === 1 ? 'one' : unsaid} of them happened, so a safety audit is needed.` : ''}` : `The work answers how all ${c.crashes.length} were hurt.`);
   if (p.print && seen.includes(p.print)) add('reused', false, 'This exact photo has already been used as proof.');
-  return { pass: out.every((x) => x.ok), checks: out, unanswered };
+  return { pass: out.every((x) => x.ok !== false), checks: out, unanswered };
 }
 /**
- * The one-time code for a proof photo. It comes from the fingerprint of the site finding, so it did not exist before the
- * finding was written: a photo that shows it cannot be older. The engineer reads it off the photo; the tool does not.
+ * The one-time code for a proof photo. It comes from the fingerprint of the site finding, which holds a random number drawn
+ * when the finding is written. Nobody can work it out earlier, so a photo that shows it cannot be older. The engineer reads it off the photo; the tool does not.
  */
 const LETTERS = 'ACDEFHJKLMNPRTUVWXY3479';
 export const codeFor = (print) => [0, 8, 16, 24].map((k) => LETTERS[parseInt(print.slice(k, k + 8), 16) % LETTERS.length]).join('');

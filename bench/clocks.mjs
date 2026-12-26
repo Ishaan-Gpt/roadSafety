@@ -13,6 +13,11 @@ for (const [k, [name, km]] of Object.entries(LIMITS)) {
   const clean = s.filter((r, i) => !s.slice(0, i).some((q) => maybeTwin(q, r)));
   let seed = 11; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, runs = [];
   for (let n = 0; n < ROUNDS; n++) runs.push(repeats(s.map((r) => ({ ...r, km: km[0] + rnd() * (km[1] - km[0]) }))).again);
+  // A harder test: scatter only onto places where some other crash happened, so junctions and towns keep their share.
+  const spots = list.filter((r) => !opens(r)).map((r) => r.km), harder = {}, wide = {};
+  const spread = (put, reach) => { const x = []; for (let n = 0; n < ROUNDS; n++) x.push(repeats(s.map((r) => ({ ...r, km: put() })), reach).again); return { rounds: ROUNDS, mean: +(x.reduce((a, b) => a + b, 0) / ROUNDS).toFixed(1), highest: Math.max(...x) }; };
+  const busy = () => spots[Math.floor(rnd() * spots.length)];
+  Object.assign(harder, spread(busy, 250)); Object.assign(wide, { again: repeats(list, 500).again, scattered: spread(() => km[0] + rnd() * (km[1] - km[0]), 500), scattered_where_other_crashes_happened: spread(busy, 500) });
   const end = road.list.at(-1).date, by = { steady: [0, 0], flashing: [0, 0], none: [0, 0] };
   road.list.forEach((r, i) => {
     if (!opens(r) || r.date > end - 365 * DAY) return;
@@ -21,6 +26,7 @@ for (const [k, [name, km]] of Object.entries(LIMITS)) {
   });
   const all = clocks(road, end), open = order(all.filter((c) => c.open)), repeat = all.filter((c) => c.strikes > 1);
   out[k] = { road: name, ...real, without_possible_double_entries: repeats(clean), scattered: { rounds: ROUNDS, mean: +(runs.reduce((a, b) => a + b, 0) / ROUNDS).toFixed(1), highest: Math.max(...runs) },
+    scattered_where_other_crashes_happened: harder, within_500_m: wide,
     hurt_again_within_a_year_by_light_that_day: Object.fromEntries(Object.entries(by).map(([g, [n, a]]) => [g, { crashes: n, again: a }])),
     clocks: { started: all.length, restarted_at_least_once: repeat.length, open_at_the_end: open.length, needing_a_photo_after_dark: all.filter((c) => c.crashes.some(isDark)).length, repeat_places_needing_a_photo_after_dark: repeat.filter((c) => c.crashes.some(isDark)).length } };
 }

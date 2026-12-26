@@ -5,7 +5,7 @@ Every sentence on the site, in the film, the deck, the README and the form comes
 ## The product in one line
 **"Fixed" needs proof.** When someone walking, cycling or on a two-wheeler is killed or badly hurt on a highway, Amber Spot starts a one-year clock at that place, and it does not pass a claim of "fixed" until the proof matches how people were hurt there. An engineer decides.
 
-What it says no to: a photo taken before the last crash, a photo taken in daylight when people were hurt after dark, work that does not answer how they were hurt, a place more than 250 m away, a photo already used, or no photo at all (`engine/proof.js`).
+What it says no to: a photo taken before the last crash, a photo taken in daylight when people were hurt after dark, work that does not answer how they were hurt, a camera more than 250 m from the site visit or nowhere near the road, a crash whose record gives no cause and no safety audit, a photo already used, or no photo at all (`engine/proof.js`).
 
 **Theme 02, Protecting Two-Wheeler Riders and Pedestrians.** Road users: people walking, cycling or riding a two-wheeler along rural National Highways, above all where the highway runs through settlements.
 
@@ -32,7 +32,7 @@ A clock starts when a crash kills or badly hurts someone on foot, cycling or on 
 | At a flashing place | 81 of 92 | 7 of 29 |
 | Where no light was on | 115 of 186 | 29 of 116 |
 | Clocks started | 209 | 145 |
-| Places where someone was badly hurt after dark, so an afternoon photo is refused | 148 | 70 |
+| Places where someone was badly hurt after dark, so an afternoon photo is refused | 145 | 67 |
 | Still open at the end | 126 | 35 |
 | Restarted at least once | 107 | 36 |
 | Of those, places where someone was hurt after dark, so a daylight photo is not enough | 94 | 27 |
@@ -42,11 +42,15 @@ The 68 of 69 counts the same few places more than once, and the light was design
 
 **On roads it was not built on (`bench/clocks-uk.mjs`, pass mark written first):** British urban A roads pass, 7,212 repeats of 21,961 against 6,610 by luck (highest 6,761). Rural A roads fail, 590 of 10,000 against 647. B roads fail, 1,232 of 10,057 against 1,192 (highest 1,263). Say "on NH-2" with every 394. Never say crashes always come back.
 
+**The harder luck test (`bench/clocks.mjs`):** scattering only onto places where some other crash happened gives 347 on NH-2 (highest 372), so 394 still stands out but by less. On NH-9 it gives 39.5 against the real 40: plain luck. At 500 m on NH-2: 467 of 584, against 440 (highest 456). This test was added after the main one, when a reviewer asked for it, with the same pass mark: above every one of 200 rounds.
+
+**After dark** means the sun more than 6 degrees below the horizon that day on that road, at the middle of the recorded hour (`engine/sun.js`).
+
 ## What makes the proof hard to cheat
 | Claim | Where |
 |---|---|
-| The photo must show a four-letter code made from the site finding, so it did not exist before the finding. The engineer reads it; the tool does not look inside the picture | `codeFor` in `engine/proof.js` |
-| The case file passes between two computers. A changed entry, a swapped photo, an older file or a different past is refused | `receive` in `engine/file.js`, `scripts/check-clock.mjs` |
+| The photo must show a four-letter code made from the site finding, with a random number in it, so it could not be known before the finding. The engineer reads it; the tool does not look inside the picture | `codeFor` in `engine/proof.js` |
+| The case file passes between two computers. An entry that differs from the copy already held, a swapped photo or an older file is refused. A first copy has nothing to be compared with | `receive` in `engine/file.js`, `scripts/check-clock.mjs` |
 | After a repair is accepted the engineer is asked to look again at 3 and 12 months. "Worn out or gone" puts the clock back to the last crash | `engine/clock.js` |
 | Still possible: a skilled edit of a photo, and typing an entry as somebody else. There are no logins | say so |
 

@@ -16,7 +16,7 @@ for (const never of ['would have saved', 'prevents', 'predicts deaths', 'first i
 const known = facts.replace(/\s+/g, ' '), counting = new Set(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '28', '123', '2027', '3.0', '4.0', '47', '95']);
 for (const n of new Set(words.match(/\d[\d,.]*\d|\d/g))) ok(`${n} is on the facts sheet`, known.includes(n) || counting.has(n));
 const say = (t) => words.includes(t), by = nh2.hurt_again_within_a_year_by_light_that_day;
-ok('the repeats are the benchmark\'s', say(`${nh2.serious} crashes killed or badly hurt`) && say(`${nh2.again} of ${nh2.serious}`) && say(`about ${Math.round(nh2.scattered.mean)}`) && say(`never more than ${nh2.scattered.highest}`));
+ok('the repeats are the benchmark\'s', say(`${nh2.serious} crashes killed or badly hurt`) && say(`${nh2.again} of ${nh2.serious}`) && say(`about ${Math.round(nh2.scattered.mean)}`) && say(`about ${Math.round(nh2.scattered_where_other_crashes_happened.mean)}`) && say(`never more than ${nh2.scattered_where_other_crashes_happened.highest}`));
 ok('steady and unlit places are the benchmark\'s', say(`${by.steady.again} of ${by.steady.crashes}`) && say(`${by.none.again} of ${by.none.crashes}`));
 ok('the places that need a photo after dark are the benchmark\'s', say(`${nh2.clocks.repeat_places_needing_a_photo_after_dark} of ${nh2.clocks.restarted_at_least_once}`));
 ok('NH-9 is shown as not proven', say(`${nh9.again} of ${nh9.serious}`) && say(`Luck alone reached ${nh9.scattered.highest}`) && nh9.again <= nh9.scattered.highest);

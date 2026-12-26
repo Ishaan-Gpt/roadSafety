@@ -1,7 +1,8 @@
 // The one-year clock on roads it was not built on. The question and the pass mark are in docs/protocol.md, amendment 3.
 // node bench/clocks-uk.mjs  (needs data/local, see README)
 import fs from 'node:fs';
-import { isDark, opens } from '../engine/clock.js';
+import { opens } from '../engine/clock.js';
+const isDark = (r) => r.hour != null && (r.hour >= 18 || r.hour < 6); // by the clock, as in the run we published; not part of the pass mark
 import { DAY } from '../engine/records.js';
 const SETS = { 'uk': 'Rural A roads', 'uk-urban': 'Urban A roads', 'uk-b': 'B roads' }, ROUNDS = 100, REACH = 250, out = {};
 const again = (s, x, y) => { let n = 0; for (let i = 1; i < s.length; i++) for (let j = i - 1; j >= 0; j--) { const d = s[i].date - s[j].date; if (d > 365 * DAY) break; if (d > 0 && Math.hypot(x[i] - x[j], y[i] - y[j]) <= REACH) { n++; break; } } return n; };
