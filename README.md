@@ -12,6 +12,7 @@ The road and the crashes, with their dates and hours, are real. The company, the
 
 ## Try it now
 
+- [**The proof camera**](https://ishaan-gpt.github.io/roadSafety/camera.html): takes the repair photo itself, notes the time, the place and the light, and seals it. Change one dot and the check shows it. [Try it with a demo picture](https://ishaan-gpt.github.io/roadSafety/camera.html?demo). There is [an Android app](https://ishaan-gpt.github.io/roadSafety/AmberSpot.apk) too, which signs with a key kept inside the phone ([android-app](android-app/README.md)).
 - [**The dashboard**](https://ishaan-gpt.github.io/roadSafety/dashboard.html): every crash, every case and the eight agents at work. Press Start.
 - [**The agent pipeline**](https://ishaan-gpt.github.io/roadSafety/dashboard.html#agents): boxes and wires, with each case moving from one agent to the next. Click a box to see what came in and what went out, or add a made-up crash and watch it go through.
 
@@ -126,7 +127,7 @@ A skilled photo edit, a site visit written down at the wrong place on the same r
 ## Where it fails
 
 - **It is not proven on every road.** NH-9 is no better than luck, and its file has no 2016. Two of the three British road types failed.
-- **A photo can still be faked,** because free tools can change the time and place saved inside it.
+- **A photo can still be faked.** Free tools can change the time and place saved inside an ordinary photo. The proof camera seals its photos, so a later change shows, but somebody can still point it at a printed picture, or send an ordinary photo instead.
 - **Sign-in is only a shared key for each side.** It does not prove which person typed something. On the public website there is no sign-in at all.
 - **It checks the proof, not the quality of the work.**
 - **It cannot see a crash the police list missed.**

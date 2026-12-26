@@ -32,5 +32,7 @@ wall.save(HERE / 'bg' / 'wall.jpg', quality=88)
 
 shade(still(1), lambda x, y: max(0.80 * (1 - ease((x - 0.30) / 0.38)), 0.86 * ease((y - 0.52) / 0.20))).save(HERE / 'bg' / 'dawn.jpg', quality=88)
 shade(still(4), lambda x, y: 0.80 - 0.62 * ease((x - 0.60) / 0.12) * ease((y - 0.50) / 0.12)).save(HERE / 'bg' / 'night.jpg', quality=88)
+shade(still(4), lambda x, y: 0.82).save(HERE / 'bg' / 'cover.jpg', quality=88)
 shade(still(7), lambda x, y: max(0.84 * (1 - ease((x - 0.36) / 0.16)), 0.72 * (1 - ease((y - 0.10) / 0.16)))).save(HERE / 'bg' / 'dusk.jpg', quality=88)
+shade(still(7), lambda x, y: 0.90).save(HERE / 'bg' / 'close.jpg', quality=88)
 print('painted', [p.name for p in sorted((HERE / 'bg').iterdir())])

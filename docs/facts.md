@@ -142,6 +142,12 @@ For the lights, the scatter test has not been run on British roads. For the cloc
 - On 80 boards drawn by computer, it read all 40 clear ones and 35 of 40 made small, dim and blurred, and it never called a wrong code right (`node scripts/check-reader.mjs`). We have not tried it on handwriting at a real road.
 - The server's rules are tested in `test/server.test.mjs`. It has run on our own computer, with two browsers signed in as the two sides. It is not online yet.
 
+## The proof camera
+- The app takes the repair photo itself and seals it with the time, the place, the light and the code. After that, changing one dot shows as "This photo was changed" (`node --test test/seal.test.mjs`, `node scripts/check-camera.mjs`).
+- The clock page reads the seal of a photo sent to it and does not take one that was changed after sealing.
+- In the Android app the signing key is made in the phone's own key store. The pages inside the app were tested in a browser with a stand-in for the phone (`node scripts/check-app.mjs`), not at a real roadside.
+- It makes a fake much harder, not impossible: somebody can still point it at a printed picture.
+
 ## Never say
 "would have saved", "prevents", "predicts deaths", "first in the world", "AI-powered", "AI detects", "two nights in a row", "contractors must pay" without "model contract". Do not name a private person. Do not invent a user, a quote, a pilot or a partner.
 

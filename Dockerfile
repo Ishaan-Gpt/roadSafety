@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-COPY package.json dashboard.html clock.html app.html index.html phone.html pipeline.html manifest.webmanifest sw.js ./
+COPY package.json dashboard.html camera.html clock.html app.html index.html phone.html pipeline.html manifest.webmanifest sw.js ./
 COPY engine engine
 COPY agents agents
 COPY site site

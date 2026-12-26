@@ -1,5 +1,6 @@
 // The clock page. Crash records open the clocks; the contractor and the engineer write in the case file; proof.js decides
 // whether a claim may reach the engineer at all. Entries live in this browser and are shared between its open tabs.
+import { checkSeal } from '../../engine/seal.js';
 import { clocks, isDark, opens, order } from '../../engine/clock.js';
 import { WORKS, answersTo, check, codeFor, fingerprint, readPhoto, says, uncalled } from '../../engine/proof.js';
 import { accepted, append, broken, missing, receive, recheck, used } from '../../engine/file.js';
@@ -113,7 +114,7 @@ function drawContractor() {
     if (finding.kind === 'rider') rows.push(h('div.told', h('b', 'You wrote “rider’s fault”'), h('p.small', 'The clock keeps running, but you can still repair the road.')));
     rows.push(h('h3', 'What did you repair?'), h('div.pick', Object.entries(WORKS).map(([k, t]) => h('label', h('input', { type: 'checkbox', value: k, checked: d.works.has(k), onchange: (e) => { e.target.checked ? d.works.add(k) : d.works.delete(k); drawContractor(); } }), h('span', t)))),
       h('h3', 'Photo of the finished work'), h('p.code', h('b', codeOf(c)), h('span', 'Write this code on a board and show it in the photo. It was first made after your visit, so an older photo cannot have it.')), h('div.photos', [['day', 'Demo photo, afternoon'], ['night', 'Demo photo, evening']].map(([k, t]) => h('button', { type: 'button', 'data-photo': k, 'aria-pressed': String(d.photo?.key === k), onclick: () => take(k) }, h('img', { src: at(`demo-${k}.jpg`).href, alt: '', 'data-demo': k }), h('span', t))),
-        h('label.as-photo', { 'aria-pressed': String(d.photo?.key === 'own') }, d.photo?.key === 'own' ? `Your photo: ${d.photo.name}` : 'Use a photo of your own', h('input.sr#own-photo', { type: 'file', accept: 'image/jpeg', onchange: (e) => e.target.files[0] && take('own', e.target.files[0]) }))),
+        h('label.as-photo', { 'aria-pressed': String(d.photo?.key === 'own') }, d.photo?.key === 'own' ? `Your photo: ${d.photo.name}${{ whole: '. Sealed by the proof camera, nothing changed', changed: '. Warning: changed after it was sealed', broken: '. Warning: the seal is broken' }[d.photo.seal] || ''}` : 'Use a photo of your own', h('input.sr#own-photo', { type: 'file', accept: 'image/jpeg', onchange: (e) => e.target.files[0] && take('own', e.target.files[0]) }))),
       h('div.go', h('button.btn.btn--main#fixed', { type: 'button', disabled: !d.photo, onclick: claim }, 'Fixed')));
   }
   fill(box, rows); const code = codeOf(c); if (code) for (const i of box.querySelectorAll('img[data-demo]')) demoPhoto(i.dataset.demo, code).then((u) => { i.src = u; });
@@ -127,7 +128,7 @@ async function take(key, file) {
   const bytes = file ? await file.arrayBuffer() : await (await fetch(at(`demo-${key}.jpg`))).arrayBuffer(), info = readPhoto(bytes);
   // The two demo photos were "taken" on 14 August 2015. On any other day of the replay they are given that day, same time.
   if (key !== 'own' && isoDay(info.taken) !== isoDay(st.today)) info.taken = st.today - (st.today % DAY) + (info.taken % DAY);
-  st.draft.photo = { key, name: file?.name, src: file ? await asData(file) : await demoPhoto(key, codeOf(current)), print: await fingerprint(bytes), flat: file ? await isFlat(file) : false, ...info }; drawContractor();
+  st.draft.photo = { key, name: file?.name, src: file ? await asData(file) : await demoPhoto(key, codeOf(current)), print: await fingerprint(bytes), flat: file ? await isFlat(file) : false, ...info, seal: file ? (await checkSeal(new Uint8Array(bytes))).state : null }; drawContractor();
 }
 /** What the photo reader saw, for the person who has to decide. Filled in when it answers; it never holds anybody up. */
 function readerBox(src, e, c) {
@@ -143,6 +144,7 @@ function readerBox(src, e, c) {
   return box;
 }
 async function claim() {
+  if (['changed', 'broken'].includes(st.draft.photo?.seal)) { say('This photo was changed after the proof camera sealed it. Send the original.'); return; }
   const c = current, d = st.draft, p = d.photo, seen = used(log()), works = [...d.works], found = mine(c).filter((e) => ['finding', 'rider'].includes(e.kind) && e.date >= c.crashes.at(-1).date).at(-1);
   const out = check({ km: c.at.km, work: works, photo: p }, c, { today: st.today, seen, site: found?.data.site || null, found: found?.date });
   const done = p.taken == null ? st.today : Math.min(st.today, p.taken - (p.taken % DAY)); // the day on the photo: the work was standing by then
