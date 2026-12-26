@@ -1,9 +1,10 @@
-# The two films for the entry
+# The films for the entry
 
 | Film | File | What it is |
 |---|---|---|
 | 1 | `amber-spot-demo-720p.mp4` | 1:51. Real recordings of the clock, the dashboard and the pipeline, with the site's own drawings for the hook and the close |
 | 2 | `amber-spot-cinematic-720p.mp4` | 1:52. A 3D story in the site's own live world. The working part shows only the dashboard (real recordings) and the agent pipeline (animated in 3D) |
+| 3 | `amber-spot-demo-v2-720p.mp4` | 1:55. Film 2 with the proof camera (a real recording of `camera.html?demo`) in place of the phone line. Made in `v3/`: only the camera shot is rendered, and it is spliced into film 2 |
 
 Every number comes from `docs/facts.md`. Crashes are real records from 2015 to 2018; the people, repairs and photos are made up, and both films say so on screen all the way through.
 

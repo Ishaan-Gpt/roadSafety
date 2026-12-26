@@ -39,6 +39,10 @@ const TAKES = {
   phonedash: async ({ p, mark, wait, rec }) => {
     await p.goto(BASE + 'dashboard.html'); await p.waitForSelector('body[data-ready]'); await wait(1200); await rec(); await wait(300); await p.selectOption('#speed', '8'); await p.click('#play'); mark('play'); await wait(2500); await p.evaluate(() => scrollTo({ top: 420, behavior: 'smooth' })); await wait(2500);
   },
+  camera: async ({ p, mark, wait, rec }) => {
+    await p.goto(BASE + 'camera.html?demo'); await wait(2000); await rec(); await wait(700); await p.click('#shoot'); mark('shoot'); await p.waitForSelector('body[data-sealed]', { timeout: 20000 }); mark('sealed'); await wait(1600);
+    await p.click('#send'); mark('send'); await wait(1800); await p.click('#change'); mark('change'); await wait(2600);
+  },
   phone: async ({ p, mark, wait, rec }) => {
     await p.goto(BASE + 'clock.html?demo'); await wait(1800); await rec(); await wait(600);
     for (let n = 2; n <= 5; n++) { await p.evaluate(() => document.querySelector('#guide-go').click()); mark('s' + n); await p.waitForFunction((k) => document.body.dataset.guide == k, n, { timeout: 20000 }); await wait(1600); }

@@ -1,0 +1,430 @@
+{
+ "title": "Amber Spot",
+ "voice": "en-IN-PrabhatNeural",
+ "rate": "+10%",
+ "pitch": "-2Hz",
+ "lead": 1.6,
+ "key": -2,
+ "lines": [
+  {
+   "k": "night",
+   "gap": 1.6,
+   "mood": "dusk",
+   "text": "It is about nine at night on the nineteenth of July 2015, and a rider is out on this highway."
+  },
+  {
+   "k": "killed",
+   "gap": 0.7,
+   "mood": "none",
+   "text": "The rider was killed beside this stone."
+  },
+  {
+   "k": "before",
+   "gap": 0.5,
+   "mood": "dusk",
+   "text": "And only ninety-one days before that, another rider had been badly hurt at the very same place."
+  },
+  {
+   "k": "march",
+   "gap": 0.35,
+   "mood": "tense",
+   "text": "On this highway, 394 of 584 such crashes came within a year of another at the same place."
+  },
+  {
+   "k": "fixed",
+   "gap": 0.9,
+   "mood": "hush",
+   "text": "And the word fixed is often only somebody's word."
+  },
+  {
+   "k": "clock",
+   "gap": 0.45,
+   "mood": "lift",
+   "text": "So we built Amber Spot. When somebody is badly hurt, a one-year clock starts at that place, and nobody can stop it by hand."
+  },
+  {
+   "k": "dash",
+   "gap": 0.3,
+   "mood": "work",
+   "text": "This is the dashboard, with the whole highway on one screen and the most urgent places on top."
+  },
+  {
+   "k": "pipe",
+   "gap": 0.3,
+   "mood": "work",
+   "text": "Behind it, eight small agents pass each case along, like people in one office."
+  },
+  {
+   "k": "seven",
+   "gap": 0.35,
+   "mood": "work",
+   "text": "Seven follow fixed rules, and one uses AI to read the code on the board in the photo."
+  },
+  {
+   "k": "watch",
+   "gap": 0.3,
+   "mood": "work",
+   "text": "Now follow one case. The contractor says it is fixed, and sends a photo taken at ten past two in the afternoon."
+  },
+  {
+   "k": "no",
+   "gap": 0.6,
+   "mood": "tense",
+   "text": "But the rider was killed at nine at night, so the proof agent stops it and sends it back."
+  },
+  {
+   "k": "yes",
+   "gap": 0.35,
+   "mood": "warm",
+   "text": "They return after dark, and this time the photo passes, the code is read, and it reaches the engineer."
+  },
+  {
+   "k": "person",
+   "gap": 0.7,
+   "mood": "warm",
+   "text": "But only a person can accept a repair."
+  },
+  {
+   "k": "cam",
+   "gap": 0.1,
+   "mood": "work",
+   "text": "And our phone app takes the photo itself and seals it, so if anybody changes even one dot later, the check shows it."
+  },
+  {
+   "k": "usp",
+   "gap": 0.8,
+   "mood": "lift",
+   "text": "Others can find a dangerous place. Amber Spot does not believe the word fixed until the proof fits how people were hurt."
+  },
+  {
+   "k": "count",
+   "gap": 0.4,
+   "mood": "hush",
+   "text": "Sixty people died in those 394 repeat crashes, and bad luck alone does not explain them."
+  },
+  {
+   "k": "luck",
+   "gap": 0.4,
+   "mood": "tense",
+   "text": "Luck would give about 283, and even our harder test gave 347."
+  },
+  {
+   "k": "ask",
+   "gap": 0.4,
+   "mood": "lift",
+   "text": "We are asking for one road, for one year."
+  },
+  {
+   "k": "close",
+   "gap": 2.3,
+   "mood": "lift",
+   "text": "Because a road is fixed when the proof is there, and not when somebody says so."
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "boom",
+   "at": "night",
+   "g": 0.4,
+   "dx": -1.2
+  },
+  {
+   "sfx": "whoosh",
+   "at": "night:july",
+   "g": 0.25
+  },
+  {
+   "sfx": "boom",
+   "at": "killed",
+   "g": 0.55,
+   "dx": -1.0
+  },
+  {
+   "sfx": "hit",
+   "at": "killed:killed",
+   "g": 0.6
+  },
+  {
+   "sfx": "riser",
+   "at": "before",
+   "g": 0.25,
+   "dx": 0.2
+  },
+  {
+   "sfx": "tick",
+   "at": "before",
+   "g": 0.12,
+   "n": 14,
+   "step": 0.09,
+   "rise": 0.4
+  },
+  {
+   "sfx": "hit",
+   "at": "before:badly",
+   "g": 0.5
+  },
+  {
+   "sfx": "pluck",
+   "at": "march:394",
+   "g": 0.3,
+   "n": 3,
+   "step": 0.12,
+   "rise": 3
+  },
+  {
+   "sfx": "boom",
+   "at": "march:came",
+   "g": 0.4
+  },
+  {
+   "sfx": "tick",
+   "at": "march:came",
+   "g": 0.1,
+   "n": 20,
+   "step": 0.1,
+   "rise": 0.3
+  },
+  {
+   "sfx": "stamp",
+   "at": "fixed:fixed",
+   "g": 0.45
+  },
+  {
+   "sfx": "boom",
+   "at": "fixed:somebody",
+   "g": 0.7,
+   "dx": 0.18
+  },
+  {
+   "sfx": "stamp",
+   "at": "fixed:somebody",
+   "g": 0.7,
+   "dx": 0.18
+  },
+  {
+   "sfx": "riser",
+   "at": "clock",
+   "g": 0.3,
+   "dx": 0.3
+  },
+  {
+   "sfx": "boom",
+   "at": "clock:amber",
+   "g": 0.6
+  },
+  {
+   "sfx": "pluck",
+   "at": "clock:amber",
+   "g": 0.5,
+   "n": 4,
+   "step": 0.1,
+   "rise": 4
+  },
+  {
+   "sfx": "tick",
+   "at": "clock:one",
+   "g": 0.18,
+   "n": 24,
+   "step": 0.07,
+   "rise": 0.2
+  },
+  {
+   "sfx": "whoosh",
+   "at": "clock:and",
+   "g": 0.3
+  },
+  {
+   "sfx": "whoosh",
+   "at": "dash",
+   "g": 0.35
+  },
+  {
+   "sfx": "click",
+   "at": "dash:most",
+   "g": 0.35
+  },
+  {
+   "sfx": "whoosh",
+   "at": "pipe",
+   "g": 0.25
+  },
+  {
+   "sfx": "pluck",
+   "at": "pipe:pass",
+   "g": 0.3,
+   "n": 8,
+   "step": 0.2,
+   "rise": 1.5
+  },
+  {
+   "sfx": "pluck",
+   "at": "seven",
+   "g": 0.32,
+   "n": 7,
+   "step": 0.2,
+   "rise": 1.5
+  },
+  {
+   "sfx": "whoosh",
+   "at": "seven:and",
+   "g": 0.3
+  },
+  {
+   "sfx": "click",
+   "at": "seven:read",
+   "g": 0.45
+  },
+  {
+   "sfx": "whoosh",
+   "at": "watch",
+   "g": 0.2
+  },
+  {
+   "sfx": "pluck",
+   "at": "watch:sends",
+   "g": 0.35,
+   "n": 3,
+   "step": 0.12,
+   "rise": 4
+  },
+  {
+   "sfx": "click",
+   "at": "no:killed",
+   "g": 0.45
+  },
+  {
+   "sfx": "boom",
+   "at": "no:stops",
+   "g": 0.8
+  },
+  {
+   "sfx": "stamp",
+   "at": "no:stops",
+   "g": 0.9
+  },
+  {
+   "sfx": "powerdown",
+   "at": "no:sends",
+   "g": 0.16
+  },
+  {
+   "sfx": "whoosh",
+   "at": "yes",
+   "g": 0.25
+  },
+  {
+   "sfx": "pluck",
+   "at": "yes:the:2",
+   "g": 0.38,
+   "n": 3,
+   "step": 0.2,
+   "rise": 4
+  },
+  {
+   "sfx": "pluck",
+   "at": "yes:engineer",
+   "g": 0.45,
+   "n": 3,
+   "step": 0.1,
+   "rise": 5
+  },
+  {
+   "sfx": "click",
+   "at": "person:accept",
+   "g": 0.6,
+   "dx": 0.1
+  },
+  {
+   "sfx": "stamp",
+   "at": "person:accept",
+   "g": 0.4,
+   "dx": 0.1
+  },
+  {
+   "sfx": "whoosh",
+   "at": "usp",
+   "g": 0.4
+  },
+  {
+   "sfx": "hit",
+   "at": "usp:amber",
+   "g": 0.5
+  },
+  {
+   "sfx": "boom",
+   "at": "count",
+   "g": 0.6
+  },
+  {
+   "sfx": "pluck",
+   "at": "count:sixty",
+   "g": 0.16,
+   "n": 20,
+   "step": 0.11,
+   "rise": 0.4
+  },
+  {
+   "sfx": "hit",
+   "at": "luck",
+   "g": 0.6
+  },
+  {
+   "sfx": "hit",
+   "at": "luck:283",
+   "g": 0.45
+  },
+  {
+   "sfx": "hit",
+   "at": "luck:harder",
+   "g": 0.45
+  },
+  {
+   "sfx": "riser",
+   "at": "ask",
+   "g": 0.3
+  },
+  {
+   "sfx": "boom",
+   "at": "ask:one",
+   "g": 0.5
+  },
+  {
+   "sfx": "boom",
+   "at": "close:proof",
+   "g": 0.55
+  },
+  {
+   "sfx": "pluck",
+   "at": "close:proof",
+   "g": 0.5,
+   "n": 5,
+   "step": 0.1,
+   "rise": 4
+  },
+  {
+   "sfx": "whoosh",
+   "at": "cam",
+   "g": 0.3
+  },
+  {
+   "sfx": "click",
+   "at": "cam:takes",
+   "g": 0.7
+  },
+  {
+   "sfx": "stamp",
+   "at": "cam:seals",
+   "g": 0.5
+  },
+  {
+   "sfx": "click",
+   "at": "cam:one",
+   "g": 0.5
+  },
+  {
+   "sfx": "boom",
+   "at": "cam:check",
+   "g": 0.55
+  }
+ ]
+}
