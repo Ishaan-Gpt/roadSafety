@@ -25,7 +25,7 @@ const TAKES = {
   },
   case: async ({ p, mark, wait, rec }) => {
     await p.goto(BASE + 'dashboard.html'); await p.waitForSelector('body[data-ready]'); await p.uncheck('#people'); await p.selectOption('#speed', '8'); await p.click('#play');
-    await p.waitForFunction(() => /(19|2\d) July|August/.test(document.querySelector('#day').textContent), null, { timeout: 40000 }); await p.click('#play'); await wait(800);
+    await p.waitForFunction(() => /2[3-9] July|August/.test(document.querySelector('#day').textContent), null, { timeout: 40000 }); await p.click('#play'); await wait(800);
     console.log(await p.evaluate(() => document.querySelector('#day').textContent + ' | ' + [...document.querySelectorAll('.two table tr')].map((x) => x.textContent).join(' / ')));
     await p.click('#links a[data-to=cases]'); await wait(600); await rec(); await wait(700);
     await p.evaluate(() => [...document.querySelectorAll('.board button')].find((b) => /497\.75/.test(b.textContent)).click()); mark('open'); await wait(1500); await box('open');
@@ -36,6 +36,9 @@ const TAKES = {
     await wait(400); await act('accept', 2500); await box('accepted');
     console.log(await p.evaluate(() => document.querySelector('#case').innerText.slice(0, 1500)));
   },
+  phonedash: async ({ p, mark, wait, rec }) => {
+    await p.goto(BASE + 'dashboard.html'); await p.waitForSelector('body[data-ready]'); await wait(1200); await rec(); await wait(300); await p.selectOption('#speed', '8'); await p.click('#play'); mark('play'); await wait(2500); await p.evaluate(() => scrollTo({ top: 420, behavior: 'smooth' })); await wait(2500);
+  },
   phone: async ({ p, mark, wait, rec }) => {
     await p.goto(BASE + 'clock.html?demo'); await wait(1800); await rec(); await wait(600);
     for (let n = 2; n <= 5; n++) { await p.evaluate(() => document.querySelector('#guide-go').click()); mark('s' + n); await p.waitForFunction((k) => document.body.dataset.guide == k, n, { timeout: 20000 }); await wait(1600); }
@@ -44,7 +47,7 @@ const TAKES = {
 let box;
 (async () => {
   const dir = path.join(OUT, take); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const phone = take === 'phone', b = await chromium.launch({ args: [`--force-device-scale-factor=${phone ? 2 : D}`, `--window-size=${phone ? '390,780' : W + ',' + H}`] });
+  const phone = take.startsWith('phone'), b = await chromium.launch({ args: [`--force-device-scale-factor=${phone ? 2 : D}`, `--window-size=${phone ? '390,780' : W + ',' + H}`] });
   const c = await b.newContext(phone ? { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: null });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message));
   const frames = [], marks = {}, boxes = {}; let t0 = null, n = 0;
