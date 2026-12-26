@@ -73,3 +73,13 @@ The product now rests on a different question: after a walker or rider is killed
 | Scattered at random, mean and highest | 283, 309 | 28.7, 42 |
 
 **NH-2:** more than any scattered round. **NH-9: not shown.** 40 is inside the range luck gave. The rule for the lights is unchanged; they now decide which clock comes first.
+
+## Amendment 3: the one-year clock on British roads, written before running it
+A teammate's review said, rightly, that the clock had only been counted on the roads we built it on. The British files have been used before for the lights. The question of the clock, whether someone is badly hurt again within a year and 250 m, has never been asked of them, and no scattered round has ever been run there.
+
+- **Data:** the same three files, 2021 to 2025: rural A roads, urban A roads, B roads. One "road" is one road number inside one council area.
+- **Clock:** unchanged. 250 m, 365 days, crashes that killed or badly hurt a walker, cyclist or rider.
+- **Scattering:** the British file gives no road lengths. Each such crash is moved to a random 250 m square of its own road that has had at least one police-recorded crash of any kind, and keeps its date. Leaving out squares that never had a crash makes luck stronger, so the test is harder to pass. 100 rounds.
+- **Pass, for each kind of road:** the real count is higher than in every one of the 100 rounds.
+
+Reported whatever comes out: `node bench/clocks-uk.mjs`.
