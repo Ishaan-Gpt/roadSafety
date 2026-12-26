@@ -178,11 +178,7 @@ node scripts/prepare_uk.mjs collision.csv casualty.csv && node bench/run.mjs uk 
 - Pitch deck: [deck/amber-spot-deck.pdf](deck/amber-spot-deck.pdf) · [PowerPoint](deck/amber-spot-deck.pptx)
 - Idea note: [docs/idea-note.md](docs/idea-note.md)
 
-## Team
-
-| Name | Built |
-|---|---|
-| TEAM MEMBER 1 | FILL IN BEFORE SUBMITTING |
+## How it was made
 
 AI coding tools were used to write and test this project. The idea of checking every alarm came from our earlier project Telltale, about vehicle recalls, but none of its code or data is used here.
 

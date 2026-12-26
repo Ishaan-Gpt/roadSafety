@@ -10,10 +10,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'bench
 const { nh2: ck, nh9: c9 } = read('results-clocks.json'), luck = read('results-shuffle.json')['NH-2 Barwa-Adda–Panagarh'];
 
 // ---- FILL THIS IN BEFORE SUBMITTING. One entry for each person (2 to 4 fit), then run the build again.
-const TEAM = [
-  { name: '[Name 1]', role: '[Role]', line: '[What this person built]' },
-  { name: '[Name 2]', role: '[Role]', line: '[What this person built]' },
-];
+const TEAM = []; // one line per person: { name: 'Name', role: 'Role', line: 'What this person built' }. While it is empty the slide shows where to try the tool.
 
 const THEME = { name: 'Kilometre stone', headFontFace: 'Yatra One', bodyFontFace: 'Calibri', colors: { dk1: '1E2224', lt1: 'FFFFFF', dk2: '4C5356', lt2: 'EEF0EB', accent1: 'F2B400', accent2: '9AA19F', accent3: '8E3B22', accent4: '3F5E3E', accent5: 'B07F00', accent6: '1E2224', hlink: '8E3B22', folHlink: '4C5356' } };
 const p = new Pptx(); p.layout = 'LAYOUT_WIDE'; p.title = 'Amber Spot'; p.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
@@ -164,7 +161,8 @@ const axis = { catAxisLabelColor: C.text1, catAxisLabelFontSize: 14, catAxisLabe
     list(['Test the phone at a real roadside', 'A sign-in for each person', 'The national crash records, once we have access', 'The photo agent on the server too'], { x: M, y: 4.82, w: 5.6, h: 1.7 });
     head(s, 'What we ask CoERS for', { x: 7.0, y: 1.45, w: 5.6, fontSize: 22, color: C.accent1 });
     list(['One contractor, and the engineer who checks its work', 'The police crash list for that road', 'A researcher who will try to fool the tool'], { x: 7.0, y: 1.98, w: 5.68, h: 1.3 });
-    head(s, 'The team', { x: 7.0, y: 3.6, w: 5.6, fontSize: 22, color: C.accent1 });
+    head(s, TEAM.length ? 'The team' : 'Try it now', { x: 7.0, y: 3.6, w: 5.6, fontSize: 22, color: C.accent1 });
+    if (!TEAM.length) TEAM.push({ name: 'Dashboard and agents', role: '', line: 'ishaan-gpt.github.io/roadSafety/dashboard.html' }, { name: 'Proof camera', role: '', line: 'ishaan-gpt.github.io/roadSafety/camera.html?demo' });
     const wide = TEAM.length < 3, cw = wide ? 5.68 : 2.77, ch = 0.9; // one below the other for two people, a square of four for more
     TEAM.forEach((m, i) => { const x = 7.0 + (wide ? 0 : (i % 2) * 2.91), y = 4.12 + (wide ? i : Math.floor(i / 2)) * 1.04; card(s, x, y, cw, ch, 'member ' + (i + 1), C.background1); text(s, [{ text: m.name, options: { bold: true, fontSize: wide ? 20 : 16, breakLine: !wide } }, { text: (wide ? '   ' : '') + m.role, options: { color: C.text2, breakLine: true } }, { text: m.line }], { x: x + 0.2, y, w: cw - 0.4, h: ch, fontSize: wide ? 16 : 14, valign: 'middle' }); });
     text(s, 'Before this we built Telltale, which watches car complaints for the first signs of a recall.', { x: 7.0, y: 6.2, w: 5.68, h: 0.55, fontSize: 15, color: C.background1 });
