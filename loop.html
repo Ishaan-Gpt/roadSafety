@@ -1,1 +1,812 @@
-<!doctype html><title>Amber Spot Loop</title><style>body{font-family:system-ui;background:#111;color:#fff;padding:24px}button{padding:12px;margin:6px}.card{background:#222;padding:16px;border-radius:12px;margin:10px}</style><h1>Amber Spot: Every journey detects. Every repair proves.</h1><p>A sketch of a later idea. Nothing on this page is built or connected to data. The working tool is <a style="color:#ffc43d" href="clock.html">the clock</a>.</p><div class=card id=s>1 Citizen vehicle detects bump cluster</div><button onclick="n()">Next stage</button><script>let i=0,a=['1 Citizen vehicle detects bump cluster','2 System corroborates hotspot score','3 Government validates + assigns contractor','4 Contractor repairs + proof time/place','5 Repeat passes verify smoothness','6 Verified closed / reopen if danger returns','Crash: countdown -> Bluetooth relay -> ambulance alert simulation'];function n(){i=Math.min(i+1,a.length-1);s.textContent=a[i]}</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111611">
+<title>Amber Spot — Close the loop</title>
+<style>
+:root{--bg:#111611;--panel:#1a211b;--panel2:#222b23;--line:#354036;--ink:#f2f4eb;--muted:#a6b1a5;--amber:#ffc35b;--green:#b7e9a3;--red:#ff9786;--blue:#a8cbef;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.38}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+button{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);padding:11px 15px;font-weight:650;transition:background .15s,transform .15s}
+button:hover:not(:disabled){background:#354136;transform:translateY(-1px)}
+button.primary{background:var(--amber);border-color:var(--amber);color:#231c0f}
+button.primary:hover:not(:disabled){background:#ffd58b}
+button.danger{color:var(--red)}
+button.small{padding:7px 11px;font-size:12px}
+input,select,textarea{width:100%;border:1px solid #465248;border-radius:10px;background:#121813;color:var(--ink);padding:10px 12px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--amber)}
+input[type=range]{padding:0;accent-color:var(--amber)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;color:var(--muted);font-size:12px;font-weight:650}
+label input,label select,label textarea{margin-top:6px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(36px,5.3vw,68px);line-height:1.04;letter-spacing:-3px;margin-bottom:20px;max-width:800px}
+h2{font-size:25px;letter-spacing:-.8px;margin-bottom:10px}
+h3{font-size:16px;margin-bottom:12px}
+p{color:var(--muted)}
+small{font-size:12px;color:var(--muted)}
+header{border-bottom:1px solid var(--line)}
+.topbar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:22px 34px;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.logo{width:32px;height:36px;background:var(--amber);clip-path:polygon(50% 0,100% 88%,0 88%);position:relative}
+.logo:after{content:"";position:absolute;background:var(--bg);width:5px;height:12px;left:14px;top:13px;border-radius:2px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:750;letter-spacing:.4px;white-space:nowrap;color:var(--muted)}
+.tag.amber{color:var(--amber);border-color:#665237;background:#382f20}
+.tag.green{color:var(--green);border-color:#48633d;background:#253322}
+.tag.red{color:var(--red);border-color:#724a40;background:#3b2721}
+.top-right{display:flex;align-items:center;gap:14px}
+main{max-width:1440px;margin:auto;padding:48px 34px 28px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
+.eyebrow{color:var(--amber);font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:750;margin-bottom:17px}
+.hero p{max-width:620px;margin-bottom:0;font-size:16px}
+.hero-side{text-align:right;min-width:200px;padding-bottom:4px}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--green);margin-right:7px}
+.clock{font-variant-numeric:tabular-nums;font-size:29px;letter-spacing:-1px;margin:8px 0 2px}
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:26px}
+.step{border:1px solid var(--line);background:var(--panel);padding:16px 12px;border-radius:12px;display:flex;align-items:center;gap:10px;min-width:0;color:var(--muted)}
+.step i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:50%;width:25px;height:25px;display:grid;place-items:center;flex:none}
+.step span{font-size:12px;font-weight:700}
+.step.done{color:var(--green)}
+.step.done i{background:#2e4228;border-color:#516c46}
+.step.current{color:var(--amber);background:#2c291d;border-color:#8f713b}
+.step.current i{background:var(--amber);color:#201b10;border-color:var(--amber)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.panel-head h2,.panel-head h3{margin:0}
+.panel-body{padding:24px}
+.map{height:300px;position:relative;background:#202920;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.map-label{position:absolute;left:18px;top:17px;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;background:#111611d9;border:1px solid var(--line);padding:6px 10px;border-radius:7px;color:var(--muted)}
+.map-key{position:absolute;bottom:17px;left:18px;display:flex;align-items:center;gap:8px;font-size:11px;background:#111611dd;padding:7px 10px;border-radius:7px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--amber)}
+.map-info{position:absolute;right:18px;bottom:17px;background:#111611e8;border:1px solid var(--line);border-radius:10px;padding:11px 14px;max-width:205px}
+.map-info strong{display:block;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.metric{background:var(--panel);padding:20px 24px}
+.metric b{display:block;font-size:31px;line-height:1.2;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.metric span{font-size:11px;color:var(--muted)}
+.meter{height:5px;background:#354036;border-radius:10px;margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--amber);transition:width .3s}
+.workbench{margin-top:22px}
+.tabs{display:flex;gap:5px;padding:12px 12px 0;border-bottom:1px solid var(--line);overflow:auto}
+.tab{background:transparent;border:0;border-radius:8px 8px 0 0;color:var(--muted);white-space:nowrap;padding:13px 16px;font-size:12px}
+.tab[aria-selected=true]{color:var(--amber);background:#292c20;border-bottom:2px solid var(--amber)}
+.pane[hidden]{display:none}
+.pane{padding:24px}
+.pane-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.pane-intro h3{margin:0 0 5px}
+.pane-intro p{font-size:13px;margin:0;max-width:490px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.span-two{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:13px}
+.check input{margin:0;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0}
+.notice{padding:12px 14px;border:1px solid #625234;background:#302a1f;border-radius:10px;font-size:12px;color:#dfc99f;margin:16px 0}
+.notice.success{border-color:#48633d;background:#253322;color:var(--green)}
+.side{display:grid;gap:22px;align-content:start}
+.status-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}
+.status-row span{color:var(--muted);font-size:12px}
+.status-row b{font-size:12px;text-align:right}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.signal-bars{height:64px;display:flex;gap:5px;align-items:flex-end;margin-top:16px}
+.signal-bars i{flex:1;min-width:4px;background:#667659;border-radius:3px 3px 0 0}
+.signal-bars i.hot{background:var(--amber)}
+.legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.proof-stat{padding:16px;border:1px solid var(--line);border-radius:11px;background:#151c16}
+.proof-stat strong{font-size:25px;display:block}
+.proof-stat small{display:block;font-size:11px}
+.proof-stat.after strong{color:var(--green)}
+.gates{padding:0;margin:18px 0;list-style:none}
+.gates li{display:flex;gap:9px;font-size:12px;color:var(--muted);padding:8px 0;border-bottom:1px solid #2b352d}
+.gates li:last-child{border:0}
+.gates .pass{color:var(--green)}
+.gates .fail{color:var(--muted)}
+.gates i{font-style:normal;font-weight:800;width:15px;flex:none}
+.feed{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+.feed li{position:relative;padding:0 0 20px 23px;border-left:1px solid var(--line);margin-left:4px}
+.feed li:before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;background:var(--amber);border-radius:50%}
+.feed li:last-child{padding-bottom:0;border-left-color:transparent}
+.feed p{font-size:12px;color:var(--ink);margin:0 0 4px}
+.feed time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{font-size:12px;color:var(--muted);padding:12px 0}
+.relay-route{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.relay-node{border:1px solid var(--line);border-radius:10px;text-align:center;padding:14px 6px;font-size:11px;color:var(--muted)}
+.relay-node strong{display:block;font-size:23px;margin-bottom:6px}
+.relay-node.active{background:#2d3020;border-color:#8c713e;color:var(--amber)}
+.relay-node.complete{background:#253322;border-color:#48633d;color:var(--green)}
+.countdown{font-size:48px;font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-2px;color:var(--amber)}
+.crash-state{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:16px 0}
+#photoPreview{display:none;max-width:100%;max-height:180px;border-radius:10px;margin-top:12px}
+details{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:17px 20px;background:#161d17}
+summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:700}
+.details-content{font-size:12px;color:var(--muted);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.details-content p{margin:0 0 10px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--amber);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--muted);padding:26px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:13px 20px;background:var(--amber);color:#211b10;border-radius:12px;font-size:13px;font-weight:650;box-shadow:0 12px 40px #0006;z-index:10}
+.toast[hidden]{display:none}
+@media(max-width:1050px){.journey{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:minmax(0,1fr) 320px}.metric{padding:16px}.tab{padding:12px 10px}.hero-side{display:none}}
+@media(max-width:800px){main{padding:30px 18px 22px}.topbar{padding:18px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .activity-panel{grid-column:1/-1}h1{letter-spacing:-1.8px}.hero{margin-bottom:26px}.top-right .tag{display:none}}
+@media(max-width:520px){.side{grid-template-columns:1fr}.side .activity-panel{grid-column:auto}.step{padding:11px 8px;gap:7px}.step span{font-size:10px}.step i{width:21px;height:21px}.panel-head,.panel-body,.pane{padding:19px}.form-grid{grid-template-columns:1fr}.span-two{grid-column:auto}.metric{padding:15px 11px}.metric b{font-size:26px}.metric span{font-size:10px}.map-info{max-width:160px;right:10px;bottom:12px;padding:9px}.map-info small{font-size:10px}.map-key{left:10px;bottom:12px;font-size:9px}.details-content{grid-template-columns:1fr;gap:10px}footer{flex-direction:column;gap:7px}.brand{font-size:18px}.top-right{gap:5px}.pane-intro{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Amber Spot</div>
+    <div class="top-right">
+      <span class="tag">ROAD SAFETY / CONCEPT LAB</span>
+      <button id="reset" class="small">Reset simulation</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Detect. Warn. Rescue. Verify.</div>
+      <h1>A safer road starts<br>with a closed loop.</h1>
+      <p>Many journeys. One shared signal. Follow a road hazard from the first citizen pass to an independently verified repair.</p>
+    </div>
+    <div class="hero-side">
+      <small><span class="live-dot"></span>INTERACTIVE SIMULATION</small>
+      <div class="clock" id="clock">00:00:00</div>
+      <small>Local clock · synthetic road events</small>
+    </div>
+  </section>
+
+  <nav class="journey" aria-label="Repair progress">
+    <div class="step current" data-step="0"><i>01</i><span>Detected</span></div>
+    <div class="step" data-step="1"><i>02</i><span>Corroborated</span></div>
+    <div class="step" data-step="2"><i>03</i><span>Assigned</span></div>
+    <div class="step" data-step="3"><i>04</i><span>Proof submitted</span></div>
+    <div class="step" data-step="4"><i>05</i><span>Independent check</span></div>
+    <div class="step" data-step="5"><i>06</i><span>Closed / reopen</span></div>
+  </nav>
+
+  <div class="layout">
+    <div>
+      <section class="panel" aria-labelledby="hotspotTitle">
+        <div class="panel-head">
+          <div><small>ACTIVE CLUSTER · AS-014</small><h2 id="hotspotTitle">Lake Road, eastbound</h2></div>
+          <span class="tag amber" id="statusBadge">DETECTED</span>
+        </div>
+        <div class="map" role="img" aria-label="Illustrative map of a synthetic hazard on Lake Road. This is not a live map.">
+          <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#344034" stroke-width=".6"/></pattern>
+            </defs>
+            <rect width="800" height="300" fill="url(#grid)"/>
+            <path d="M590-20Q510 50 600 110T590 320H900V-20Z" fill="#293c38"/>
+            <path d="M620-20Q540 50 630 110T620 320" fill="none" stroke="#3c554c" stroke-width="2"/>
+            <g fill="#2c372b" stroke="#3a4737">
+              <rect x="55" y="44" width="104" height="58" rx="9"/><rect x="208" y="20" width="101" height="76" rx="9"/>
+              <rect x="346" y="24" width="115" height="69" rx="9"/><rect x="80" y="215" width="119" height="66" rx="9"/>
+              <rect x="238" y="229" width="88" height="67" rx="9"/><rect x="381" y="225" width="120" height="60" rx="9"/>
+            </g>
+            <path d="M-30 193L170 159L360 164L570 132L820 160" fill="none" stroke="#101811" stroke-width="45"/>
+            <path d="M-30 193L170 159L360 164L570 132L820 160" fill="none" stroke="#53604c" stroke-width="31"/>
+            <path d="M-30 193L170 159L360 164L570 132L820 160" fill="none" stroke="#b2b594" stroke-width="1.5" stroke-dasharray="11 12"/>
+            <path d="M180-20L177 151L211 320M490-20L468 147L535 320" fill="none" stroke="#111912" stroke-width="26"/>
+            <path d="M180-20L177 151L211 320M490-20L468 147L535 320" fill="none" stroke="#45513f" stroke-width="18"/>
+            <text x="244" y="136" fill="#c7cbb8" font-size="11" font-family="system-ui" letter-spacing="2">LAKE ROAD</text>
+            <text x="665" y="71" fill="#829d91" font-size="11" font-family="system-ui" letter-spacing="2">LAKE</text>
+            <circle cx="391" cy="159" r="49" fill="#ffc35b" opacity=".07"/>
+            <circle cx="391" cy="159" r="32" fill="#ffc35b" opacity=".10"/>
+            <circle cx="391" cy="159" r="19" fill="#ffc35b" opacity=".16"/>
+            <circle id="mapPin" cx="391" cy="159" r="9" fill="#ffc35b" stroke="#ffe2a5" stroke-width="3"/>
+            <g id="mapPasses"></g>
+            <path d="M272 170l-12-6v12z" fill="#b7e9a3"/>
+            <path d="M540 123l-12-6v12z" fill="#a8cbef"/>
+          </svg>
+          <div class="map-label">Illustrative map / 100 m cluster</div>
+          <div class="map-key"><span class="dot"></span>Shared hazard signal <span style="color:var(--green)">●</span> Citizen pass</div>
+          <div class="map-info"><strong id="mapHazard">Surface pothole</strong><small>12.97160, 77.59460<br><span id="mapUsers">1 independent citizen</span></small></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="confidence">0<span>%</span></b><span>Cluster confidence</span><div class="meter"><i id="confidenceBar" style="width:0"></i></div></div>
+          <div class="metric"><b id="priority">0<span>/100</span></b><span>Repair priority</span><div class="meter"><i id="priorityBar" style="width:0"></i></div></div>
+          <div class="metric"><b id="passCount">1</b><span id="passCaption">Pass · 1 unique citizen</span><div class="meter"><i id="passBar" style="width:10%"></i></div></div>
+        </div>
+      </section>
+
+      <section class="panel workbench" aria-label="Simulation controls">
+        <div class="tabs" role="tablist" aria-label="Choose an actor">
+          <button class="tab" id="tab-citizen" role="tab" aria-selected="true" aria-controls="citizen" data-tab="citizen">01 Citizen</button>
+          <button class="tab" id="tab-government" role="tab" aria-selected="false" aria-controls="government" data-tab="government" tabindex="-1">02 Government</button>
+          <button class="tab" id="tab-contractor" role="tab" aria-selected="false" aria-controls="contractor" data-tab="contractor" tabindex="-1">03 Contractor</button>
+          <button class="tab" id="tab-verify" role="tab" aria-selected="false" aria-controls="verify" data-tab="verify" tabindex="-1">04 Verify</button>
+          <button class="tab" id="tab-relay" role="tab" aria-selected="false" aria-controls="relay" data-tab="relay" tabindex="-1">05 Crash relay</button>
+        </div>
+
+        <section id="citizen" class="pane" role="tabpanel" aria-labelledby="tab-citizen">
+          <div class="pane-intro"><div><h3>One bump is a signal. Many are evidence.</h3><p>Simulate local accelerometer, gyroscope and GPS processing. A repeated pass by the same citizen does not count as another independent witness.</p></div><span class="tag green">OPT-IN</span></div>
+          <label class="check"><input id="tripMode" type="checkbox" checked>Trip mode enabled · minimal event data only</label>
+          <div class="form-grid">
+            <label>Citizen identity<select id="citizenId"><option value="c2">Citizen 02</option><option value="c3">Citizen 03</option><option value="c4">Citizen 04</option><option value="c5">Citizen 05</option><option value="c1">Citizen 01</option></select></label>
+            <label>Vehicle<select id="vehicle"><option>Bicycle</option><option>Motorcycle</option><option>Auto-rickshaw</option><option selected>Car</option><option>Bus</option><option>Truck</option><option>Other vehicle</option></select></label>
+            <label>Report mode<select id="reportMode"><option value="auto">Automatic sensor event</option><option value="manual">Manual report · stopped / passenger</option></select></label>
+            <label>Signal quality<select id="quality"><option value="0.95">Mounted phone · stable signal</option><option value="0.55">Loose phone · uncertain signal</option><option value="0.25">Possible braking / phone drop</option></select></label>
+            <label class="span-two">Observed roughness: <output id="roughnessValue">82</output> / 100<input id="roughness" type="range" min="0" max="100" value="82"></label>
+          </div>
+          <div class="actions"><button class="primary" id="addPass">Simulate citizen pass</button><button id="corroborate">Add 3 independent passes</button></div>
+          <div class="rule"></div>
+          <label class="check"><input id="audioEnabled" type="checkbox">Enable spoken warning for this simulation</label>
+          <div class="actions"><button id="approach">Simulate approaching driver</button></div>
+          <div class="notice" id="warningText" role="status">Warning waits for a corroborated hazard. Driving mode is audio only; these controls are for a stationary demo.</div>
+        </section>
+
+        <section id="government" class="pane" role="tabpanel" aria-labelledby="tab-government" hidden>
+          <div class="pane-intro"><div><h3>Validate, prioritise, assign.</h3><p>Government reviews the shared cluster and gives a named contractor a specific repair order.</p></div><span class="tag">GOVERNMENT</span></div>
+          <div class="form-grid">
+            <label>Hazard / required repair<select id="hazard"><option value="surface">Surface pothole · fill and resurface</option><option value="night">Night hazard · restore lighting and markings</option></select></label>
+            <label>Observed harm<select id="harm"><option value="0.45">Repeated jolts / loss of comfort</option><option value="0.75" selected>Near miss / loss of control</option><option value="1">Suspected collision risk</option></select></label>
+            <label>Exposure<select id="exposure"><option value="0.35">Low traffic</option><option value="0.65" selected>Moderate traffic</option><option value="1">Heavy traffic</option></select></label>
+            <label>Assigned contractor<select id="contractorId"><option value="north">North Works · crew N-07</option><option value="civic">Civic Repairs · crew C-12</option></select></label>
+            <label class="span-two">Government officer<input id="officer" value="A. Rao · roads officer" maxlength="80"></label>
+          </div>
+          <label class="check"><input id="validated" type="checkbox">I validated the location, signal quality and reported harm.</label>
+          <div id="assignNotice" class="notice">Corroboration needs at least 3 independent citizens and 65% confidence.</div>
+          <div class="actions"><button class="primary" id="assign">Assign repair</button></div>
+        </section>
+
+        <section id="contractor" class="pane" role="tabpanel" aria-labelledby="tab-contractor" hidden>
+          <div class="pane-intro"><div><h3>Show who did what, when and where.</h3><p>A contractor submits evidence. An independent engineer decides whether the repair can close.</p></div><span class="tag">CONTRACTOR</span></div>
+          <div id="workOrder" class="notice">No work order yet. Corroborate the cluster and assign a contractor first.</div>
+          <form id="proofForm">
+            <div class="form-grid">
+              <label>Who · submitting contractor<select id="proofWho"><option value="north">North Works · crew N-07</option><option value="civic">Civic Repairs · crew C-12</option></select></label>
+              <label>When · repair completed<input id="proofTime" type="datetime-local" step="1" required></label>
+              <label>Where · latitude<input id="proofLat" type="number" step="0.000001" min="-90" max="90" value="12.971600" required></label>
+              <label>Where · longitude<input id="proofLng" type="number" step="0.000001" min="-180" max="180" value="77.594600" required></label>
+              <label>What · repair performed<select id="proofType"><option value="surface">Fill pothole and resurface</option><option value="night">Restore lighting, markings and surface</option></select></label>
+              <label>Evidence lighting<select id="proofLight"><option value="day">Daylight proof</option><option value="night">Night-time proof</option></select></label>
+              <label class="span-two">Work details / harm addressed<textarea id="proofDetails" maxlength="600" required placeholder="Describe the defect, repair and how the reported risk was addressed."></textarea></label>
+              <label class="span-two">Repair photo · stays in this browser<input id="proofPhoto" type="file" accept="image/*"><img id="photoPreview" alt="Contractor repair evidence preview"></label>
+            </div>
+            <label class="check"><input id="demoPhoto" type="checkbox" checked>Use a labelled synthetic photo placeholder for this demo</label>
+            <div class="actions"><button type="button" id="fillProof">Fill matching demo proof</button><button class="primary" id="submitProof" type="submit">Submit proof</button></div>
+          </form>
+          <p class="note">Photo authenticity, capture location and sensor readings are not validated by this prototype.</p>
+        </section>
+
+        <section id="verify" class="pane" role="tabpanel" aria-labelledby="tab-verify" hidden>
+          <div class="pane-intro"><div><h3>The road gets the final say.</h3><p>Compare repeat citizen passes with the pre-repair baseline. Contractor evidence and an independent engineer must agree.</p></div><span class="tag green">INDEPENDENT</span></div>
+          <div class="proof-grid">
+            <div class="proof-stat"><small>BEFORE · ROUGHNESS</small><strong id="beforeScore">—</strong><small id="beforeSamples">Awaiting baseline</small></div>
+            <div class="proof-stat after"><small>AFTER · ROUGHNESS</small><strong id="afterScore">—</strong><small id="afterSamples">No repeat passes</small></div>
+          </div>
+          <div class="form-grid">
+            <label>Independent repeat-pass result<select id="afterCondition"><option value="smooth">Smooth · repair improved the road</option><option value="rough">Still rough · repair unsuccessful</option></select></label>
+            <label>Observation lighting<select id="afterLight"><option value="day">Daylight passes</option><option value="night">Night-time passes</option></select></label>
+          </div>
+          <button id="repeatPasses">Simulate 3 independent repeat passes</button>
+          <ul class="gates" id="verificationGates"></ul>
+          <div class="form-grid">
+            <label>Independent engineer<select id="engineer"><option value="eng-mira">Mira Sen · municipal engineer</option><option value="eng-omar">Omar Das · independent inspector</option></select></label>
+            <label>Decision note<input id="decisionNote" maxlength="240" placeholder="Record why the work should close or reopen."></label>
+          </div>
+          <label class="check"><input id="engineerSignoff" type="checkbox">I independently reviewed the repair, harm addressed and evidence.</label>
+          <div class="actions"><button class="primary" id="close">Verify &amp; close</button><button class="danger" id="reopen">Reject &amp; reopen</button></div>
+          <p class="note">Closure requires ≥50% roughness improvement, after roughness ≤30, three independent repeat-pass citizens and matching proof. Night hazards require night evidence and night passes.</p>
+        </section>
+
+        <section id="relay" class="pane" role="tabpanel" aria-labelledby="tab-relay" hidden>
+          <div class="pane-intro"><div><h3>When a phone cannot connect, another can help.</h3><p>A suspected crash starts a cancellation window. If it expires offline, model a one-hop Bluetooth handoff to a nearby participating phone.</p></div><span class="tag red">MOCK RESCUE</span></div>
+          <div class="notice">No live sensors, Bluetooth transmission, encryption service or emergency dispatch. The encrypted envelope, upload and acknowledgement below are simulated.</div>
+          <div class="form-grid">
+            <label>Victim phone internet<select id="victimInternet"><option value="offline">Offline</option><option value="online">Online</option></select></label>
+            <label>Nearby phone<select id="relayAvailable"><option value="available">Opted in · nearby · has internet</option><option value="offline">Opted in · nearby · no internet</option><option value="absent">No opted-in phone nearby</option></select></label>
+          </div>
+          <div class="crash-state"><div><small>SUSPECTED CRASH STATUS</small><h3 id="crashStatus" style="margin:7px 0 0">Standing by</h3></div><div class="countdown" id="countdown">—</div></div>
+          <div class="relay-route">
+            <div class="relay-node" id="nodeVictim"><strong>01</strong>Victim phone</div>
+            <div class="relay-node" id="nodeRelay"><strong>02</strong>Nearby relay</div>
+            <div class="relay-node" id="nodeDesk"><strong>03</strong>Mock dashboard</div>
+          </div>
+          <div class="actions"><button class="primary" id="simulateCrash">Simulate suspected crash</button><button id="cancelCrash" disabled>I'm okay · cancel</button><button id="retryRelay" disabled>Retry connection</button></div>
+          <div id="emergencyReceipt" class="notice" role="status">Mock emergency dashboard has no pending alert.</div>
+          <p class="note">Example trigger: abrupt acceleration + rotation + speed drop + inactivity. Phone drops and hard braking can mimic a crash. One-hop relay needs an opted-in nearby phone; mesh is a later concept.</p>
+        </section>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head"><h3>One accountable loop</h3><span class="tag" id="cycleTag">CYCLE 01</span></div>
+        <div class="panel-body">
+          <small>CURRENT RESPONSIBILITY</small>
+          <h2 id="owner" style="margin-top:7px">Citizen network</h2>
+          <p id="nextAction" style="font-size:13px">Collect independent passes to distinguish a road hazard from a single phone movement.</p>
+          <div class="status-row"><span>Cluster radius</span><b>100 metres</b></div>
+          <div class="status-row"><span>Source coverage</span><b id="vehicleCoverage">Motorcycle</b></div>
+          <div class="status-row"><span>Work order</span><b id="orderLabel">Not assigned</b></div>
+          <div class="status-row"><span>Verification</span><b id="verificationLabel">Pending repair</b></div>
+          <div class="rule"></div>
+          <small>ILLUSTRATIVE SENSOR WINDOW</small>
+          <div class="signal-bars" aria-hidden="true"><i style="height:13%"></i><i style="height:24%"></i><i style="height:18%"></i><i style="height:33%"></i><i style="height:19%"></i><i style="height:42%"></i><i class="hot" style="height:85%"></i><i class="hot" style="height:100%"></i><i class="hot" style="height:68%"></i><i style="height:32%"></i><i style="height:23%"></i><i style="height:15%"></i><i style="height:27%"></i><i style="height:16%"></i><i style="height:22%"></i></div>
+          <div class="legend"><span>Approach</span><span>Impact cluster</span><span>Recovery</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h3>Built around trust</h3><span style="color:var(--green)" aria-hidden="true">↗</span></div>
+        <div class="panel-body">
+          <h3 style="color:var(--green)">Evidence over promises.</h3>
+          <p style="font-size:13px;margin-bottom:15px">A submitted photo is the start of verification. Independent repeat passes confirm that the road actually improved.</p>
+          <div class="status-row"><span>Contractor self-approval</span><b>Not allowed</b></div>
+          <div class="status-row"><span>Full route retention</span><b>None</b></div>
+          <div class="status-row"><span>Real data collection</span><b>None in this demo</b></div>
+          <div class="status-row"><span>Emergency dispatch</span><b>Mock only</b></div>
+        </div>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="panel-head"><h3>Event trail</h3><span class="tag" id="eventCount">1 EVENT</span></div>
+        <div class="panel-body"><ol class="feed" id="feed" aria-label="Simulation event history"></ol></div>
+      </section>
+    </aside>
+  </div>
+
+  <details>
+    <summary>Simulation scoring, evidence rules &amp; limitations</summary>
+    <div class="details-content">
+      <div>
+        <p><strong>Illustrative inline scoring.</strong> These formulas run only on synthetic events in this page. They do not claim integration with <code>engine/hotspot.js</code> or a deployed detector.</p>
+        <p>Use the latest event for each unique citizen. Let <code>U</code> be unique citizens, <code>Q</code> mean signal quality and <code>R</code> mean roughness / 100.</p>
+        <p><code>confidence = round(100 × [0.60 × min(U/4,1) + 0.25 × Q + 0.15 × R])</code></p>
+        <p><code>priority = round(100 × [0.45 × R + 0.25 × harm + 0.20 × exposure + 0.10 × night])</code></p>
+        <p>Corroboration requires <code>U ≥ 3</code> and <code>confidence ≥ 65</code>. Manual reports have a quality cap of 0.65. These are demo thresholds, not calibrated safety metrics.</p>
+      </div>
+      <div>
+        <p><strong>Planned capability, simulated here.</strong> No motion sensors, GPS, government systems or rescue services are connected. All vehicle classes can contribute in this model; actual detection would need vehicle and phone-placement calibration.</p>
+        <p><strong>Evidence gates.</strong> Proof must identify the assigned contractor, repair, completion time and location within 100 m. Completion must follow assignment. Repair type must address the recorded hazard. Night hazards cannot close on daylight evidence.</p>
+        <p><strong>Privacy and limits.</strong> Proposed trip mode is opt-in, processes locally and uploads minimal events without retaining full routes. This page keeps demo state in memory, makes no network requests and clears on reload. Identity, photograph authenticity and physical conditions are not authenticated.</p>
+        <p>Phone placement, drops and braking can cause false positives. BLE requires participating nearby devices. The relay illustrates an intended encrypted handoff and acknowledgement; it performs neither real transport nor cryptography.</p>
+      </div>
+    </div>
+  </details>
+  <footer><span>AMBER SPOT · Roads report. People remain accountable.</span><span>Concept simulation · no live detection or dispatch</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const LOCATION = {lat:12.9716,lng:77.5946};
+  const CONTRACTORS = {north:"North Works · crew N-07",civic:"Civic Repairs · crew C-12"};
+  const HAZARDS = {surface:"Surface pothole",night:"Night lighting / visibility hazard"};
+  const state = {
+    stage:"detected", cycle:1, passes:[], after:[], baseline:[],
+    assignment:null, proof:null, events:[], hazard:"surface", harm:.75, exposure:.65,
+    photo:null, photoUrl:null, crash:{phase:"idle",id:null,deadline:0,path:null}
+  };
+  let crashInterval=null, relayTimeout=null, toastTimeout=null, relayVersion=0;
+  const mean = values => values.length ? values.reduce((a,b)=>a+b,0)/values.length : 0;
+  const unique = passes => [...new Map(passes.map(pass=>[pass.citizen,pass])).values()];
+  const stamp = () => new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const localDateTime = ms => {
+    const d=new Date(ms);
+    const z=n=>String(n).padStart(2,"0");
+    return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
+  };
+  function notify(message){
+    $("toast").textContent=message;
+    $("toast").hidden=false;
+    clearTimeout(toastTimeout);
+    toastTimeout=setTimeout(()=>$("toast").hidden=true,5000);
+  }
+  function log(message){
+    state.events.unshift({message,time:stamp()});
+    state.events=state.events.slice(0,100);
+    renderFeed();
+  }
+  function renderFeed(){
+    $("feed").replaceChildren();
+    state.events.forEach(event=>{
+      const li=document.createElement("li"), p=document.createElement("p"), time=document.createElement("time");
+      p.textContent=event.message;time.textContent=event.time;
+      li.append(p,time);$("feed").append(li);
+    });
+    $("eventCount").textContent=`${state.events.length} EVENT${state.events.length===1?"":"S"}`;
+  }
+  function scores(){
+    const users=unique(state.passes), U=users.length;
+    const Q=mean(users.map(p=>p.quality)), R=mean(users.map(p=>p.roughness))/100;
+    return {
+      users:U,roughness:R*100,
+      confidence:Math.round(100*(.60*Math.min(U/4,1)+.25*Q+.15*R)),
+      priority:Math.round(100*(.45*R+.25*state.harm+.20*state.exposure+.10*(state.hazard==="night"?1:0)))
+    };
+  }
+  function distance(lat,lng){
+    const rad=x=>x*Math.PI/180;
+    const a=Math.sin(rad(lat-LOCATION.lat)/2)**2+
+      Math.cos(rad(LOCATION.lat))*Math.cos(rad(lat))*Math.sin(rad(lng-LOCATION.lng)/2)**2;
+    return 6371000*2*Math.atan2(Math.sqrt(Math.min(1,a)),Math.sqrt(Math.max(0,1-a)));
+  }
+  function proofChecks(){
+    const p=state.proof,a=state.assignment;
+    return {
+      who:!!(p&&a&&p.who===a.contractor),
+      time:!!(p&&a&&p.time>=a.time&&p.time<=p.submittedAt),
+      place:!!(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180&&distance(p.lat,p.lng)<=100),
+      repair:!!(p&&a&&p.type===a.hazard&&p.details.trim().length>=12),
+      photo:!!(p&&p.photo),
+      light:!!(p&&(state.hazard!=="night"||p.light==="night"))
+    };
+  }
+  function verification(){
+    const before=mean(unique(state.baseline).map(p=>p.roughness));
+    const afterUsers=unique(state.after);
+    const after=mean(afterUsers.map(p=>p.roughness));
+    const improvement=before>0&&afterUsers.length?(before-after)/before:0;
+    const checks=proofChecks();
+    return {
+      before,after,afterUsers,improvement,checks,
+      enough:afterUsers.length>=3,
+      smooth:afterUsers.length>=3&&improvement>=.5&&after<=30,
+      night:state.hazard!=="night"||(afterUsers.length>=3&&afterUsers.every(p=>p.light==="night")),
+      proofGood:Object.values(checks).every(Boolean)
+    };
+  }
+  function activateTab(name,focus=false){
+    document.querySelectorAll(".tab").forEach(tab=>{
+      const selected=tab.dataset.tab===name;
+      tab.setAttribute("aria-selected",String(selected));
+      tab.tabIndex=selected?0:-1;
+      if(selected&&focus)tab.focus();
+    });
+    document.querySelectorAll(".pane").forEach(pane=>pane.hidden=pane.id!==name);
+  }
+  document.querySelectorAll(".tab").forEach((tab,index,tabs)=>{
+    tab.addEventListener("click",()=>activateTab(tab.dataset.tab));
+    tab.addEventListener("keydown",event=>{
+      let next=index;
+      if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+      else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;
+      else if(event.key==="Home")next=0;
+      else if(event.key==="End")next=tabs.length-1;
+      else return;
+      event.preventDefault();activateTab(tabs[next].dataset.tab,true);
+    });
+  });
+  function gate(passed,text){
+    const li=document.createElement("li"),icon=document.createElement("i"),span=document.createElement("span");
+    li.className=passed?"pass":"fail";
+    icon.textContent=passed?"✓":"○";span.textContent=text;
+    li.append(icon,span);return li;
+  }
+  function render(){
+    const s=scores(),v=verification();
+    const corroborated=s.users>=3&&s.confidence>=65;
+    const stageIndex={detected:0,corroborated:1,assigned:2,proof:3,verification:4,closed:5,reopened:5}[state.stage];
+    document.querySelectorAll(".step").forEach(el=>{
+      const n=Number(el.dataset.step);
+      el.className="step"+(n<stageIndex?" done":"")+(n===stageIndex?" current":"");
+    });
+    $("statusBadge").textContent=state.stage==="proof"?"PROOF SUBMITTED":state.stage.toUpperCase();
+    $("statusBadge").className="tag "+(state.stage==="closed"?"green":state.stage==="reopened"?"red":"amber");
+    $("confidence").textContent=s.confidence+"%";
+    $("priority").textContent=s.priority;
+    $("passCount").textContent=state.passes.length;
+    $("confidenceBar").style.width=s.confidence+"%";
+    $("priorityBar").style.width=s.priority+"%";
+    $("passBar").style.width=Math.min(100,s.users*25)+"%";
+    $("passCaption").textContent=`Passes · ${s.users} unique citizen${s.users===1?"":"s"}`;
+    $("mapUsers").textContent=`${s.users} independent citizen${s.users===1?"":"s"}`;
+    $("mapHazard").textContent=HAZARDS[state.hazard];
+    $("mapPin").setAttribute("fill",state.stage==="closed"?"#b7e9a3":"#ffc35b");
+    $("mapPasses").replaceChildren();
+    unique(state.passes).slice(0,8).forEach((pass,i)=>{
+      const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      circle.setAttribute("cx",String(348+i*17));circle.setAttribute("cy",String(180+(i%2)*9));
+      circle.setAttribute("r","3");circle.setAttribute("fill","#b7e9a3");$("mapPasses").append(circle);
+    });
+    const owners={
+      detected:["Citizen network","Collect independent passes to distinguish a road hazard from a single phone movement."],
+      corroborated:["Government roads team","Review the cluster, validate the risk and assign a named repair crew."],
+      assigned:["Assigned contractor","Complete the repair and submit time, place, photo and work details."],
+      proof:["Independent verification","Check the contractor evidence and collect repeat citizen passes."],
+      verification:["Independent engineer","Review all evidence gates. Close only when smoothness and proof agree."],
+      closed:["Citizen network","Repair verified. Continue observing; a new corroborated defect can reopen this loop."],
+      reopened:["Government roads team","Review the failed repair and issue a new assignment. The loop continues."]
+    };
+    $("owner").textContent=owners[state.stage][0];$("nextAction").textContent=owners[state.stage][1];
+    $("cycleTag").textContent="CYCLE "+String(state.cycle).padStart(2,"0");
+    $("vehicleCoverage").textContent=[...new Set(state.passes.map(p=>p.vehicle))].join(", ");
+    $("orderLabel").textContent=state.assignment?state.assignment.id:"Not assigned";
+    $("verificationLabel").textContent=state.stage==="closed"?"Independently verified":state.stage==="reopened"?"Failed · repair again":state.proof?"Evidence under review":"Pending repair";
+    const locked=!["detected","corroborated","reopened"].includes(state.stage);
+    ["hazard","harm","exposure","contractorId","officer","validated"].forEach(id=>$(id).disabled=locked);
+    $("assign").disabled=locked||!corroborated||!$("validated").checked||!$("officer").value.trim();
+    $("assignNotice").textContent=state.stage==="reopened"?"Reopened: validate the issue and assign the next repair cycle.":corroborated?"Corroborated cluster ready for government validation.":"Corroboration needs at least 3 independent citizens and 65% confidence.";
+    $("assignNotice").className="notice"+(corroborated?" success":"");
+    const canProof=["assigned","proof","verification"].includes(state.stage);
+    $("submitProof").disabled=!canProof;
+    $("fillProof").disabled=!canProof;
+    $("workOrder").textContent=state.assignment?`${state.assignment.id} · ${CONTRACTORS[state.assignment.contractor]} · ${HAZARDS[state.assignment.hazard]} · assigned by ${state.assignment.officer}`:"No work order yet. Corroborate the cluster and assign a contractor first.";
+    $("beforeScore").textContent=state.baseline.length?v.before.toFixed(1):"—";
+    $("beforeSamples").textContent=state.baseline.length?`${unique(state.baseline).length} citizens · frozen at assignment`:"Awaiting baseline";
+    $("afterScore").textContent=v.afterUsers.length?v.after.toFixed(1):"—";
+    $("afterSamples").textContent=v.afterUsers.length?`${v.afterUsers.length} citizens · ${Math.round(v.improvement*100)}% improvement`:"No repeat passes";
+    $("verificationGates").replaceChildren(
+      gate(v.checks.who,"Proof submitted by the assigned contractor"),
+      gate(v.checks.time,"Repair time follows assignment and is not in the future"),
+      gate(v.checks.place,"Proof location is within 100 m of the hazard"),
+      gate(v.checks.repair&&v.checks.photo,"Matching repair details and photo evidence"),
+      gate(v.checks.light,"Proof lighting matches the hazard"),
+      gate(v.enough,"At least 3 independent repeat-pass citizens"),
+      gate(v.smooth,"Roughness improved ≥50% and is now ≤30"),
+      gate(v.night,"Night hazards have repeat passes at night"),
+      gate($("engineerSignoff").checked,"Independent engineer has reviewed the evidence")
+    );
+    $("repeatPasses").disabled=!state.proof||!["proof","verification"].includes(state.stage);
+    $("close").disabled=!["proof","verification"].includes(state.stage)||!v.proofGood||!v.smooth||!v.night||!$("engineerSignoff").checked;
+    $("reopen").disabled=!["proof","verification","closed"].includes(state.stage);
+    $("addPass").disabled=!$("tripMode").checked;
+    $("corroborate").disabled=!$("tripMode").checked;
+    $("simulateCrash").disabled=!$("tripMode").checked||["countdown","sending"].includes(state.crash.phase);
+    $("cancelCrash").disabled=state.crash.phase!=="countdown";
+    $("retryRelay").disabled=state.crash.phase!=="waiting";
+    $("victimInternet").disabled=state.crash.phase==="sending";
+    $("relayAvailable").disabled=state.crash.phase==="sending";
+    $("approach").disabled=!corroborated||state.stage==="closed";
+  }
+  function checkCorroboration(){
+    if(!["detected","corroborated"].includes(state.stage))return;
+    const s=scores(),ready=s.users>=3&&s.confidence>=65;
+    if(ready&&state.stage==="detected"){
+      state.stage="corroborated";log("Cluster corroborated: independent citizen threshold met. Government review unlocked.");
+    }else if(!ready&&state.stage==="corroborated"){
+      state.stage="detected";log("Updated evidence lowered confidence. More corroboration is required.");
+    }
+  }
+  function addPass(citizen,vehicle,roughness,quality,mode="auto"){
+    state.passes.push({citizen,vehicle,roughness,quality,mode,time:Date.now()});
+  }
+  function recordPasses(batch){
+    if(!$("tripMode").checked)return notify("Enable opt-in trip mode to simulate contributions.");
+    if(state.stage==="closed"){
+      state.stage="detected";state.passes=[];state.after=[];state.baseline=[];
+      state.assignment=null;state.proof=null;state.cycle++;
+      $("validated").checked=false;$("engineerSignoff").checked=false;
+      log("A new observation started post-closure monitoring. Fresh corroboration is required.");
+    }
+    batch.forEach(p=>addPass(...p));
+    checkCorroboration();render();
+  }
+  $("roughness").addEventListener("input",()=>$("roughnessValue").textContent=$("roughness").value);
+  $("tripMode").addEventListener("change",render);
+  $("addPass").addEventListener("click",()=>{
+    const mode=$("reportMode").value;
+    const quality=Math.min(Number($("quality").value),mode==="manual"?.65:1);
+    const citizen=$("citizenId").value;
+    recordPasses([[citizen,$("vehicle").value,Number($("roughness").value),quality,mode]]);
+    log(`${citizen.toUpperCase()} · ${$("vehicle").value} · ${mode==="manual"?"manual report":"sensor pass"} · roughness ${$("roughness").value}.`);
+    render();
+  });
+  $("corroborate").addEventListener("click",()=>{
+    recordPasses([["c2","Car",82,.95],["c3","Bus",78,.95],["c4","Auto-rickshaw",80,.95]]);
+    log("Three independent demo citizens contributed matching events: car, bus and auto-rickshaw.");
+    render();notify("Independent passes added. Review the cluster in Government.");
+  });
+  $("approach").addEventListener("click",()=>{
+    const message=state.hazard==="night"?"Caution. Poor visibility hazard ahead in one hundred metres. Slow down when safe.":"Caution. Corroborated pothole ahead in one hundred metres. Slow down when safe.";
+    $("warningText").textContent=message+" · Simulated audio-only driving alert.";
+    log("Approaching-driver warning triggered for the corroborated hazard.");
+    if($("audioEnabled").checked){
+      if("speechSynthesis" in window&&"SpeechSynthesisUtterance" in window){
+        window.speechSynthesis.cancel();
+        const utterance=new SpeechSynthesisUtterance(message);
+        utterance.rate=.92;
+        utterance.onerror=()=>notify("Speech playback was unavailable. The simulated warning is shown.");
+        window.speechSynthesis.speak(utterance);
+      }else notify("Speech is unavailable in this browser. The simulated warning is shown.");
+    }else notify("Warning simulated. Enable spoken warning to hear it.");
+  });
+  ["hazard","harm","exposure"].forEach(id=>$(id).addEventListener("change",()=>{
+    state.hazard=$("hazard").value;state.harm=Number($("harm").value);state.exposure=Number($("exposure").value);render();
+  }));
+  $("validated").addEventListener("change",render);
+  $("officer").addEventListener("input",render);
+  $("assign").addEventListener("click",()=>{
+    const s=scores();
+    if(!["corroborated","reopened"].includes(state.stage)||s.users<3||s.confidence<65||!$("validated").checked||!$("officer").value.trim())return notify("Validate a corroborated cluster before assignment.");
+    if(state.stage==="reopened")state.cycle++;
+    state.assignment={
+      id:`AS-014 / ${String(state.cycle).padStart(2,"0")}`,contractor:$("contractorId").value,
+      officer:$("officer").value.trim(),hazard:state.hazard,time:Math.floor(Date.now()/1000)*1000
+    };
+    state.baseline=unique(state.passes).map(p=>({...p}));
+    state.after=[];state.proof=null;state.stage="assigned";
+    $("engineerSignoff").checked=false;$("decisionNote").value="";
+    $("proofTime").value=localDateTime(Date.now());
+    $("proofWho").value=state.assignment.contractor;
+    log(`${state.assignment.officer} assigned ${state.assignment.id} to ${CONTRACTORS[state.assignment.contractor]}.`);
+    render();activateTab("contractor");notify("Repair assigned. Contractor proof is now required.");
+  });
+  $("proofPhoto").addEventListener("change",()=>{
+    if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
+    state.photo=null;state.photoUrl=null;$("photoPreview").style.display="none";$("photoPreview").removeAttribute("src");
+    const file=$("proofPhoto").files[0];
+    if(!file)return;
+    if(!file.type.startsWith("image/")||file.size>12*1024*1024){
+      $("proofPhoto").value="";return notify("Choose an image under 12 MB.");
+    }
+    state.photo={name:file.name,size:file.size};
+    state.photoUrl=URL.createObjectURL(file);
+    $("photoPreview").src=state.photoUrl;$("photoPreview").style.display="block";
+    $("demoPhoto").checked=false;
+  });
+  $("fillProof").addEventListener("click",()=>{
+    if(!state.assignment)return;
+    $("proofWho").value=state.assignment.contractor;
+    $("proofTime").value=localDateTime(Date.now());
+    $("proofLat").value=LOCATION.lat.toFixed(6);$("proofLng").value=LOCATION.lng.toFixed(6);
+    $("proofType").value=state.assignment.hazard;
+    $("proofLight").value=state.assignment.hazard==="night"?"night":"day";
+    $("proofDetails").value=state.assignment.hazard==="night"?
+      "Demo: restored lighting and reflective markings, repaired the uneven surface, and inspected visibility after dark.":
+      "Demo: removed loose material, filled and compacted the pothole, and resurfaced the impact area to address loss-of-control risk.";
+    if(!state.photo)$("demoPhoto").checked=true;
+    notify("Matching synthetic proof filled. Submit it for independent review.");
+  });
+  $("proofForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!state.assignment||!["assigned","proof","verification"].includes(state.stage))return;
+    if(!state.photo&&!$("demoPhoto").checked)return notify("Attach a photo or select the synthetic placeholder.");
+    const time=new Date($("proofTime").value).getTime();
+    if(!Number.isFinite(time))return notify("Enter a valid completion time.");
+    state.proof={
+      who:$("proofWho").value,time,lat:Number($("proofLat").value),lng:Number($("proofLng").value),
+      type:$("proofType").value,light:$("proofLight").value,details:$("proofDetails").value.trim(),
+      photo:$("demoPhoto").checked?"Synthetic photo placeholder":state.photo.name,submittedAt:Date.now()
+    };
+    state.after=[];state.stage="proof";$("engineerSignoff").checked=false;
+    log(`Contractor proof submitted: ${state.proof.light} evidence; ${$("demoPhoto").checked?"synthetic photo placeholder":"local photo"}; awaiting independent checks.`);
+    render();activateTab("verify");notify("Proof submitted. Evidence mismatches remain visible until corrected.");
+  });
+  $("repeatPasses").addEventListener("click",()=>{
+    if(!state.proof||!["proof","verification"].includes(state.stage))return;
+    const values=$("afterCondition").value==="smooth"?[17,22,19]:[71,79,75];
+    const light=$("afterLight").value;
+    state.after=values.map((roughness,i)=>({citizen:"independent-"+(i+1),roughness,light,time:Date.now(),quality:.95}));
+    state.stage="verification";$("engineerSignoff").checked=false;
+    log(`Three independent ${light} repeat passes recorded. Mean roughness: ${mean(values).toFixed(1)} / 100.`);
+    render();
+  });
+  $("engineerSignoff").addEventListener("change",render);
+  $("close").addEventListener("click",()=>{
+    const v=verification();
+    if(!["proof","verification"].includes(state.stage)||!v.proofGood||!v.smooth||!v.night||!$("engineerSignoff").checked)return notify("All evidence gates and independent sign-off are required.");
+    const note=$("decisionNote").value.trim();
+    if(!note)return notify("Add an engineer decision note before closing.");
+    state.stage="closed";
+    log(`${$("engineer").selectedOptions[0].textContent} closed the repair. Roughness improved ${Math.round(v.improvement*100)}%. Decision: ${note}`);
+    render();notify("Verified and closed. Citizen monitoring continues.");
+  });
+  $("reopen").addEventListener("click",()=>{
+    if(!["proof","verification","closed"].includes(state.stage))return;
+    const note=$("decisionNote").value.trim();
+    if(!note)return notify("Record why the repair must reopen.");
+    state.stage="reopened";$("validated").checked=false;$("engineerSignoff").checked=false;
+    log(`${$("engineer").selectedOptions[0].textContent} reopened the hazard: ${note}`);
+    render();activateTab("government");notify("Hazard reopened. Government must validate and reassign.");
+  });
+
+  function clearCrashTimers(){
+    clearInterval(crashInterval);clearTimeout(relayTimeout);crashInterval=null;relayTimeout=null;relayVersion++;
+  }
+  function nodes(victim="",relay="",desk=""){
+    $("nodeVictim").className="relay-node "+victim;
+    $("nodeRelay").className="relay-node "+relay;
+    $("nodeDesk").className="relay-node "+desk;
+  }
+  function deliverCrash(){
+    if(!["countdown","waiting"].includes(state.crash.phase))return;
+    clearCrashTimers();$("countdown").textContent="—";
+    const online=$("victimInternet").value==="online",nearby=$("relayAvailable").value;
+    state.crash.path=online?"direct":"ble";
+    if(!online&&nearby!=="available"){
+      state.crash.phase="waiting";nodes("active",nearby==="offline"?"active":"","");
+      $("crashStatus").textContent="Alert queued locally";
+      $("emergencyReceipt").textContent=nearby==="absent"?"No opted-in relay phone nearby. No alert delivered. Change connectivity and retry.":"Nearby relay phone also lacks internet. No alert delivered. Change connectivity and retry.";
+      log("Crash alert queued: no available internet path. No dispatch or acknowledgement.");
+      render();return;
+    }
+    state.crash.phase="sending";nodes("active",online?"":"active","");
+    $("crashStatus").textContent=online?"Simulating direct upload":"Simulating encrypted BLE handoff";
+    $("emergencyReceipt").textContent=online?"Demo alert uploading to the mock dashboard.":"Simulated minimal envelope: event ID, event time, crash location and suspected-crash flag. No route history.";
+    log(online?"Victim phone started a mock direct alert upload.":"One-hop BLE envelope handed to a simulated opted-in relay phone.");
+    render();
+    const version=relayVersion;
+    relayTimeout=setTimeout(()=>{
+      if(version!==relayVersion)return;
+      nodes("complete",online?"":"complete","active");
+      $("crashStatus").textContent="Mock dashboard received alert";
+      $("emergencyReceipt").textContent=`${state.crash.id} received by the mock dashboard. Simulated acknowledgement returning${online?" directly":" through the relay phone"}. No emergency service contacted.`;
+      log(`${state.crash.id} received on the mock emergency dashboard.`);
+      relayTimeout=setTimeout(()=>{
+        if(version!==relayVersion)return;
+        state.crash.phase="acknowledged";nodes("complete",online?"":"complete","complete");
+        $("crashStatus").textContent="Acknowledgement returned";
+        $("emergencyReceipt").textContent=`${state.crash.id} · delivery acknowledged to victim phone${online?"":" through the same one-hop relay"}. Mock receipt only; no ambulance dispatch.`;
+        log("Mock acknowledgement returned to victim phone. Relay complete; no real dispatch.");
+        render();
+      },1400);
+    },1600);
+  }
+  $("simulateCrash").addEventListener("click",()=>{
+    if(!$("tripMode").checked)return notify("Enable opt-in trip mode first.");
+    clearCrashTimers();
+    state.crash={phase:"countdown",id:"DEMO-"+Date.now().toString(36).toUpperCase(),deadline:Date.now()+10000,path:null};
+    nodes("active","","");
+    $("crashStatus").textContent="Suspected crash · cancel if okay";
+    $("emergencyReceipt").textContent="Synthetic trigger: 4.1 g impact, abrupt rotation, speed drop and inactivity. Nothing has been sent.";
+    $("countdown").textContent="10";
+    log("Suspected crash simulated. A 10-second cancellation window started.");
+    crashInterval=setInterval(()=>{
+      const remaining=Math.max(0,Math.ceil((state.crash.deadline-Date.now())/1000));
+      $("countdown").textContent=String(remaining);
+      if(remaining===0)deliverCrash();
+    },200);
+    render();
+  });
+  $("cancelCrash").addEventListener("click",()=>{
+    if(state.crash.phase!=="countdown")return;
+    clearCrashTimers();state.crash.phase="cancelled";nodes("","","");
+    $("countdown").textContent="—";$("crashStatus").textContent="Cancelled · citizen is okay";
+    $("emergencyReceipt").textContent="Cancellation received before expiry. No alert sent.";
+    log("Citizen cancelled the suspected-crash alert. No relay or upload occurred.");
+    render();
+  });
+  $("retryRelay").addEventListener("click",deliverCrash);
+
+  $("reset").addEventListener("click",()=>{
+    clearCrashTimers();clearTimeout(toastTimeout);$("toast").hidden=true;
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+    if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
+    state.stage="detected";state.cycle=1;state.passes=[];state.after=[];state.baseline=[];
+    state.assignment=null;state.proof=null;state.events=[];state.hazard="surface";state.harm=.75;state.exposure=.65;
+    state.photo=null;state.photoUrl=null;state.crash={phase:"idle",id:null,deadline:0,path:null};
+    $("proofForm").reset();$("photoPreview").style.display="none";$("photoPreview").removeAttribute("src");
+    $("tripMode").checked=true;$("audioEnabled").checked=false;$("validated").checked=false;$("engineerSignoff").checked=false;
+    $("hazard").value="surface";$("harm").value=".75";$("harm").value="0.75";$("exposure").value="0.65";
+    $("contractorId").value="north";$("officer").value="A. Rao · roads officer";
+    $("citizenId").value="c2";$("vehicle").value="Car";$("reportMode").value="auto";$("quality").value="0.95";
+    $("roughness").value="82";$("roughnessValue").textContent="82";
+    $("afterCondition").value="smooth";$("afterLight").value="day";$("decisionNote").value="";
+    $("victimInternet").value="offline";$("relayAvailable").value="available";
+    $("countdown").textContent="—";$("crashStatus").textContent="Standing by";
+    $("emergencyReceipt").textContent="Mock emergency dashboard has no pending alert.";
+    $("warningText").textContent="Warning waits for a corroborated hazard. Driving mode is audio only; these controls are for a stationary demo.";
+    nodes("","","");seed();activateTab("citizen");
+  });
+  function seed(){
+    addPass("c1","Motorcycle",84,.95);
+    $("proofTime").value=localDateTime(Date.now());
+    log("Citizen 01 detected a synthetic surface event on Lake Road. Independent corroboration required.");
+    render();
+  }
+  function tick(){ $("clock").textContent=stamp(); }
+  window.addEventListener("pagehide",()=>{
+    clearCrashTimers();
+    if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  });
+  tick();setInterval(tick,1000);seed();
+})();
+</script>
+</body>
+</html>
