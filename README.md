@@ -10,6 +10,8 @@ Road Safety Hackathon 2027, CoERS, IIT Madras · Theme 02, Protecting Two-Wheele
 
 The road, the crashes, their dates and their hours are real. The contractor, the engineer, the site findings and the two repair photos are made up for the demo, and the tool says so on screen.
 
+**Try it now, nothing to install:** [the clock, with a guided demo](https://ishaan-gpt.github.io/roadSafety/clock.html?demo) · [the story](https://ishaan-gpt.github.io/roadSafety/) · [the map](https://ishaan-gpt.github.io/roadSafety/app.html)
+
 ## USPs — why Amber Spot is different
 
 - **“Fixed” needs proof.** Evidence must match the crash time, place and harm type; a daylight photo cannot prove a night-crash hazard was fixed.
@@ -24,11 +26,11 @@ The road, the crashes, their dates and their hours are real. The contractor, the
 
 | You want to see | Do this | Takes |
 |---|---|---|
-| The refusal, step by step | `npm start`, then open http://localhost:4173/clock.html?demo | 1 minute |
+| The refusal, step by step | [open the demo](https://ishaan-gpt.github.io/roadSafety/clock.html?demo), or `npm start` and http://localhost:4173/clock.html?demo | 1 minute |
 | Every rule it checks a claim against | [engine/proof.js](engine/proof.js), about 100 lines | 2 minutes |
 | Two offices sharing one case | on `/clock.html`, **Send case file**, then **Open a case file** in another browser | 1 minute |
 | Our numbers, counted again | `node bench/clocks.mjs` | 5 seconds |
-| The map of the whole highway | http://localhost:4173/app.html, press play | 1 minute |
+| The map of the whole highway | [open the map](https://ishaan-gpt.github.io/roadSafety/app.html), press play | 1 minute |
 | What luck looks like | "Could this be luck?" on the map, or `npm run shuffle` | 20 seconds |
 | Every test | `npm test` | 5 seconds |
 | Where it fails | [below](#where-it-fails) | 1 minute |
@@ -213,7 +215,7 @@ Two strict AI reviews attacked the proof check on 26 December 2026. These tricks
 
 ## Later, not built
 
-Phones that notice a rough road, a warning before a bad spot, and a crash alert passed on by Bluetooth: [docs/end-to-end.md](docs/end-to-end.md). Only two small scoring formulas for it exist so far ([engine/hotspot.js](engine/hotspot.js)). The app does not use them, and no phone has collected any data. [loop.html](loop.html) is a sketch of the seven stages in words.
+Phones that notice a rough road, a warning before a bad spot, and a crash alert passed on by Bluetooth: [docs/end-to-end.md](docs/end-to-end.md). Only two small scoring formulas for it exist so far ([engine/hotspot.js](engine/hotspot.js)). The app does not use them, and no phone has collected any data. [loop.html](loop.html) is a simulation of that idea with made-up events, and [landing.html](landing.html) introduces it. The Android sketch (`AmberSpot.apk`, [android-app/](android-app/)) reads the phone's motion sensor and counts bumps; its map and its other buttons are placeholders, and Android 14 and later will not install it. None of this is part of what we ask you to judge.
 
 ## Demo and pitch
 
@@ -233,5 +235,3 @@ AI coding tools were used to write and test this project. The habit of checking 
 
 MIT licence for the code. Data keeps its own licence, listed above.
 
-## App demo
-Download AmberSpot.apk, open landing.html, loop.html simulation. Customer/Govt/Contractor roles.

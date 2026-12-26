@@ -1,5 +1,7 @@
 # The Amber Spot film
 
+**Status: this folder holds the tools and an earlier version's script. The film for the current entry is not in here.**
+
 1 minute 56 seconds, 1920x1080, 24 frames a second. Everything in it is made by the code in this folder: the world is path traced, the app is the real `app.html` being used, the sound is synthesised, and the voice is a neural voice reading `film.json`.
 
 ## How it is put together

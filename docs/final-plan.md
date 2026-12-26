@@ -2,7 +2,7 @@
 
 The strongest product is an accountability loop connecting **road users, government, and contractors**, with independent verification after repairs. Automatic detection feeds that loop; emergency response is a separate, later capability.
 
-This is a proposed plan, not a claim of a working deployment. Tool access failed, so I couldn’t save it as a Page or verify current platform documentation.
+**This is a plan for later, not what is built.** The working entry is described in the [README](../README.md).
 
 1. **Product and USP**
 
