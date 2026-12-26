@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amber Spot on your phone</title>
+<meta name="description" content="Put Amber Spot on an Android phone or an iPhone. It opens like any app and keeps working at the roadside when there is no signal.">
+<meta name="theme-color" content="#14201c">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="site/phone/icon-apple.png">
+<link rel="stylesheet" href="site/css/base.css">
+<link rel="stylesheet" href="site/phone/phone.css">
+</head>
+<body data-hour="day">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="sky" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
+<header class="top on-tar">
+  <a class="logo" href="index.html"><img src="site/favicon.svg" alt="" width="26" height="26"><span>Amber Spot</span></a>
+  <nav aria-label="More"><a href="index.html">The story</a><a href="clock.html">The clock</a><a href="app.html">The map</a></nav>
+</header>
+<main id="main">
+  <section class="hero on-tar">
+    <div class="say">
+      <h1>Amber&nbsp;Spot, in your pocket</h1>
+      <p class="lead">The repair happens at the roadside, so the check should happen there too. Put it on your phone once and it opens even where there is no signal.</p>
+      <p class="acts"><button type="button" class="main" id="put">Put it on this phone</button><a class="main" id="open" href="clock.html" hidden>Open Amber Spot</a><a href="clock.html?demo">Try the demo first</a></p>
+      <p class="qr" id="qr"><img src="site/phone/qr.svg" alt="QR code that opens this page" width="118" height="118"><span>On a computer? Point your phone’s camera here.</span></p>
+    </div>
+    <div class="show">
+      <figure class="phone"><img class="day" src="site/phone/day.webp" alt="The phone says: Not accepted. Someone was killed here at about 9 pm. This photo was taken at 2:10 pm." width="716" height="1204"><img class="night" src="site/phone/night.webp" alt="The phone says that nothing rules the evening photo out, so it goes to the engineer." width="716" height="1452"></figure>
+      <div class="hour" role="group" aria-label="When was the repair photo taken?"><p>A rider was killed here at about 9 pm. When was the repair photo taken?</p><button type="button" data-hour="day" aria-pressed="true">2:10 pm</button><button type="button" data-hour="night" aria-pressed="false">7:45 pm</button></div>
+    </div>
+  </section>
+
+  <section class="walk">
+    <h2>What you do with it at the roadside</h2>
+    <ol>
+      <li><div><h3>Go to the place and write what is wrong</h3><p>The phone shows how people were hurt there, so you know what to look for.</p></div><img src="site/phone/find.webp" alt="The contractor’s form: what did you find on site?" width="716" height="1008" loading="lazy"></li>
+      <li><div><h3>Write the code on a board</h3><p>You get four letters that did not exist before your visit, so an old photo cannot have them.</p></div><img src="site/phone/code.webp" alt="A four-letter code to write on a board" width="644" height="152" loading="lazy"></li>
+      <li><div><h3>Come back when it is fixed and take the photo</h3><p>If people were hurt after dark, come back after dark. The phone tells you at once if the photo does not fit.</p></div><img src="site/clock/demo-night.jpg" alt="The demo photo: the kilometre stone after dark, under a new street light" loading="lazy"></li>
+    </ol>
+  </section>
+
+  <section class="put on-tar" id="how">
+    <h2>Put it on your phone</h2>
+    <div>
+      <article><h3>Android</h3><p>Open this page in Chrome and press <b>Put it on this phone</b>. If nothing comes up, open the menu with the three dots and choose <b>Add to Home screen</b>.</p></article>
+      <article><h3>iPhone</h3><p>Open this page in Safari, press the <b>Share</b> button and choose <b>Add to Home Screen</b>.</p></article>
+      <article><h3>What stays on the phone</h3><p>Your photos and notes stay on your phone until you send the case file yourself. There is no account and nothing to pay.</p></article>
+    </div>
+    <p class="note" id="ready" role="status"></p>
+  </section>
+
+  <section class="later">
+    <h2>What we want to add next</h2>
+    <p>Phones on bikes, buses and cars could feel a rough road by themselves and check later that the repair is still smooth. If a rider crashes with no signal, the phone could pass the alert to another phone nearby. <b>None of this works yet.</b> You can <a href="loop.html">play with a pretend version</a> to see the idea.</p>
+  </section>
+</main>
+<footer class="on-tar"><p>The crash is a real police record from 2015. The contractor, the engineer and the photos are made up to show how it works.</p></footer>
+<script type="module" src="site/phone/main.js"></script>
+</body>
+</html>
