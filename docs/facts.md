@@ -59,18 +59,20 @@ The 68 of 69 counts the same few places more than once, and the light was design
 |---|---|
 | March 2025: the parliamentary standing committee called unrepaired black spots "a significant governance failure" and asked for safety audits 3 and 12 months after repair | reported: [Vajiram & Ravi](https://vajiramandravi.com/current-affairs/fixing-indias-highway-black-spots/). Report itself not read |
 | April 2026: the Supreme Court ordered a published list of black spots within 45 days, with lighting to follow | reported: [Verdictum](https://www.verdictum.in/supreme-court/in-re-phalodi-accident-v-national-highways-authority-of-india-2026-insc-388-safety-commuter-article-21-morth-1612354), 2026 INSC 388. Order itself not read |
-| The contract's year runs again from the day the remedy is finished | reported: Business Standard, linked below |
+| The contract's year runs again from the day the remedy is finished | clause 14.4(iv)(a), "whichever is later" |
 Not confirmed, so never used: "transverse bar markings within 45 days"; the March 2026 request to check that repaired spots are accident-free.
 
 ## Closest entry
 Haz-Track refuses to close a citizen's hazard report without a photo and counts reopenings. Never say nobody else checks repairs. Say: among the entries we could read, none matches the proof to how people were hurt.
 
-## Why somebody would use it: the reported contract terms
-**Reported, contract text not read by us.** Always say "reported". Never say anybody on NH-2 or NH-9 owed this: those roads were built before it.
+## Why somebody would use it: the contract terms
+**Quoted word for word, with clause and page numbers, in [contract-clause.md](contract-clause.md).** Say "model contract": it binds only once a project signs it, and the amounts are in brackets to be set there. Never say anybody on NH-2 or NH-9 owed this: those roads were built before it.
 
 | Claim | Source |
 |---|---|
-| The road ministry's model contract for building highways, revised in October 2026: when a second accident comes within a year and 500 m of a first and is traced to a defect in the project, the contractor is reported to be liable for ₹25 lakh per death and ₹10 lakh per grievous injury; for a third, ₹50 lakh and ₹25 lakh | [Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613) |
+| The road ministry's model contract for building highways, revised in October 2026: when a second accident comes within a year and 500 m of a first and is traced to a defect in the project, the contractor is liable for ₹25 lakh per death and ₹10 lakh per grievous injury; for a third, ₹50 lakh and ₹25 lakh | [Model EPC agreement](https://morth.gov.in/backend/documents/uploaded/1792178645_LWQMT8sOuy.pdf), clause 14.4(iv), pages 73 and 74; also [Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613) |
+| The contractor appoints the safety auditor who investigates each crash, and has 15 days to give the Authority the analysis | the same agreement, clause 14.4(iii) |
+| The clause counts every road user. Our clocks count only people walking, cycling or on two-wheelers | the same clause; `engine/clock.js` |
 | 16,542 black spots identified on National Highways, 6,649 with permanent repairs | [Business Standard](https://www.business-standard.com/india-news/highway-black-spots-new-penalties-for-contractors-but-repairs-lag-126102300940_1.html), citing a March 2026 reply in Parliament |
 
 ## What is made up in the demo
@@ -125,7 +127,7 @@ For the lights, the scatter test has not been run on British roads. For the cloc
 - Nobody has repaired a road because of Amber Spot yet. It is a working tool tested on past records, not a proven saver of lives.
 
 ## Never say
-"would have saved", "prevents", "predicts deaths", "first in the world", "AI-powered", "AI detects", "two nights in a row", "contractors must pay" without "reported". Do not name a private person. Do not invent a user, a quote, a pilot or a partner.
+"would have saved", "prevents", "predicts deaths", "first in the world", "AI-powered", "AI detects", "two nights in a row", "contractors must pay" without "model contract". Do not name a private person. Do not invent a user, a quote, a pilot or a partner.
 
 ## Credits
 - NHAI and IL&FS Engineering crash records: Khanum, Garg, Faheem, "Data for Accident Severity Prediction Modelling for Indian Highways", Zenodo 7773156, CC BY 4.0. Category codes from the paper F1000Research 12:494.

@@ -73,3 +73,4 @@ body[data-as=contractor] :is(.queue, #engineer), body[data-as=engineer] :is(.que
 body[data-as] #clear { display: none; }
 .reach { display: flex; flex-wrap: wrap; gap: 4px 5px; align-items: center; font-size: 13px; margin: 8px 0 2px; } .reach button { min-height: 30px; padding: 5px 7px 3px; font-size: 13px; border: 1px solid var(--rule); background: none; color: inherit; } .reach button[aria-pressed=true] { background: var(--tar); color: var(--on-tar); }
 .site button, .site .as-photo { min-height: 44px; grid-column: auto; display: flex; align-items: center; padding: 6px 10px 4px; } .site span { padding: 0; } .photos.site + .small { margin-top: 6px; }
+.due { margin-top: 12px; }

@@ -15,7 +15,7 @@ export const maybeTwin = (p, q) => p !== q && Math.abs(p.date - q.date) <= DAY &
 /**
  * Every clock on the road as it stood on date t. Nothing dated after t is read.
  * accepted: [{ km, done }] work the engineer has accepted. reach: how near counts as the same place, 250 m unless the
- * contract says otherwise (the reported terms say 500 m).
+ * contract says otherwise (the 2026 model contract says 500 m).
  */
 export function clocks(road, t, accepted = [], reach = CLOCK.reach) {
   const out = [];

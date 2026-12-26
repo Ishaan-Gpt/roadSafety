@@ -20,7 +20,7 @@ ok('the repeats are the benchmark\'s', say(`${nh2.serious} crashes killed or bad
 ok('steady and unlit places are the benchmark\'s', say(`${by.steady.again} of ${by.steady.crashes}`) && say(`${by.none.again} of ${by.none.crashes}`));
 ok('the places that need a photo after dark are the benchmark\'s', say(`${nh2.clocks.repeat_places_needing_a_photo_after_dark} of ${nh2.clocks.restarted_at_least_once}`));
 ok('NH-9 is shown as not proven', say(`${nh9.again} of ${nh9.serious}`) && say(`Luck alone reached ${nh9.scattered.highest}`) && nh9.again <= nh9.scattered.highest);
-ok('the contract terms are called reported', say('reported') && say('We have not read the contract'));
+ok('the contract terms are named as a model contract, with clause and pages', say('model contract') && say('clause 14.4') && say('pages 73 and 74') && say('once written into'));
 ok('the demo says what is made up', say('The contractor and both photos are made up'));
 ok('the clock is the way in', (html.match(/href="clock\.html"/g) || []).length >= 3);
 ok('the luck figures are the hundred rounds', Math.round(road.luck.flashing) === 47 && road.luck.steady === 0.9 && road.luck.official === 95 && road.luck.rounds === 100, JSON.stringify(road.luck));

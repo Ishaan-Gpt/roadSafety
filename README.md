@@ -47,7 +47,11 @@ A clock that only a crash record can start, and a check that can say no.
 
 **Who uses it.** Two people who do not fully trust each other: the safety manager of the company that builds or runs the road, and the authority's engineer who has to sign.
 
-**Why they would.** The road ministry's model building contract, revised in October 2026, is reported to charge the contractor when a second accident comes within a year and 500 m of a first and is traced to a fault in the project: ₹25 lakh per death and ₹10 lakh per grievous injury, then ₹50 lakh and ₹25 lakh for a third ([Business Standard](https://www.business-standard.com/industry/news/contractors-face-penalties-for-accident-prone-spots-on-national-highways-126101901311_1.html), [Rising Kashmir](https://risingkashmir.com/top-stories/repeat-accidents-at-same-spot-contractors-liable-to-pay-rs-50-lakh-per-death-12747613)). The year is reported to run again from the day the remedy is finished, which is how our clock works. **This is reported. We have not read the contract text.** It was not in force on the old roads we replay, and the workflow does not depend on it.
+**Why they would.** The road ministry's model building contract of October 2026 puts a price on a second crash. Under [clause 14.4](docs/contract-clause.md) ([ministry PDF](https://morth.gov.in/backend/documents/uploaded/1792178645_LWQMT8sOuy.pdf), pages 73 and 74), the contractor pays when another accident comes within one year and 500 m of an earlier one, someone is killed or badly hurt, and the crash investigation finds a defect in the project: ₹25 lakh for each death and ₹10 lakh for each grievous injury, then ₹50 lakh and ₹25 lakh for a third. The year runs from the crash or from the day the remedy was finished, whichever is later. That is how our clock works.
+
+**The gap we fill.** The same clause has the contractor appoint the auditor who investigates the crash, within 15 days. So the side that may have to pay also pays for the finding on whether it must. The clause names no independent check on whether the remedy fits how people were hurt. Amber Spot is that check: it starts from the police list, not the contractor's report, and the authority's engineer decides.
+
+**What to keep in mind.** It is a model contract. It binds a contractor only once it is in that project's own agreement, the amounts are in brackets to be set there, and it was not in force on the old roads we replay. It also counts every kind of road user, while our clocks count only people walking, cycling or on two-wheelers.
 
 **What we have not shown.** We have no count of how often a place is wrongly called fixed. Nobody publishes one that we could find. Counting refused claims in a first trial would be the first number.
 
@@ -59,7 +63,7 @@ A clock that only a crash record can start, and a check that can say no.
 | Engineer reads the claim and decides | 1 hour | ₹1,500 |
 | **70 clocks a year** | 280 visits, 70 hours | **about ₹9.5 lakh a year** |
 
-The rates are our assumptions, not quotes. Places where people are hurt again need another round, and the repair itself is paid for by whoever the contract already says. The reported charge for one death at a second crash is ₹25 lakh.
+The rates are our assumptions, not quotes. Places where people are hurt again need another round, and the repair itself is paid for by whoever the contract already says. The model contract charges ₹25 lakh for one death at a second crash.
 
 ## How it works
 
@@ -97,7 +101,7 @@ contractor's claim: photo + place + work ─> engine/proof.js   reads the photo'
 
 Plain JavaScript, no dependencies in the engine. No crash record or photo leaves the computer unless you send the case file.
 
-**Why 250 m and one year?** The reported contract terms use 500 m and one year. We kept the year and start at half the distance, because one repair rarely covers 500 m each way. The page has a switch to 500 m for the contract's own count. At 500 m, 467 of the 584 crashes on NH-2 are repeats, against 414 scattered evenly and 440 scattered where other crashes happened (highest 456).
+**Why 250 m and one year?** The model contract uses 500 m and one year. We kept the year and start at half the distance, because one repair rarely covers 500 m each way. The page has a switch to 500 m for the contract's own count. At 500 m, 467 of the 584 crashes on NH-2 are repeats, against 414 scattered evenly and 440 scattered where other crashes happened (highest 456).
 
 ## Setup and run
 
@@ -190,7 +194,7 @@ So crashes coming back to the same place is something we have shown for NH-2 and
 
 ## Later, not built
 
-Phones that notice a rough road, a warning before a bad spot, and a crash alert passed on by Bluetooth: [docs/end-to-end.md](docs/end-to-end.md). Only two small scoring formulas for it exist so far ([engine/hotspot.js](engine/hotspot.js)). The app does not use them, and no phone has collected any data.
+Phones that notice a rough road, a warning before a bad spot, and a crash alert passed on by Bluetooth: [docs/end-to-end.md](docs/end-to-end.md). Only two small scoring formulas for it exist so far ([engine/hotspot.js](engine/hotspot.js)). The app does not use them, and no phone has collected any data. [loop.html](loop.html) is a sketch of the seven stages in words.
 
 ## Demo and pitch
 
@@ -198,6 +202,7 @@ Phones that notice a rough road, a warning before a bad spot, and a crash alert 
 - Pitch deck: [deck/amber-spot-deck.pdf](deck/amber-spot-deck.pdf) · [PowerPoint](deck/amber-spot-deck.pptx)
 - Idea note: [docs/idea-note.md](docs/idea-note.md)
 - Every claim and its source: [docs/facts.md](docs/facts.md)
+- The contract clause, word for word: [docs/contract-clause.md](docs/contract-clause.md)
 
 ## Team
 
